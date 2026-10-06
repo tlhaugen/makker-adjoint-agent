@@ -32,3 +32,17 @@ logs/
 # Large simulation data
 data/generated/
 results/raw/
+
+# Existing external repository
+/jutul-agent/
+
+# Jutul-agent runtime workspace
+/jutul-agent-workspace/
+
+# Personal notes and logs
+/literature-notes/
+/project-log/
+
+# LaTeX build output
+/Fordypningsprosjekt_latex/out/
+/Fordypningsprosjekt_latex/main.pdf
