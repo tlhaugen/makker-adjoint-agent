@@ -1,0 +1,202 @@
+\section{Background and Theory}
+\label{sec:background_theory}
+\vspace{-0.4cm}
+Reservoir simulation is a numerical solution of partial differential equations that describe multiphase flow in porous media. From these solutions, quantities such as production and pressure can be predicted. Sensitivity analysis extends these predictions by quantifying how much they change when model parameters are perturbed or altered. This chapter introduces the governing equations used in reservoir simulation, their discrete residual formulation, the adjoint method, and how the gradients found from the adjoint method can be verified and interpreted. The focus is on the mathematical structure of the discrete model, JutulDarcy, and how it enables reliable parameter sensitivity analysis.
+\subsection{Reservoir Simulation and Governing Equations}
+\label{sec:reservoir_equations}
+\vspace{-0.4cm}
+A reservoir is represented as a porous medium consisting of a solid matrix and interconnected pore space where fluid can flow. The porosity $\phi$ describes the fraction of bulk volume occupied by pores, while the permeability tensor $\mathbf{K}$ describes the ability of the rock to transmit fluid. In a multiphase model, the saturation $S_\alpha$ is the fraction of pore volume occupied by phase $\alpha$, with $\sum_\alpha S_\alpha=1$.
+Consider immiscible phases without interphase mass transfer. Each phase has its own density, viscosity, and pressure. The flow model combines conservation of mass with Darcy's law. Conservation of mass for phase $\alpha$ takes the form
+\begin{equation} 
+    \frac{\partial}{\partial t}(\phi\rho_\alpha S_\alpha)
+    +\nabla\cdot(\rho_\alpha\mathbf{v}_\alpha)
+    =q_\alpha,
+    \label{eq:phase_mass_conservation}
+\end{equation}
+where $\rho_\alpha$ is the phase density, $\mathbf{v}_\alpha$ is its Darcy velocity, and $q_\alpha$ is a mass source per unit bulk volume and time. Injection and production contribute positive and negative source and sink terms respectively. 
+Darcy's law relates the velocity to pressure and gravity,
+\begin{equation}
+    \mathbf{v}_\alpha
+    =-\mathbf{K}\frac{k_{r\alpha}}{\mu_\alpha}
+    \left(\nabla P_\alpha-\rho_\alpha\mathbf{g}\right)
+    \label{eq:darcy_law},
+\end{equation}
+where $P_\alpha$ is phase pressure, $\mu_\alpha$ is viscosity, $k_{r\alpha}$ is relative permeability, and $\mathbf{g}$ is  acceleration due to gravity. Relative permeability and capillary pressure are typically specified as functions of phase saturation. These relationships complete the system of governing equations and are part of the nonlinear residual equations solved by the simulator. However, relative permeability and capillary pressure can be functions of other variables as well. JutulDarcy supports several formulations of porous-media flow, as described by Møyner~\cite{moyner2025jutuldarcy}.
+A finite-volume discretization integrates conservation laws over grid cells and approximates fluxes across cell faces. For a cell $c$, a backward-Euler approximation of \eqref{eq:phase_mass_conservation} has the schematic form
+\begin{equation*}
+    \frac{V_c}{\Delta t_n}
+    \left[(\phi\rho_\alpha S_\alpha)_c^n
+         -(\phi\rho_\alpha S_\alpha)_c^{n-1}\right]
+    +\sum_{f\in\partial c}\mathcal{Q}_{\alpha,cf}^{n}
+    -V_c q_{\alpha,c}^{n}=0,
+    \label{eq:finite_volume_balance}
+\end{equation*}
+where $V_c$ is cell volume and $\mathcal{Q}_{\alpha,cf}^{n}$ is the outward mass flow rate through face $f$. Evaluating fluxes and constitutive relations at the new time level gives a fully implicit, generally nonlinear system. Combining cell balances, closure relations, and well equations givesthe time-step residual,
+\begin{equation}
+    \mathbf{R}_n(\mathbf{x}_n,\mathbf{x}_{n-1},\mathbf{p},\mathbf{u}_n)=\mathbf{0},
+    \qquad n=1,\ldots,N,
+    \label{eq:time_residual}
+\end{equation}
+where $\mathbf{x}_n$ collects the primary state variables, $\mathbf{p}$ contains parameters such as permeability and porosity, and $\mathbf{u}_n$ specifies external forcing or well controls.
+The forward simulation solves \eqref{eq:time_residual} sequentially from an initial state $\mathbf{x}_0$. Newton's method computes corrections from
+\begin{equation*}
+    \mathbf{A}_n^{(k)}\delta \mathbf{x}_n^{(k)}=-\mathbf{R}_n^{(k)},
+    \qquad
+    \mathbf{A}_n^{(k)}=\frac{\partial \mathbf{R}_n}{\partial \mathbf{x}_n},
+    \qquad
+    \mathbf{x}_n^{(k+1)}=\mathbf{x}_n^{(k)}+\delta \mathbf{x}_n^{(k)}.
+    \label{eq:newton_step}
+\end{equation*}
+Solving the nonlinear system with Newton's method requires the state Jacobian, which contains the derivatives of the residual equations with respect to the state variables. JutulDarcy uses automatic differentiation, explained in [PLACEHOLDER], to construct this Jacobian and the additional derivatives required for sensitivity analysis~\cite{moyner2025jutuldarcy}.
+\subsection{Sensitivity Analysis and Parameter Dependence}
+\label{sec:sensitivity_analysis}
+\vspace{-0.4cm}
+Let $\mathbf{x}(\mathbf{p})$ denote the simulated state, or the collection of states over a fixed simulation time. A scalar quantity of interest is written as
+\begin{equation*}
+    J(\mathbf{p})=F(\mathbf{x}(\mathbf{p}),\mathbf{p}).
+    \label{eq:quantity_of_interest}
+\end{equation*}
+Examples of quantities of interest can be cumulative production or pressure at a specified location and time. For instance, cumulative production can be approximated by a weighted sum of simulated production rates over the time steps. The function $F$ may depend explicitly on parameters as well as implicitly through the state.
+At a nominal parameter vector $\mathbf{p}^\star$, the gradient gives the first-order response
+\begin{equation*}
+    J(\mathbf{p}^\star+\delta \mathbf{p})-J(\mathbf{p}^\star)
+    =\nabla_{\mathbf{p}} J(\mathbf{p}^\star)^\top\delta \mathbf{p}
+    +\mathcal{O}(\|\delta \mathbf{p}\|^2),
+    \label{eq:local_sensitivity}
+\end{equation*}
+provided $J$ is sufficiently smooth. The component $\partial J/\partial p_i$ measures the response to changing parameter $p_i$ while holding the other parameters fixed. Its sign indicates the direction of the local response, and its magnitude depends on the units and parameterization.
+Finite differences estimate each component by perturbing a parameter and repeating the simulation. Central differences require two perturbed simulations per parameter. Alternatively, forward sensitivities differentiate the residual equations and solve for state derivatives with one right-hand side per parameter. Factorizations or preconditioners can sometimes be reused, but the number of sensitivity directions still grows with the parameter dimension. Both approaches become expensive for spatial parameter fields with many entries~\cite{johnson2021adjoint}.
+\subsection{The Adjoint Method}
+\label{subsec:adjoint_method}
+\vspace{-0.4cm}
+\subsubsection{Derivation for an Implicit System}
+\label{subsubsec:derivation_implicit_system}
+Consider a discrete model
+\begin{equation*}
+    \mathbf{R}(\mathbf{x},\mathbf{p})=\mathbf{0},\qquad J(\mathbf{p})=F(\mathbf{x}(\mathbf{p}),\mathbf{p}),
+    \label{eq:implicit_model}
+\end{equation*}
+with $\mathbf{x}\in\mathbb{R}^{m}$, $\mathbf{p}\in\mathbb{R}^{d}$, and $\mathbf{R}\in\mathbb{R}^{m}$. Assume that $\mathbf{R}$ and $F$ are differentiable and that the state Jacobian $\mathbf{R}_{\mathbf{x}}$ is nonsingular at the solution. The implicit function theorem then ensures a locally differentiable state map. Define
+\begin{equation*}
+    \mathbf{R}_{\mathbf{x}}=\frac{\partial \mathbf{R}}{\partial \mathbf{x}},\qquad
+    \mathbf{R}_{\mathbf{p}}=\frac{\partial \mathbf{R}}{\partial \mathbf{p}},\qquad
+    F_{\mathbf{x}}=\nabla_{\mathbf{x}} F,\qquad F_{\mathbf{p}}=\nabla_{\mathbf{p}} F.
+\end{equation*}
+Here, gradients of scalar functions are column vectors, so $F_{\mathbf{x}}\in\mathbb{R}^{m}$ and $F_{\mathbf{p}}\in\mathbb{R}^{d}$. Partial derivatives hold the other arguments fixed, whereas $\nabla_{\mathbf{p}} J$ is the total derivative through the simulated state.
+Differentiating the residual and applying the chain rule gives
+\begin{align}
+    \mathbf{R}{\mathbf{x}} \mathbf{X}{\mathbf{p}}+\mathbf{R}_{\mathbf{p}}&=\mathbf{0},
+    &\mathbf{X}_{\mathbf{p}}&=\frac{\partial \mathbf{x}}{\partial \mathbf{p}},
+    \label{eq:forward_sensitivity}\\
+    \nabla_{\mathbf{p}} J&=F_{\mathbf{p}}+\mathbf{X}{\mathbf{p}}^\top F{\mathbf{x}}.
+    \label{eq:objective_chain_rule}
+\end{align}
+The matrix $\mathbf{X}_{\mathbf{p}}\in\mathbb{R}^{m\times d}$ contains the forward sensitivities. The adjoint method avoids constructing this matrix explicitly.
+Introduce the Lagrangian
+\begin{equation*}
+    \mathcal{L}(\mathbf{x},\mathbf{p},\boldsymbol{\lambda})
+    =F(\mathbf{x},\mathbf{p})+\boldsymbol{\lambda}^\top \mathbf{R}(\mathbf{x},\mathbf{p}),
+    \label{eq:adjoint_lagrangian}
+\end{equation*}
+where $\boldsymbol{\lambda}\in\mathbb{R}^{m}$. At a feasible state, $\mathcal{L}=J$. Differentiation with respect to $\mathbf{p}$ along the solution map gives
+\begin{equation}
+    \nabla_{\mathbf{p}} J
+    =F_{\mathbf{p}}+\mathbf{R}_{\mathbf{p}}^\top\boldsymbol{\lambda}
+       +\mathbf{X}{\mathbf{p}}^\top\left(F{\mathbf{x}}+\mathbf{R}_{\mathbf{x}}^\top\boldsymbol{\lambda}\right).
+    \label{eq:lagrangian_derivative}
+\end{equation}
+Choosing $\boldsymbol{\lambda}$ to satisfy the adjoint equation
+\begin{equation}
+    \boxed{\mathbf{R}{\mathbf{x}}^\top\boldsymbol{\lambda}=-F{\mathbf{x}}}
+    \label{eq:adjoint_equation}
+\end{equation}
+removes the term involving $\mathbf{X}_{\mathbf{p}}$. The resulting gradient is
+\begin{equation}
+    \boxed{\nabla_{\mathbf{p}} J=F_{\mathbf{p}}+\mathbf{R}_{\mathbf{p}}^\top\boldsymbol{\lambda}}.
+    \label{eq:adjoint_gradient}
+\end{equation}
+This uses the positive residual term in \eqref{eq:adjoint_lagrangian}. If $F_{\mathbf{x}}$ instead denotes a row derivative, the right-hand side of \eqref{eq:adjoint_equation} is written $-F_{\mathbf{x}}^\top$. Both notations describe the same system. The derivation follows the implicit-system arguments presented by Bradley and Johnson~\cite{bradley2019adjoint,johnson2021adjoint}.
+For one scalar objective, a single adjoint linear system produces sensitivities with respect to all $d$ parameters. Increasing $d$ increases derivative assembly, storage, and gradient accumulation costs, but does not introduce one adjoint solve per parameter. Separate scalar objectives generally require separate adjoint right-hand sides. Consequently, the method is particularly effective when the number of parameters is large and the number of objectives is small.
+\paragraph{The discrete time-dependent adjoint.}
+For \eqref{eq:time_residual}, let the objective have the form
+\begin{equation}
+    J(\mathbf{p})=\Phi(\mathbf{x}_N,\mathbf{p})+\sum_{n=1}^{N}\ell_n(\mathbf{x}_n,\mathbf{p}),
+    \label{eq:time_objective}
+\end{equation}
+where $\Phi$ is a terminal contribution and $\ell_n$ is a contribution at time step $n$, including any quadrature weight. Controls and the time grid are held fixed in this derivation. Define, at the converged forward trajectory,
+\begin{equation}
+    \mathbf{A}_n=\frac{\partial \mathbf{R}_n}{\partial \mathbf{x}_n},\qquad
+    \mathbf{B}_n=\frac{\partial \mathbf{R}_n}{\partial \mathbf{x}_{n-1}},\qquad
+    \mathbf{C}_n=\frac{\partial \mathbf{R}_n}{\partial \mathbf{p}}.
+\end{equation}
+The trajectory Lagrangian is
+\begin{equation}
+    \mathcal{L}
+    =\Phi(\mathbf{x}_N,\mathbf{p})+\sum_{n=1}^{N}\ell_n(\mathbf{x}_n,\mathbf{p})
+    +\sum_{n=1}^{N}\boldsymbol{\lambda}_n^\top \mathbf{R}_n(\mathbf{x}_n,\mathbf{x}_{n-1},\mathbf{p},\mathbf{u}_n).
+    \label{eq:trajectory_lagrangian}
+\end{equation}
+Stationarity with respect to the terminal state gives
+\begin{equation}
+    \mathbf{A}_N^\top\boldsymbol{\lambda}_N
+    =-\nabla_{\mathbf{x}_N}\Phi-\nabla_{\mathbf{x}_N}\ell_N.
+    \label{eq:terminal_adjoint}
+\end{equation}
+For the earlier states, stationarity gives the recursion
+\begin{equation}
+    \mathbf{A}_n^\top\boldsymbol{\lambda}_n
+    =-\nabla_{\mathbf{x}_n}\ell_n-\mathbf{B}_{n+1}^\top\boldsymbol{\lambda}_{n+1},
+    \qquad n=N-1,\ldots,1.
+    \label{eq:backward_adjoint}
+\end{equation}
+A state $\mathbf{x}_n$ appears in both its own residual $\mathbf{R}_n$ and the next residual $\mathbf{R}_{n+1}$. The latter dependence introduces $\boldsymbol{\lambda}_{n+1}$ into \eqref{eq:backward_adjoint}. Therefore, the terminal adjoint must be computed first, followed by the remaining adjoints in reverse time order. Equivalently, the forward trajectory Jacobian is block lower triangular, while its transpose is block upper triangular.
+For a parameter-independent initial state, the gradient becomes
+\begin{equation}
+    \nabla_{\mathbf{p}} J
+    =\nabla_{\mathbf{p}}\Phi
+    +\sum_{n=1}^{N}\left(\nabla_{\mathbf{p}}\ell_n+\mathbf{C}_n^\top\boldsymbol{\lambda}_n\right),
+    \label{eq:time_adjoint_gradient}
+\end{equation}
+where the derivatives of $\Phi$ and $\ell_n$ are partial derivatives. If $\mathbf{x}_0=\mathbf{x}_0(\mathbf{p})$, the additional contribution is
+\begin{equation}
+    \left(\frac{\partial \mathbf{x}_0}{\partial \mathbf{p}}\right)^\top \mathbf{B}_1^\top\boldsymbol{\lambda}_1.
+    \label{eq:initial_state_contribution}
+\end{equation}
+It must be included when initialization depends on the parameters being differentiated.
+The discrete adjoint differentiates the discretized model used by the simulator. It requires access to the forward states, which can be stored or recovered through checkpointing and recomputation. JutulDarcy combines automatic differentiation of residual and objective terms with a backward adjoint solve~\cite{moyner2025jutuldarcy}. Automatic differentiation supplies local derivatives; the adjoint organizes their propagation through the implicit model. Accurate sensitivities require sufficiently converged forward and adjoint solves. Nonsmooth objectives, changes in active well controls, or changes in the accepted time-step sequence can also complicate derivative interpretation and verification.
+\subsection{Gradient Verification Using Finite Differences}
+\label{sec:gradient_verification}
+\vspace{-0.4cm}
+An independent numerical approximation helps verify that an adjoint calculation differentiates the intended simulation and objective. For parameter $p_i$, the central-difference estimate is
+\begin{equation}
+    g_i^{\mathrm{FD}}(h)
+    =\frac{J(\mathbf{p}+h \mathbf{e}_i)-J(\mathbf{p}-h \mathbf{e}_i)}{2h},
+    \label{eq:central_difference}
+\end{equation}
+where $\mathbf{e}_i$ is the $i$th coordinate vector. For a sufficiently smooth objective evaluated exactly, the truncation error is $\mathcal{O}(h^2)$. However, if each objective evaluation has numerical error of size $\epsilon_J$, differencing introduces an error of order $\epsilon_J/h$. Hence, reducing $h$ indefinitely does not necessarily improve agreement.
+Verification should compare $g_i^{\mathrm{FD}}(h)$ with the adjoint component over a range of perturbation sizes. Absolute errors are useful for components near zero; relative errors are informative when the compared values are appreciably nonzero. Perturbations should respect parameter scales and admissible values. Forward nonlinear tolerances, linear solver tolerances, and adjoint solve accuracy must be sufficiently strict to resolve the changes in $J$.
+Each perturbed run must reconstruct the parameter-dependent model consistently. For example, perturbing permeability requires updating any derived transmissibilities or well properties that depend on it, rather than modifying an array while retaining stale derived data. Parameter-dependent initialization must follow the same definition as in the adjoint calculation. The grid, external controls, simulation horizon, and objective must otherwise agree. A fixed accepted time grid is useful when checking a discrete adjoint that treats time steps as fixed. These checks establish whether discrepancies arise from derivative errors, numerical noise, or different definitions of the perturbed problem.
+\subsection{Parameterization and Interpretation}
+\label{sec:parameter_interpretation}
+\vspace{-0.4cm}
+Raw sensitivities depend on parameter units. Permeability expressed in SI units can produce numerically large derivatives simply because permeability values are small. For positive scalar permeability entries $K_i$, define dimensionless log-parameters
+\begin{equation}
+    \theta_i=\log\left(\frac{K_i}{K_{\mathrm{ref},i}}\right),
+    \qquad K_i=K_{\mathrm{ref},i}\exp(\theta_i),
+    \label{eq:log_permeability}
+\end{equation}
+where $K_{\mathrm{ref},i}>0$ is a fixed reference permeability and $\log$ denotes the natural logarithm. The chain rule gives
+\begin{equation}
+    \boxed{\frac{\partial J}{\partial\theta_i}
+    =K_i\frac{\partial J}{\partial K_i}}.
+    \label{eq:log_permeability_gradient}
+\end{equation}
+This is commonly written $\partial J/\partial\log K_i=K_i\,\partial J/\partial K_i$, with the reference scale understood. For small perturbations, $\delta\theta_i\approx\delta K_i/K_i$, so log-sensitivities compare responses to equal relative permeability changes. Their units are those of $J$, and the exponential parameterization preserves positivity. If finite differences are performed in $\theta$, they must be compared with the transformed gradient in \eqref{eq:log_permeability_gradient}.
+A positive log-sensitivity indicates that a small relative increase in local permeability increases the objective, while a negative value indicates a decrease. Ranking absolute values identifies influential entries under this particular perturbation convention. Such rankings remain dependent on the grid, objective, nominal model, and choice of parameterization; changing an entire region involves the combined contributions of its parameters.
+Sensitivity is local and does not by itself quantify uncertainty. A large gradient need not imply a large uncertain contribution if the corresponding parameter is well known. If a parameter covariance matrix $\boldsymbol{\Sigma}_{\mathbf{p}}$ is available, a first-order uncertainty approximation is
+\begin{equation}
+    \operatorname{Var}(J)\approx
+    \nabla_{\mathbf{p}} J^\top\boldsymbol{\Sigma}{\mathbf{p}}\nabla{\mathbf{p}} J.
+    \label{eq:linearized_uncertainty}
+\end{equation}
+The covariance must use the same parameterization as the gradient. This expression incorporates parameter variability and correlations, but remains a linearized approximation. Adjoint gradients alone therefore support local sensitivity analysis; conclusions about uncertainty require additional statistical information.
