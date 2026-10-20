@@ -42,8 +42,3 @@ results/raw/
 # Personal notes and logs
 /literature-notes/
 /project-log/
-
-# LaTeX build output
-/Fordypningsprosjekt_latex/out/
-/Fordypningsprosjekt_latex/main.pdf
-/Fordypningsprosjekt_latex/draft.tex
