@@ -93,8 +93,7 @@ Consider a discrete model
 with $\mathbf{x}\in\mathbb{R}^{m}$, $\mathbf{p}\in\mathbb{R}^{d}$, and $\mathbf{R}\in\mathbb{R}^{m}$. Assume that $\mathbf{R}$ and $F$ are differentiable and that the state Jacobian $\mathbf{R}_{\mathbf{x}}$ is nonsingular at the solution. The implicit function theorem then ensures a locally differentiable state map. Define
 \begin{equation*}
     \mathbf{R}_{\mathbf{x}}=\frac{\partial \mathbf{R}}{\partial \mathbf{x}},\qquad
-    \mathbf{R}_{\mathbf{p}}=\frac{\partial \mathbf{R}}{\partial \mathbf{p}},\qquad
-    F_{\mathbf{x}}=\nabla_{\mathbf{x}} F,\qquad F_{\mathbf{p}}=\nabla_{\mathbf{p}} F.
+    \mathbf{R}_{\mathbf{p}}=\frac{\partial \mathbf{R}}{\partial \mathbf{p}}.
 \end{equation*}
 
 Here, gradients of scalar functions are column vectors, so $\nabla_{\mathbf{x}} F\in\mathbb{R}^{m}$ and $\nabla_{\mathbf{p}} F\in\mathbb{R}^{d}$. Partial derivatives hold the other arguments fixed, whereas $\nabla_{\mathbf{p}} J$ is the total derivative through the simulated state.
@@ -102,7 +101,7 @@ Differentiating the residual and applying the chain rule gives
 \begin{equation*}
     \mathbf{R}_{\mathbf{x}} \mathbf{X}_{\mathbf{p}}+\mathbf{R}_{\mathbf{p}}=\mathbf{0}, \qquad
     \mathbf{X}_{\mathbf{p}}=\frac{\partial \mathbf{x}}{\partial \mathbf{p}}, \qquad
-    \nabla_{\mathbf{p}} J=\nabla_{\mathbf{p}} F+\mathbf{X}_{\mathbf{p}}^\top \nabla_{\mathbf{p}} F.
+    \nabla_{\mathbf{p}} J=\nabla_{\mathbf{p}} F+\mathbf{X}_{\mathbf{p}}^\top \nabla_{\mathbf{x}} F.
 \end{equation*}
 
 The matrix $\mathbf{X}_{\mathbf{p}}\in\mathbb{R}^{m\times d}$ contains the forward sensitivities. The adjoint method avoids constructing this matrix explicitly.
@@ -122,17 +121,18 @@ where $\symbf{\lambda}\in\mathbb{R}^{m}$. At a feasible state, $\mathcal{L}=J$. 
 \end{equation*}
 
 If $\symbf{\lambda}$ is chosen to satisfy the adjoint equation we get the following linear system for the adjoint variable, and the gradient can be computed without forming $\mathbf{X}_{\mathbf{p}}$ explicitly,
-\begin{equation}
-    \boxed{\mathbf{R}_{\mathbf{x}}^\top\symbf{\lambda}=-\nabla_{\mathbf{x}} F} \ .
-    \label{eq:adjoint_equation}
-\end{equation}
-As the adjoint equation no longer contains $\mathbf{X}_{\mathbf{p}}$. The resulting gradient is given by
 \begin{equation*}
-    \boxed{\nabla_{\mathbf{p}} J=\nabla_{\mathbf{p}} F+\mathbf{R}_{\mathbf{p}}^\top\symbf{\lambda}} \ .
+    \mathbf{R}_{\mathbf{x}}^\top\symbf{\lambda}=-\nabla_{\mathbf{x}} F \ .
+    \label{eq:adjoint_equation}
+\end{equation*}
+
+The resulting gradient is then given by
+\begin{equation*}
+    \nabla_{\mathbf{p}} J=\nabla_{\mathbf{p}} F+\mathbf{R}_{\mathbf{p}}^\top\symbf{\lambda} \ .
     \label{eq:adjoint_gradient}
 \end{equation*}
-This uses the positive residual term in \eqref{eq:adjoint_lagrangian}. If $\nabla_{\mathbf{x}} F$ instead denotes a row derivative, the right-hand side of \eqref{eq:adjoint_equation} is written $-\nabla_{\mathbf{x}} F^\top$. Both notations describe the same system. The derivation follows the implicit-system arguments presented by Bradley and Johnson~\cite{bradley2019pde,johnson2021adjoint}.
-For one scalar objective, a single adjoint linear system produces sensitivities with respect to all $d$ parameters. Increasing $d$ increases derivative assembly, storage, and gradient accumulation costs, but does not introduce one adjoint solve per parameter. Separate scalar objectives generally require separate adjoint right-hand sides. Consequently, the method is especially effective when the number of parameters is large and the number of objectives is small, such as in this case.
+This uses the positive residual term in \eqref{eq:adjoint_lagrangian}. The derivation follows the implicit-system arguments presented by Bradley and Johnson~\cite{bradley2019pde,johnson2021adjoint}.
+As the adjoint equation no longer contains $\mathbf{X}_{\mathbf{p}}$, for one scalar objective, a single adjoint linear system produces sensitivities with respect to all $d$ parameters. Increasing $d$ increases derivative assembly, storage, and gradient accumulation costs, but does not introduce one adjoint solve per parameter. Separate scalar objectives generally require separate adjoint right-hand sides. Consequently, the method is especially effective when the number of parameters is large and the number of objectives is small, such as in this case.
 
 \subsubsection{The Discrete Time-Dependent Adjoint}
 \vspace{-0.4cm}
@@ -205,8 +205,8 @@ Raw sensitivities depend on parameter units. Permeability expressed in SI units 
 \end{equation*}
 where $K_{\mathrm{ref},i}>0$ is a fixed reference permeability and $\log$ denotes the natural logarithm. The chain rule gives
 \begin{equation*}
-    \boxed{\frac{\partial J}{\partial\theta_i}
-    =K_i\frac{\partial J}{\partial K_i}}.
+    \frac{\partial J}{\partial\theta_i}
+    =K_i\frac{\partial J}{\partial K_i} \ .
     \label{eq:log_permeability_gradient}
 \end{equation*}
 This is commonly written $\partial J/\partial\log K_i=K_i\,\partial J/\partial K_i$, with the reference scale understood. For small perturbations, $\delta\theta_i\approx\delta K_i/K_i$, so log-sensitivities compare responses to equal relative permeability changes. Their units are those of $J$, and the exponential parameterization preserves positivity. If finite differences are performed in $\theta$, they must be compared with the transformed gradient in \eqref{eq:log_permeability_gradient}.
