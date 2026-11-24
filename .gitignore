@@ -42,3 +42,14 @@ results/raw/
 # Personal notes and logs
 /literature-notes/
 /project-log/
+
+# Agent-generated working files
+agent_experiments/*
+!agent_experiments/.gitkeep
+
+
+# Local working files
+/jutul-agent-A/
+/new_files/
+*.tar.gz
+*.patch

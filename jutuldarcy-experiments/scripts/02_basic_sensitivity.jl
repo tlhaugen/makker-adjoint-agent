@@ -57,12 +57,20 @@ system = ImmiscibleSystem(
     reference_densities = (rho_water, rho_gas)
 )
 
+densities = ConstantCompressibilityDensities(
+    p_ref = 1.0 * bar,
+    density_ref = [rho_water, rho_gas],
+    compressibility = [1e-6, 1e-4] ./ bar
+)
+
 model, parameters = setup_reservoir_model(
     reservoir,
     system,
     wells = [injector, producer],
     extra_out = true
 )
+
+replace_variables!(model, PhaseMassDensities = densities)
 
 state0 = setup_reservoir_state(
     model,
@@ -111,7 +119,11 @@ println("\nRunning forward simulation...")
 result = simulate_reservoir(
     case,
     output_substates = true,
-    info_level = 1
+    info_level = 1,
+    timesteps = :none,
+    max_nonlinear_iterations = 50,
+    tol_cnv = 1e-6,
+    tol_mb = 1e-10
 )
 
 well_results, states = result

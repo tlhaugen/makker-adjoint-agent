@@ -1,16 +1,16 @@
-J_base                 = 0.03562948869275884
+J_base                 = 0.12037605989545438
 stored states / dt     = 24 / 24
-ministeps (base)       = 32
-max |dJ/dlogK|         = 0.0006478876098425024
-i*                     = 7   dJ/dlogK = -0.0006478876098425024
-ranks 2, 3             = 121, 394
-Producer cell 400      = full 0.00043634391687598237,  WI fixed 0.00011091113641869421,  WI term 0.00032543278045728816
-Injector cell 1        = full 3.7299650337807044e-7,  WI fixed 3.729224632518264e-7,  WI term 7.404012624403117e-11
+ministeps (base)       = 26
+max |dJ/dlogK|         = 0.011526605208369935
+i*                     = 400   dJ/dlogK = 0.011526605208369935
+ranks 2, 3             = 380, 399
+Producer cell 400      = full 0.011526605208369935,  WI fixed 0.002940390411404357,  WI term 0.008586214796965579
+Injector cell 1        = full 1.0079389996442551e-5,  WI fixed 1.0077581269820957e-5,  WI term 1.808726621593671e-9
 rerun: rel. change J = 0.0,  g = 0.0
-near-zero non-well cell = 155   dJ/dlogK = -3.26870313828018e-6   (|g|/max|g| = 0.005045170008845797)
-D_v J full             = 8.663435743678838e-5
-D_v J WI fixed         = 0.00011440658871864011
-ministeps (tight)      = 32
-tight vs default: rel. change J = 0.0002413614506765543,  g (2-norm) = 7.695340125462663e-5,  max |Δg|/max|g| = 0.00016518697407172806
+near-zero non-well cell = 258   dJ/dlogK = -1.3459549045756423e-5   (|g|/max|g| = 0.0011676941130926302)
+D_v J full             = -0.0006805870808232664
+D_v J WI fixed         = 5.2155163288800685e-5
+ministeps (tight)      = 26
+tight vs case: rel. change J = 7.604574546153557e-10,  g (2-norm) = 2.3594040990829003e-6,  max |Δg|/max|g| = 3.140245439624804e-6
 i* unchanged           = true
-epsilon_ref            = 0.0002413614506765543
+epsilon_ref            = 2.3594040990829003e-6

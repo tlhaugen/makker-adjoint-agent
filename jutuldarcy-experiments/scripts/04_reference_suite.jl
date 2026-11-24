@@ -1,5 +1,3 @@
-# Run from jutuldarcy-experiments:  julia --project=. scripts/04_reference_suite.jl
-
 using Jutul
 using JutulDarcy
 using LinearAlgebra
@@ -27,6 +25,9 @@ system = ImmiscibleSystem(
     (AqueousPhase(), VaporPhase()),
     reference_densities = (rho_water, rho_gas)
 )
+densities = ConstantCompressibilityDensities(
+    p_ref = 1.0 * bar, density_ref = [rho_water, rho_gas], compressibility = [1e-6, 1e-4] ./ bar
+)
 
 cell_ij(i, j) = i + (j - 1) * nx
 const WELL_CELLS = Dict(:Injector => [cell_ij(1, 1)], :Producer => [cell_ij(nx, ny)])
@@ -41,6 +42,7 @@ function build_case(K)
         wells = [injector, producer],
         extra_out = true
     )
+    replace_variables!(model, PhaseMassDensities = densities)
     state0 = setup_reservoir_state(
         model, Pressure = 150.0 * bar, Saturations = [1.0, 0.0]
     )
@@ -66,15 +68,14 @@ function objective_function(model, state, Δt, step_i, forces)
     return -Δt * gas_rate / (inj_rate * total_time)
 end
 
-objective_value(case, result) = Jutul.evaluate_objective(
-    objective_function, case.model, result.result.states, case.dt, case.forces
-)
+objective_value(case, result) = Jutul.evaluate_objective(objective_function, case, result.result)
 
-const DEFAULT_TOL = NamedTuple()
-const TIGHT_TOL = (tol_cnv = 1e-6, tol_mb = 1e-10, rtol = 1e-10)
+const CASE_TOL = (tol_cnv = 1e-6, tol_mb = 1e-10)
+const TIGHT_TOL = (tol_cnv = 1e-8, tol_mb = 1e-11, rtol = 1e-12)
 
-run_forward(case; tol = DEFAULT_TOL) = simulate_reservoir(
-    case; output_substates = true, info_level = -1, tol...
+run_forward(case; tol = CASE_TOL) = simulate_reservoir(
+    case; output_substates = true, info_level = -1,
+    timesteps = :none, max_nonlinear_iterations = 50, tol...
 )
 
 function n_ministeps(result)
@@ -103,7 +104,7 @@ function log_gradients(case, result, K)
     return g_full, g_wi_fixed
 end
 
-function J_of_K(K; tol = DEFAULT_TOL, fixed_wi = false)
+function J_of_K(K; tol = CASE_TOL, fixed_wi = false)
     case, _ = build_case(K)
     if fixed_wi
         for (w, wi) in WI_BASE
@@ -128,7 +129,7 @@ mkpath(outdir)
 fd_header = ["label" "definition" "h" "J_plus" "J_minus" "g_fd" "g_adj" "abs_err" "rel_err" "scaled_err" "ministeps_plus" "ministeps_minus"]
 const REL = 9
 
-function fd_rows(label, v, g_adj, hs; tol = DEFAULT_TOL, fixed_wi = false)
+function fd_rows(label, v, g_adj, hs; tol = CASE_TOL, fixed_wi = false)
     definition = fixed_wi ? "wi_fixed" : "full"
     rows = Vector{Any}[]
     for h in hs
@@ -240,7 +241,7 @@ tol_scaled = maximum(abs, g_tight - g) / G_SCALE
 eps_ref = max(det_J, det_g, tol_J, tol_g)
 
 note("ministeps (tight)      = ", n_ministeps(result_tight))
-note("tight vs default: rel. change J = ", tol_J, ",  g (2-norm) = ", tol_g,
+note("tight vs case: rel. change J = ", tol_J, ",  g (2-norm) = ", tol_g,
      ",  max |Δg|/max|g| = ", tol_scaled)
 note("i* unchanged           = ", argmax(abs.(g_tight)) == i_star)
 note("epsilon_ref            = ", eps_ref)
@@ -262,7 +263,7 @@ ax = Axis(
     title = "Central difference vs. adjoint, cell $i_star"
 )
 keep(h, e) = (h[e .> 0], e[e .> 0])
-scatterlines!(ax, keep(hs_sweep, rel_default)..., label = "Default tolerances")
+scatterlines!(ax, keep(hs_sweep, rel_default)..., label = "Case tolerances")
 scatterlines!(ax, keep(hs_tight, rel_tight)..., label = "Tight tolerances", marker = :utriangle)
 lines!(ax, hs_sweep, rel_default[1] .* (hs_sweep ./ hs_sweep[1]) .^ 2,
        linestyle = :dash, color = :gray, label = "O(h²)")

@@ -39,6 +39,12 @@ system = ImmiscibleSystem(
     reference_densities = (rho_water, rho_gas)
 )
 
+densities = ConstantCompressibilityDensities(
+    p_ref = 1.0 * bar,
+    density_ref = [rho_water, rho_gas],
+    compressibility = [1e-6, 1e-4] ./ bar
+)
+
 function build_case(K)
 
     reservoir = reservoir_domain(
@@ -67,6 +73,8 @@ function build_case(K)
         wells = [injector, producer],
         extra_out = true
     )
+
+    replace_variables!(model, PhaseMassDensities = densities)
 
     state0 = setup_reservoir_state(
         model,
@@ -127,10 +135,8 @@ function objective_value(case, result)
 
     return Jutul.evaluate_objective(
         objective_function,
-        case.model,
-        result.result.states,
-        case.dt,
-        case.forces
+        case,
+        result.result
     )
 end
 
@@ -139,7 +145,11 @@ println("Running base simulation...")
 result_base = simulate_reservoir(
     case_base,
     output_substates = true,
-    info_level = 0
+    info_level = 0,
+    timesteps = :none,
+    max_nonlinear_iterations = 50,
+    tol_cnv = 1e-6,
+    tol_mb = 1e-10
 )
 
 J_base = objective_value(
@@ -194,13 +204,21 @@ for ε in eps_values
     result_plus = simulate_reservoir(
         case_plus,
         output_substates = true,
-        info_level = 0
+        info_level = 0,
+        timesteps = :none,
+        max_nonlinear_iterations = 50,
+        tol_cnv = 1e-6,
+        tol_mb = 1e-10
     )
 
     result_minus = simulate_reservoir(
         case_minus,
         output_substates = true,
-        info_level = 0
+        info_level = 0,
+        timesteps = :none,
+        max_nonlinear_iterations = 50,
+        tol_cnv = 1e-6,
+        tol_mb = 1e-10
     )
 
     J_plus = objective_value(
