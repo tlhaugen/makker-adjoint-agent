@@ -1,0 +1,82 @@
+
+=== A. Base run and adjoint ===
+Progress   8%|███▎                                      |  ETA: 0:02:50[KProgress  12%|████▉                                     |  ETA: 0:02:40[KProgress 100%|██████████████████████████████████████████| Time: 0:00:20[K
+J_base                 = 0.12037597765682233
+stored states / dt     = 24 / 24
+ministeps (base)       = 26
+max |dJ/dlogK|         = 0.011527222089008929
+i*                     = 400   dJ/dlogK = 0.011527222089008929
+ranks 2, 3             = 399, 380
+Producer cell 400      = full 0.011527222089008929,  WI fixed 0.0029405469210154966,  WI term 0.008586675167993432
+Injector cell 1        = full 1.0057818630332209e-5,  WI fixed 1.0056009900445388e-5,  WI term 1.8087298868209794e-9
+
+=== B. Determinism ===
+rerun: rel. change J = 0.0,  g = 0.0
+
+=== C. h-sweep, cell 400 ===
+  cell_400           full     h=1e-01  g_fd= 1.1540804525e-02  g_adj= 1.1527222089e-02  rel=1.18e-03  scaled=1.18e-03  ministeps=(26,26)
+  cell_400           full     h=1e-02  g_fd= 1.1527384406e-02  g_adj= 1.1527222089e-02  rel=1.41e-05  scaled=1.41e-05  ministeps=(26,26)
+  cell_400           full     h=1e-03  g_fd= 1.1527250006e-02  g_adj= 1.1527222089e-02  rel=2.42e-06  scaled=2.42e-06  ministeps=(26,26)
+  cell_400           full     h=1e-04  g_fd= 1.1527248662e-02  g_adj= 1.1527222089e-02  rel=2.31e-06  scaled=2.31e-06  ministeps=(26,26)
+  cell_400           full     h=1e-05  g_fd= 1.1527248645e-02  g_adj= 1.1527222089e-02  rel=2.30e-06  scaled=2.30e-06  ministeps=(26,26)
+  cell_400           full     h=1e-06  g_fd= 1.1527248649e-02  g_adj= 1.1527222089e-02  rel=2.30e-06  scaled=2.30e-06  ministeps=(26,26)
+  cell_400           full     h=1e-07  g_fd= 1.1527249086e-02  g_adj= 1.1527222089e-02  rel=2.34e-06  scaled=2.34e-06  ministeps=(26,26)
+
+=== D. Additional components and well cells ===
+near-zero non-well cell = 353   dJ/dlogK = -1.345234698183035e-5   (|g|/max|g| = 0.0011670068363354433)
+  cell_399           full     h=1e-02  g_fd= 2.1737865984e-03  g_adj= 2.1738113315e-03  rel=1.14e-05  scaled=2.15e-06  ministeps=(26,26)
+  cell_399           full     h=1e-03  g_fd= 2.1737955661e-03  g_adj= 2.1738113315e-03  rel=7.25e-06  scaled=1.37e-06  ministeps=(26,26)
+  cell_399           full     h=1e-04  g_fd= 2.1737956557e-03  g_adj= 2.1738113315e-03  rel=7.21e-06  scaled=1.36e-06  ministeps=(26,26)
+  cell_380           full     h=1e-02  g_fd= 2.1737872811e-03  g_adj= 2.1738098385e-03  rel=1.04e-05  scaled=1.96e-06  ministeps=(26,26)
+  cell_380           full     h=1e-03  g_fd= 2.1737962487e-03  g_adj= 2.1738098385e-03  rel=6.25e-06  scaled=1.18e-06  ministeps=(26,26)
+  cell_380           full     h=1e-04  g_fd= 2.1737963381e-03  g_adj= 2.1738098385e-03  rel=6.21e-06  scaled=1.17e-06  ministeps=(26,26)
+  cell_353           full     h=1e-02  g_fd=-1.3460669013e-05  g_adj=-1.3452346982e-05  rel=6.19e-04  scaled=7.22e-07  ministeps=(26,26)
+  cell_353           full     h=1e-03  g_fd=-1.3458715427e-05  g_adj=-1.3452346982e-05  rel=4.73e-04  scaled=5.52e-07  ministeps=(26,26)
+  cell_353           full     h=1e-04  g_fd=-1.3458695824e-05  g_adj=-1.3452346982e-05  rel=4.72e-04  scaled=5.51e-07  ministeps=(26,26)
+  Producer_cell_400  full     h=1e-02  g_fd= 1.1527384406e-02  g_adj= 1.1527222089e-02  rel=1.41e-05  scaled=1.41e-05  ministeps=(26,26)
+  Producer_cell_400  full     h=1e-03  g_fd= 1.1527250006e-02  g_adj= 1.1527222089e-02  rel=2.42e-06  scaled=2.42e-06  ministeps=(26,26)
+  Producer_cell_400  full     h=1e-04  g_fd= 1.1527248662e-02  g_adj= 1.1527222089e-02  rel=2.31e-06  scaled=2.31e-06  ministeps=(26,26)
+  Producer_cell_400  wi_fixed h=1e-02  g_fd= 2.9405925475e-03  g_adj= 2.9405469210e-03  rel=1.55e-05  scaled=3.96e-06  ministeps=(26,26)
+  Producer_cell_400  wi_fixed h=1e-03  g_fd= 2.9405479628e-03  g_adj= 2.9405469210e-03  rel=3.54e-07  scaled=9.04e-08  ministeps=(26,26)
+  Producer_cell_400  wi_fixed h=1e-04  g_fd= 2.9405475168e-03  g_adj= 2.9405469210e-03  rel=2.03e-07  scaled=5.17e-08  ministeps=(26,26)
+  Injector_cell_1    full     h=1e-02  g_fd= 1.0079789046e-05  g_adj= 1.0057818630e-05  rel=2.18e-03  scaled=1.91e-06  ministeps=(26,26)
+  Injector_cell_1    full     h=1e-03  g_fd= 1.0079625967e-05  g_adj= 1.0057818630e-05  rel=2.17e-03  scaled=1.89e-06  ministeps=(26,26)
+  Injector_cell_1    full     h=1e-04  g_fd= 1.0079624566e-05  g_adj= 1.0057818630e-05  rel=2.17e-03  scaled=1.89e-06  ministeps=(26,26)
+  Injector_cell_1    wi_fixed h=1e-02  g_fd= 1.0076759428e-05  g_adj= 1.0056009900e-05  rel=2.06e-03  scaled=1.80e-06  ministeps=(26,26)
+  Injector_cell_1    wi_fixed h=1e-03  g_fd= 1.0076596488e-05  g_adj= 1.0056009900e-05  rel=2.05e-03  scaled=1.79e-06  ministeps=(26,26)
+  Injector_cell_1    wi_fixed h=1e-04  g_fd= 1.0076594628e-05  g_adj= 1.0056009900e-05  rel=2.05e-03  scaled=1.79e-06  ministeps=(26,26)
+
+=== E. Directional derivative ===
+D_v J full             = -0.0006806132214127522
+D_v J WI fixed         = 5.2168310482567586e-5
+  random_v           full     h=1e-01  g_fd=-6.8062952487e-04  g_adj=-6.8061322141e-04  rel=2.40e-05  scaled=1.41e-06  ministeps=(26,26)
+  random_v           full     h=1e-02  g_fd=-6.8062234230e-04  g_adj=-6.8061322141e-04  rel=1.34e-05  scaled=7.91e-07  ministeps=(26,26)
+  random_v           full     h=1e-03  g_fd=-6.8062227045e-04  g_adj=-6.8061322141e-04  rel=1.33e-05  scaled=7.85e-07  ministeps=(26,26)
+  random_v           wi_fixed h=1e-02  g_fd= 5.2161390748e-05  g_adj= 5.2168310483e-05  rel=1.33e-04  scaled=6.00e-07  ministeps=(26,26)
+  random_v           wi_fixed h=1e-03  g_fd= 5.2161408547e-05  g_adj= 5.2168310483e-05  rel=1.32e-04  scaled=5.99e-07  ministeps=(26,26)
+
+=== F. Tight tolerances ===
+ministeps (tight)      = 26
+tight vs case: rel. change J = 6.824209652521193e-7,  g (2-norm) = 6.180726861721273e-7,  max |Δg|/max|g| = 6.398921817768409e-7
+i* unchanged           = true
+epsilon_ref            = 6.824209652521193e-7
+  cell_400_tight     full     h=1e-02  g_fd= 1.1527233543e-02  g_adj= 1.1527229465e-02  rel=3.54e-07  scaled=3.54e-07  ministeps=(26,26)
+  cell_400_tight     full     h=1e-03  g_fd= 1.1527099142e-02  g_adj= 1.1527229465e-02  rel=1.13e-05  scaled=1.13e-05  ministeps=(26,26)
+  cell_400_tight     full     h=1e-04  g_fd= 1.1527097798e-02  g_adj= 1.1527229465e-02  rel=1.14e-05  scaled=1.14e-05  ministeps=(26,26)
+  cell_400_tight     full     h=1e-05  g_fd= 1.1527097787e-02  g_adj= 1.1527229465e-02  rel=1.14e-05  scaled=1.14e-05  ministeps=(26,26)
+
+=== G. Gradient through the case setup function ===
+[92;1mJutul:[0m Simulating 1 year, 50.68 weeks as 24 report steps
+Progress   8%|███▍                                      |  ETA: 0:00:01[K
+   Progress: Solving step 2/24 (8.33% of time interval complete)[K
+      Stats: 35 iterations in 28.43 ms (812.27 μs each)[K[A[A
+
+[K[A[K[AProgress 100%|██████████████████████████████████████████| Time: 0:00:00[K
+   Progress: Solved step 24/24[K
+      Stats: 83 iterations in 65.46 ms (788.73 μs each)[K
+Progress   8%|███▎                                      |  ETA: 0:00:02[KProgress 100%|██████████████████████████████████████████| Time: 0:00:00[K
+setup function: dJ/dlogK cell 400 = 0.011527222277744307
+setup function vs full: rel. 2-norm = 6.997217247005519e-8,  max |diff|/max|g| = 2.2028997168776077e-8
+setup function vs WI fixed: rel. 2-norm = 0.6692103907616531
+
+Results written to /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/jutuldarcy-experiments/reference_output

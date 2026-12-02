@@ -121,9 +121,7 @@ result = simulate_reservoir(
     output_substates = true,
     info_level = 1,
     timesteps = :none,
-    max_nonlinear_iterations = 50,
-    tol_cnv = 1e-6,
-    tol_mb = 1e-10
+    max_nonlinear_iterations = 50
 )
 
 well_results, states = result

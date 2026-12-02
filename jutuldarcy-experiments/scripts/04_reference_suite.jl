@@ -70,7 +70,7 @@ end
 
 objective_value(case, result) = Jutul.evaluate_objective(objective_function, case, result.result)
 
-const CASE_TOL = (tol_cnv = 1e-6, tol_mb = 1e-10)
+const CASE_TOL = NamedTuple()   # JutulDarcy's default nonlinear tolerances
 const TIGHT_TOL = (tol_cnv = 1e-8, tol_mb = 1e-11, rtol = 1e-12)
 
 run_forward(case; tol = CASE_TOL) = simulate_reservoir(
@@ -250,6 +250,24 @@ hs_tight = [1e-2, 1e-3, 1e-4, 1e-5]
 rows_tight = fd_rows("cell_$(i_star)_tight", unit_vector(i_star), g_tight[i_star], hs_tight; tol = TIGHT_TOL)
 write_table("fd_tight.csv", rows_tight)
 
+# G. Independent check: gradient through a setup function that rebuilds the whole case,
+# wells included, so that the well indices follow the permeability.
+println("\n=== G. Gradient through the case setup function ===")
+try
+    setup_from_logK(D, step_info = missing) = build_case(exp.(D[:logK]))[1]
+    dopt = Jutul.DictParameters(Dict(:logK => log.(K_base)), setup_from_logK, strict = false, verbose = false)
+    Jutul.free_optimization_parameter!(dopt, :logK, abs_min = -40.0, abs_max = -20.0)
+    sim_arg = (output_substates = true, timesteps = :none, max_nonlinear_iterations = 50, CASE_TOL...)
+    out = JutulDarcy.parameters_gradient_reservoir(dopt, objective_function; simulator_arg = sim_arg)
+    g_setup = vec((out isa Tuple ? out[end] : out)[:logK])
+    note("setup function: dJ/dlogK cell $(i_star) = ", g_setup[i_star])
+    note("setup function vs full: rel. 2-norm = ", norm(g_setup - g) / norm(g),
+         ",  max |diff|/max|g| = ", maximum(abs, g_setup - g) / G_SCALE)
+    note("setup function vs WI fixed: rel. 2-norm = ", norm(g_setup - g_wi) / norm(g_wi))
+catch err
+    note("setup-function gradient failed: ", sprint(showerror, err)[1:min(end, 500)])
+end
+
 # h-sweep figure
 rel_default = [r[REL] for r in rows_sweep]
 rel_tight = [r[REL] for r in rows_tight]
@@ -260,15 +278,14 @@ ax = Axis(
     xscale = log10, yscale = log10,
     xlabel = "Perturbation size h",
     ylabel = "Relative error",
-    title = "Central difference vs. adjoint, cell $i_star"
 )
 keep(h, e) = (h[e .> 0], e[e .> 0])
-scatterlines!(ax, keep(hs_sweep, rel_default)..., label = "Case tolerances")
-scatterlines!(ax, keep(hs_tight, rel_tight)..., label = "Tight tolerances", marker = :utriangle)
+scatterlines!(ax, keep(hs_sweep, rel_default)..., label = "Default tolerances")
+scatterlines!(ax, keep(hs_tight, rel_tight)..., label = "Tightened tolerances", marker = :utriangle)
 lines!(ax, hs_sweep, rel_default[1] .* (hs_sweep ./ hs_sweep[1]) .^ 2,
        linestyle = :dash, color = :gray, label = "O(h²)")
 ylims!(ax, max(1e-12, 0.1 * minimum(filter(>(0), vcat(rel_default, rel_tight)))), nothing)
-axislegend(ax, position = :rb)
+axislegend(ax, position = :lt)
 save(joinpath(outdir, "fd_hsweep.pdf"), fig)
 save(joinpath(outdir, "fd_hsweep.png"), fig)
 

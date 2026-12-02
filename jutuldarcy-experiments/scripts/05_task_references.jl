@@ -24,7 +24,7 @@ const REGION_MAX = isempty(ARGS) ? 6 : parse(Int, ARGS[1])
 cell_ij(i, j) = i + (j - 1) * nx
 
 # Simulation settings, as stated in the prompts
-const CASE_TOL = (tol_cnv = 1e-6, tol_mb = 1e-10)
+const CASE_TOL = NamedTuple()   # JutulDarcy's default nonlinear tolerances
 const CASE_STEPPING = (timesteps = :none, max_nonlinear_iterations = 50)
 const TIGHT_TOL = (tol_cnv = 1e-8, tol_mb = 1e-11, rtol = 1e-12)
 const EPS_FLOOR = 1e-4
@@ -143,7 +143,7 @@ function reference(spec)
 end
 
 jutuldarcy_version = string(pkgversion(JutulDarcy))
-outroot = joinpath(@__DIR__, "..", "..", "jutul-agent", "src", "jutul_agent", "eval", "tasks",
+outroot = joinpath(@__DIR__, "..", "..", "jutul-agent", "src", "makker", "eval", "tasks",
                    "_sensitivity_reference")
 
 println("\n=== base (T1, T3-T6) ===")

@@ -1,3 +1,5 @@
+using DelimitedFiles
+using DelimitedFiles
 nx, ny = 20, 20
 d, h = readdlm(joinpath(@__DIR__, "..", "reference_output", "gradient_logK.csv"), ',', header = true)
 g = d[:, findfirst(==("dJ_dlogK_full"), vec(h))]

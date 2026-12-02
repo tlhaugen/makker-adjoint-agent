@@ -147,9 +147,7 @@ result_base = simulate_reservoir(
     output_substates = true,
     info_level = 0,
     timesteps = :none,
-    max_nonlinear_iterations = 50,
-    tol_cnv = 1e-6,
-    tol_mb = 1e-10
+    max_nonlinear_iterations = 50
 )
 
 J_base = objective_value(
@@ -206,9 +204,7 @@ for ε in eps_values
         output_substates = true,
         info_level = 0,
         timesteps = :none,
-        max_nonlinear_iterations = 50,
-        tol_cnv = 1e-6,
-        tol_mb = 1e-10
+        max_nonlinear_iterations = 50
     )
 
     result_minus = simulate_reservoir(
@@ -216,9 +212,7 @@ for ε in eps_values
         output_substates = true,
         info_level = 0,
         timesteps = :none,
-        max_nonlinear_iterations = 50,
-        tol_cnv = 1e-6,
-        tol_mb = 1e-10
+        max_nonlinear_iterations = 50
     )
 
     J_plus = objective_value(
