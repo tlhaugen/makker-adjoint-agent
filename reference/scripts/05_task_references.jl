@@ -143,7 +143,7 @@ function reference(spec)
 end
 
 jutuldarcy_version = string(pkgversion(JutulDarcy))
-outroot = joinpath(@__DIR__, "..", "..", "jutul-agent", "src", "makker", "eval", "tasks",
+outroot = joinpath(@__DIR__, "..", "..", "makker", "src", "makker", "eval", "tasks",
                    "_sensitivity_reference")
 
 println("\n=== base (T1, T3-T6) ===")

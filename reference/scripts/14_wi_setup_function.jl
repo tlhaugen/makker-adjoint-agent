@@ -1,4 +1,4 @@
-# Run from jutuldarcy-experiments:  julia --project=. scripts/14_wi_setup_function.jl
+# Run from reference:  julia --project=. scripts/14_wi_setup_function.jl
 # Gradient through a setup function that rebuilds the whole case from log-permeability.
 # With a defaulted (NaN) well index, setup_parameters computes WI from the permeability,
 # so the derivative should include the well-index term.

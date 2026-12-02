@@ -1,4 +1,4 @@
-# Run from jutuldarcy-experiments:  julia --project=. scripts/11_wi_nan_test.jl
+# Run from reference:  julia --project=. scripts/11_wi_nan_test.jl
 # Tests whether a NaN well index makes the adjoint return the full (total) permeability
 # derivative, including the dependence of the Peaceman well index on permeability.
 

@@ -1,4 +1,4 @@
-# Run from jutuldarcy-experiments:  julia --project=. scripts/12_defaults_and_wi_source.jl
+# Run from reference:  julia --project=. scripts/12_defaults_and_wi_source.jl
 # (1) JutulDarcy default solver settings and whether they keep the discrete problem fixed,
 # (2) where the permeability gradient is mapped back, to see how well indices are handled.
 

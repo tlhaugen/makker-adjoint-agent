@@ -3,7 +3,7 @@
 Tool calls and results are read from Makker's session trace, which is complete
 even when a run is stopped by a limit (the Inspect message history is then empty).
 
-Usage (from jutul-agent):
+Usage (from makker):
     uv run python logs/inspect_runs.py                                 # all runs in logs/pilot/A and B
     uv run python logs/inspect_runs.py "logs/pilot/B/2026-11-25*.eval"  # selected runs
     uv run python logs/inspect_runs.py "logs/pilot/B/2026-11-25*.eval" 12   # show the last 12 calls

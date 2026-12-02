@@ -1,4 +1,4 @@
-# Run from jutuldarcy-experiments:  julia --project=. scripts/13_wi_optimization_path.jl
+# Run from reference:  julia --project=. scripts/13_wi_optimization_path.jl
 # Does the DictParameters optimization path (which re-runs setup_parameters on the full
 # model) give the full dJ/dlogK, including the dependence of the well index on permeability?
 

@@ -23,33 +23,21 @@ Manifest-v*.toml
 # VS Code
 .vscode/
 
-# Generated results / temporary files
+# Generated and temporary files
 output/
 tmp/
 logs/
 *.log
+*.tar.gz
+*.patch
 
 # Large simulation data
 data/generated/
 results/raw/
 
-# Existing external repository
-/jutul-agent/
+# Makker fork and its worktrees (separate repository: github.com/tlhaugen/jutul-agent)
+/makker/
+/makker-cond-*/
 
-# Jutul-agent runtime workspace
-/jutul-agent-workspace/
-
-# Personal notes and logs
-/literature-notes/
-/project-log/
-
-# Agent-generated working files
-agent_experiments/*
-!agent_experiments/.gitkeep
-
-
-# Local working files
-/jutul-agent-A/
-/new_files/
-*.tar.gz
-*.patch
+# Personal notes
+/notes/
