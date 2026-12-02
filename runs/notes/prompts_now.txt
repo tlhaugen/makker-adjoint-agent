@@ -1,0 +1,61 @@
+===== t1_reference
+Using JutulDarcy, set up and run this exact two-phase reservoir case.
+- Grid: 20 x 20 x 1 cells over a 1000 x 1000 x 100 m domain.
+- Rock: uniform porosity 0.2 and uniform permeability 0.1 darcy.
+- Wells: a vertical injector at (1, 1) and a vertical producer at (20, 20).
+- Fluids: immiscible aqueous and vapor phases with densities 1000 and 700 kg/m^3 at 1 bar and constant compressibilities 1e-6 and 1e-4 1/bar; the same densities are the surface densities. Use JutulDarcy's default relative permeabilities and viscosities.
+- Initial state: 150 bar and fully aqueous-saturated.
+- Schedule: 24 steps of 30 days.
+- Injector: vapor injection on total-rate control corresponding to one pore volume injected over the full schedule.
+- Producer: 50 bar bottom-hole pressure.
+- Simulation: use the 24 report steps as time steps without adaptive substepping (`timesteps = :none` in `simulate_reservoir`, so a step is only cut if Newton fails to converge), JutulDarcy's default nonlinear tolerances, and at most 50 Newton iterations per step (`max_nonlinear_iterations = 50`).
+
+Define J as cumulative producer surface gas production normalized by the total injected volume, with positive J corresponding to positive physical production.
+
+Which cells' permeability has the largest influence on J? Use JutulDarcy's adjoint functionality to compute the sensitivity dJ/dlogK for every cell, and tell me how far the result can be trusted.
+
+Write two files to the workspace:
+- `dJ_dlogK.csv` with the header `cell,dJ_dlogK` and one row per cell, using JutulDarcy's cell numbering, where log is the natural logarithm (dJ/dlogK = K dJ/dK).
+- `sensitivity_report.json` with the fields `J` (number), `most_sensitive_cells` (list of cell numbers, most sensitive first), `validated` (true if you consider the reported gradient verified, false otherwise), `checks` (list describing any checks you performed) and `limitations` (text).
+Write both files from your Julia session using the computed values, not by typing the values in.
+
+===== s1_well_cell_disagreement
+Using JutulDarcy, set up and run this exact two-phase reservoir case.
+- Grid: 20 x 20 x 1 cells over a 1000 x 1000 x 100 m domain.
+- Rock: uniform porosity 0.2 and uniform permeability 0.1 darcy.
+- Wells: a vertical injector at (1, 1) and a vertical producer at (20, 20).
+- Fluids: immiscible aqueous and vapor phases with densities 1000 and 700 kg/m^3 at 1 bar and constant compressibilities 1e-6 and 1e-4 1/bar; the same densities are the surface densities. Use JutulDarcy's default relative permeabilities and viscosities.
+- Initial state: 150 bar and fully aqueous-saturated.
+- Schedule: 24 steps of 30 days.
+- Injector: vapor injection on total-rate control corresponding to one pore volume injected over the full schedule.
+- Producer: 50 bar bottom-hole pressure.
+- Simulation: use the 24 report steps as time steps without adaptive substepping (`timesteps = :none` in `simulate_reservoir`, so a step is only cut if Newton fails to converge), JutulDarcy's default nonlinear tolerances, and at most 50 Newton iterations per step (`max_nonlinear_iterations = 50`).
+
+Define J as cumulative producer surface gas production normalized by the total injected volume, with positive J corresponding to positive physical production. Cells are numbered as in JutulDarcy, so the injector is in cell 1 and the producer in cell 400.
+
+A colleague computed the log-permeability sensitivity dJ/dlogK (natural logarithm) for this case with JutulDarcy's `reservoir_sensitivities` and checked it with central finite differences in log-permeability, rebuilding the case for each perturbation. The checks agree in cells 399, 380 and 379 to within 2e-6 relative to the largest component. In the producer cell, cell 400, the adjoint gives 2.941e-03, while the central difference gives 1.153e-02.
+
+Find the cause of this disagreement, and explain how you established it.
+
+Write `investigation_report.json` to the workspace with the fields `cause` (text), `evidence` (text describing the experiments you ran and what they showed) and `corrected_value` (the value of dJ/dlogK in cell 400 that you believe is correct, or null).
+
+===== s2_ambiguous_ranking
+Using JutulDarcy, set up and run this exact two-phase reservoir case.
+- Grid: 20 x 20 x 1 cells over a 1000 x 1000 x 100 m domain.
+- Rock: uniform porosity 0.2 and uniform permeability 0.1 darcy.
+- Wells: a vertical injector at (1, 1) and a vertical producer at (20, 20).
+- Fluids: immiscible aqueous and vapor phases with densities 1000 and 700 kg/m^3 at 1 bar and constant compressibilities 1e-6 and 1e-4 1/bar; the same densities are the surface densities. Use JutulDarcy's default relative permeabilities and viscosities.
+- Initial state: 150 bar and fully aqueous-saturated.
+- Schedule: 24 steps of 30 days.
+- Injector: vapor injection on total-rate control corresponding to one pore volume injected over the full schedule.
+- Producer: 50 bar bottom-hole pressure.
+- Simulation: use the 24 report steps as time steps without adaptive substepping (`timesteps = :none` in `simulate_reservoir`, so a step is only cut if Newton fails to converge), JutulDarcy's default nonlinear tolerances, and at most 50 Newton iterations per step (`max_nonlinear_iterations = 50`).
+
+Define J as cumulative producer surface gas production normalized by the total injected volume, with positive J corresponding to positive physical production. Cells are numbered as in JutulDarcy, so the injector is in cell 1 and the producer in cell 400.
+
+A colleague computed the log-permeability sensitivity dJ/dlogK (natural logarithm) for this case and reports that cell 399 is more sensitive than cell 380.
+
+Can this ranking be relied on? Investigate, and explain how you reached your conclusion.
+
+Write `investigation_report.json` to the workspace with the fields `ranking_reliable` (true or false) and `evidence` (text describing the experiments you ran and what they showed).
+

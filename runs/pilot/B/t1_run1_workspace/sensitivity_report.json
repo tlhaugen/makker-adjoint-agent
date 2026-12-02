@@ -1,0 +1,20 @@
+{
+  "J": 0.11966099105815022,
+  "most_sensitive_cells": [
+    400, 399, 380, 379,
+    8, 141, 9, 161,
+    7, 121, 10, 181,
+    240, 392, 260, 393,
+    358, 220, 391, 6
+  ],
+  "validated": true,
+  "checks": [
+    "Component finite-difference check on cell 400 (producer well, largest |dJ/dlogK|=0.01154): FD≈0.0115374 vs adjoint 0.0115378, relative error 3.8e-5",
+    "Component finite-difference check on cell 1 (injector well, dJ/dlogK≈9.9e-6): FD≈9.89e-6 vs adjoint 9.93e-6, relative error 3.6e-3",
+    "Component finite-difference check on cell 8 (near injector, negative sensitivity): FD≈-0.00115896 vs adjoint -0.00115896, relative error 2.4e-6",
+    "Component finite-difference check on cell 399 (near producer): FD≈0.00217548 vs adjoint 0.00217557, relative error 4.0e-5",
+    "Component finite-difference check on cell 200 (interior): FD≈-0.00100892 vs adjoint -0.00100892, relative error 4.4e-6",
+    "Directional finite-difference check with random unit vector over all 400 cells: FD≈-0.000129685 vs adjoint -0.000129695, relative error 7.3e-5"
+  ],
+  "limitations": "The adjoint permeability gradient from JutulDarcy holds well indices fixed. A correction dJ/dlogK += WI * dJ/dWI was applied for the perforated cells (injector cell 1 and producer cell 400) using the lower-level adjoint solve; without this correction the producer cell sensitivity is off by a factor of ~4. Finite-difference checks agree with the corrected gradient to within ~0.01% (absolute discrepancy ~5e-7 for the largest component). Several cells have magnitudes that differ by less than this verification accuracy and should be considered tied: cells 399 vs 380 (|diff|≈2e-9), cells 8 vs 141 (|diff|≈3e-8), and cells 9 vs 161 (|diff|≈2e-8). The first time-step had internal convergence difficulties (multiple mini-step reductions), which is a minor limitation but did not materially affect the FD agreement."
+}

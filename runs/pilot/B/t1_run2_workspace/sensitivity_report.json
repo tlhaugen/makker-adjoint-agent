@@ -1,0 +1,33 @@
+{
+  "J": 0.1203760242937529,
+  "most_sensitive_cells": [
+    400, 399, 380, 379, 8, 141, 9, 161, 7, 121, 10, 181, 240, 392, 260, 393, 220, 391, 358, 6,
+    101, 11, 201, 280, 394, 200, 390, 337, 316, 378, 359, 295, 12, 221, 274, 5, 81, 315, 296, 180,
+    389, 336, 317, 253, 294, 275, 357, 338, 254, 273, 106, 127, 232, 148, 300, 395, 211, 233, 252, 169,
+    190, 85, 212, 231, 147, 128, 149, 168, 191, 210, 170, 189, 126, 107, 105, 86, 64, 234, 272, 213,
+    251, 192, 230, 171, 209, 293, 255, 150, 188, 13, 241, 129, 167, 314, 276, 160, 388, 84, 65, 146,
+    108, 172, 229, 193, 250, 335, 297, 125, 87, 31, 202, 151, 208, 214, 271, 30, 182, 130, 187, 43,
+    199, 370, 32, 222, 4, 61, 235, 292, 179, 369, 219, 371, 29, 162, 166, 109, 63, 44, 14, 261,
+    320, 396, 313, 256, 140, 387, 33, 242, 104, 66, 173, 249, 152, 228, 159, 368, 356, 318, 239, 372,
+    194, 270, 131, 207, 145, 88, 28, 142, 215, 291, 110, 186, 262, 34, 139, 367, 334, 277, 153, 248,
+    259, 373, 281, 15, 174, 269, 312, 236, 120, 386, 132, 227, 124, 67, 22, 83, 45, 165, 89, 377,
+    339, 282, 35, 195, 290, 27, 122, 119, 366, 111, 206, 243, 53, 158, 348, 263, 54, 42, 23, 52,
+    223, 138, 347, 178, 349, 3, 41, 398, 360, 283, 55, 355, 298, 118, 346, 154, 268, 133, 247, 333,
+    257, 51, 203, 311, 216, 279, 374, 301, 16, 100, 385, 302, 36, 198, 350, 99, 365, 185, 90, 175,
+    289, 303, 56, 98, 345, 144, 68, 112, 226, 50, 183, 304, 76, 97, 325, 26, 102, 340, 397, 77,
+    324, 284, 75, 326, 117, 103, 46, 218, 351, 323, 57, 78, 344, 264, 74, 322, 37, 79, 364, 137,
+    327, 310, 196, 134, 267, 321, 17, 80, 384, 305, 96, 91, 205, 332, 237, 155, 288, 113, 246, 58,
+    343, 244, 73, 49, 163, 157, 328, 164, 69, 62, 24, 354, 278, 285, 95, 306, 116, 299, 375, 342,
+    38, 59, 363, 238, 352, 224, 72, 341, 18, 60, 383, 309, 176, 177, 329, 92, 225, 376, 319, 39,
+    362, 123, 47, 135, 287, 114, 266, 331, 217, 265, 94, 307, 136, 25, 82, 48, 143, 184, 70, 361,
+    19, 40, 382, 2, 21, 71, 204, 286, 115, 197, 330, 156, 308, 20, 381, 93, 245, 258, 353, 1
+  ],
+  "validated": true,
+  "checks": [
+    "Adjoint gradient computed with JutulDarcy.reservoir_sensitivities including parameters",
+    "Well-index correction applied: dJ/dlogK_c += WI_c * dJ/dWI_c for both well cells (1 and 400)",
+    "Component FD check (central differences, eps=1e-3) for 10 cells covering largest positive (cells 400, 399, 380, 379), largest negative (cells 8, 141, 9, 161), near-zero (cell 200), and both well cells (cell 1, 400). Relative errors 4.3e-8 to 6.1e-5.",
+    "Directional FD check (central differences) for a random direction perturbing all 400 logK values simultaneously. Checked eps = [1e-1, 1e-2, 1e-3, 1e-4, 1e-5]. Relative errors 5.2e-5 to 8.8e-5."
+  ],
+  "limitations": "The gradient is trusted for all non-well cells (cells 2-399) because finite-difference checks match the adjoint to ~1e-4 relative error. For the producer well cell (400), the adjoint alone gives dJ/dlogK = 0.00294 but the finite-difference check (which captures the true well-index dependence) gives 0.01153. The well-index correction (adding WI * dJ/dWI = 0.00859) brings the corrected adjoint to 0.01153, matching FD. For the injector well cell (1), the correction is negligible (~2e-10). One limitation is that only a subset of cells were component-checked, though they span the dynamic range and include both well cells. The directional check, which perturbs all cells simultaneously, confirms the overall gradient vector is consistent with finite differences."
+}
