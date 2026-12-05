@@ -14,9 +14,8 @@ and without the skill.
 TMA4500_Fordypningsprosjekt/
 ├── Fordypningsprosjekt_latex/   the report (submodule)
 ├── reference/                   manual reference workflow in Julia
-├── runs/                        logs and notes from the agent runs
+├── runs/                        logs, task selection and tools for the agent runs
 ├── makker/                      my Makker fork (separate repository)
-├── makker-cond-*/               one worktree per experimental condition
 └── notes/                       personal notes (not tracked)
 ```
 
@@ -24,11 +23,12 @@ The report is kept in its own repository and included as a submodule.
 
 The agent work is in my fork of Makker,
 [tlhaugen/jutul-agent](https://github.com/tlhaugen/jutul-agent), which is not
-tracked here. The development branch adds the sensitivity skill and the
-evaluation suite. Each experimental condition, for example the agent without
-the skill or with one of the skill versions, has its own branch, and each
-branch is checked out as a git worktree in its own `makker-cond-*` folder. The
-conditions differ only in the skill.
+tracked here. The development branch, `sensitivities-v0.5`, is based on Makker
+0.5.0 and adds the sensitivity skill and the evaluation suite. All experimental
+conditions run from this one checkout, so that they share the same code and
+differ only in the skill. The condition with the skill uses the checkout as it
+is, the condition without it turns the skill off with `--without-skill`, and the
+long version of the skill is added with `--skill`.
 
 The reference workflow in `reference/` is the same analysis done by hand. It
 provides the values the agent's answers are scored against, and the scripts
@@ -36,21 +36,50 @@ also document the experiments behind the choices made in the evaluation. The
 Julia environment is pinned to the same Jutul and JutulDarcy versions that
 Makker uses.
 
-`runs/` contains the Inspect logs from the pilot runs, together with short
-summaries and the task prompts.
+`runs/` contains the Inspect logs from the agent runs, together with short
+summaries. `runs/v0.5/single_tasks.py` selects the single tasks a run should
+include, `runs/v0.5/skills/long/` holds the long version of the skill, and
+`runs/tools/inspect_runs.py` summarises how each run ended.
 
 ## Getting started
 
 ```bash
 git clone --recurse-submodules https://github.com/tlhaugen/makker-adjoint-agent.git TMA4500_Fordypningsprosjekt
 cd TMA4500_Fordypningsprosjekt
-git clone -b makker-sensitivities https://github.com/tlhaugen/jutul-agent.git makker
-git -C makker worktree add ../makker-cond-a eval/condition-a
-git -C makker worktree add ../makker-cond-b-long eval/condition-b-long
-git -C makker worktree add ../makker-cond-b-short eval/condition-b-short
-for d in makker makker-cond-*; do (cd "${d}" && uv sync --all-extras); done
-(cd makker && uv run pre-commit install)
+git clone -b sensitivities-v0.5 https://github.com/tlhaugen/jutul-agent.git makker
+(cd makker && uv sync --all-extras && uv run pre-commit install)
 ```
+
+The runs use the language models served on NTNU's IDUN cluster. This needs an
+IDUN API key, Makker's `providers.toml` for IDUN, and NTNU's network or VPN:
+
+```bash
+cd makker
+uv run makker key idun
+uv run makker doctor --model idun:moonshotai/Kimi-K2.6
+```
+
+## Running the evaluation
+
+From `makker/`, with the skill, without it, and with the long version:
+
+```bash
+uv run makker eval ../runs/v0.5/single_tasks.py --model idun:moonshotai/Kimi-K2.6 --epochs 3 --log-dir ../runs/v0.5/<name>/B
+uv run makker eval ../runs/v0.5/single_tasks.py --model idun:moonshotai/Kimi-K2.6 --epochs 3 --without-skill jutuldarcy-sensitivities --log-dir ../runs/v0.5/<name>/A
+uv run makker eval ../runs/v0.5/single_tasks.py --model idun:moonshotai/Kimi-K2.6 --epochs 3 --skill ../runs/v0.5/skills/long/jutuldarcy-sensitivities --log-dir ../runs/v0.5/<name>/long
+```
+
+The whole benchmark and the investigation scenarios are the suites
+`sensitivity` and `sensitivity_scenarios`, for example
+`uv run makker eval sensitivity --epochs 10`.
+
+To summarise the runs:
+
+```bash
+uv run python ../runs/tools/inspect_runs.py "../runs/v0.5/<name>/*/*.eval" 3
+```
+
+## Reference
 
 To regenerate the reference and the files the evaluation scores against:
 
