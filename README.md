@@ -27,8 +27,8 @@ tracked here. The development branch, `sensitivities-v0.5`, is based on Makker
 0.5.0 and adds the sensitivity skill and the evaluation suite. All experimental
 conditions run from this one checkout, so that they share the same code and
 differ only in the skill. The condition with the skill uses the checkout as it
-is, the condition without it turns the skill off with `--without-skill`, and the
-long version of the skill is added with `--skill`.
+is, the condition without it turns the skill off with `--without-skill`, and in
+the skill comparison the long version replaces it with `--skill`.
 
 The reference workflow in `reference/` is the same analysis done by hand. It
 provides the values the agent's answers are scored against, and the scripts
@@ -36,10 +36,9 @@ also document the experiments behind the choices made in the evaluation. The
 Julia environment is pinned to the same Jutul and JutulDarcy versions that
 Makker uses.
 
-`runs/` contains the Inspect logs from the agent runs, together with short
-summaries. `runs/v0.5/single_tasks.py` selects the single tasks a run should
-include, `runs/v0.5/skills/long/` holds the long version of the skill, and
-`runs/tools/inspect_runs.py` summarises how each run ended.
+`runs/` contains the Inspect logs from the agent runs, the frozen skill
+versions, the wrappers that select single tasks, and the scripts used to
+summarise the logs. `runs/README.md` describes the layout.
 
 ## Getting started
 
@@ -72,6 +71,16 @@ uv run makker eval ../runs/v0.5/single_tasks.py --model idun:moonshotai/Kimi-K2.
 The whole benchmark and the investigation scenarios are the suites
 `sensitivity` and `sensitivity_scenarios`, for example
 `uv run makker eval sensitivity --epochs 10`.
+
+The experiment in the report was run with the wrappers in `runs/v0.5/full/`
+(condition A adds `--without-skill jutuldarcy-sensitivities` and logs to `A/`
+and `A2/`):
+
+```bash
+uv run makker eval ../runs/v0.5/full/tasks_t1_t5.py --model idun:moonshotai/Kimi-K2.6 --epochs 10 --log-dir ../runs/v0.5/full/B
+uv run makker eval ../runs/v0.5/full/tasks_t6.py --model idun:moonshotai/Kimi-K2.6 --epochs 5 --log-dir ../runs/v0.5/full/B2
+uv run makker eval sensitivity_scenarios --model idun:moonshotai/Kimi-K2.6 --epochs 3 --log-dir ../runs/v0.5/full/B2
+```
 
 To summarise the runs:
 

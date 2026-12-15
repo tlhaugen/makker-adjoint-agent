@@ -1,0 +1,69 @@
+=== 1. Default solver settings
+  max_nonlinear_iterations => 15
+  timestep_selectors => Any[TimestepSelector(1.0, 86400.0, 2.0, Inf, 3.1556952e7, 0.0), IterationTimestepSelector(8, 1)]
+  tolerances => Dict{Symbol, Any}(:Producer => Dict{Symbol, Any}(:default => 0.001, :mass_conservation => (CNV = 0.01, MB = Inf, increment_dp_abs = Inf, increment_dp_rel = Inf, increment_dz = Inf, increment_saturation = Inf)), :Injector => Dict{Symbol, Any}(:default => 0.001, :mass_conservation => (CNV = 0.01, MB = Inf, increment_dp_abs = Inf, increment_dp_rel = Inf, increment_dz = Inf, increment_saturation = Inf)), :Reservoir => Dict{Symbol, Any}(:default => 0.001, :mass_conservation => (CNV = 0.001, MB = 1.0e-7, increment_dp_abs = Inf, increment_dp_rel = Inf, increment_dz = Inf, increment_saturation = Inf)), :Facility => Dict{Symbol, Any}(:default => 0.001, :control_equation => (Abs = 0.001,)))
+Progress   8%|███▎                                      |  ETA: 0:02:52[KProgress  12%|████▉                                     |  ETA: 0:02:45[KProgress 100%|██████████████████████████████████████████| Time: 0:00:21[K
+
+  tight reference (:none, 50 its): J = 1.203760598039e-01, ministeps = 26
+
+=== default tol, :none, 50 its
+  J = 1.203759776568e-01  rel. diff to tight :none = 6.82e-07,  ministeps = 26
+  gradient rel. 2-norm diff to tight :none = 6.18e-07, top cell = 400
+    h=1e-02  g_fd= 1.1527384406e-02  e(own adjoint)=1.41e-05  ministeps=(26,26)
+    h=1e-03  g_fd= 1.1527250006e-02  e(own adjoint)=2.42e-06  ministeps=(26,26)
+    h=1e-04  g_fd= 1.1527248662e-02  e(own adjoint)=2.31e-06  ministeps=(26,26)
+    h=1e-05  g_fd= 1.1527248645e-02  e(own adjoint)=2.30e-06  ministeps=(26,26)
+
+=== default tol, :none, default its
+  J = 1.206370419421e-01  rel. diff to tight :none = 2.17e-03,  ministeps = 32
+  gradient rel. 2-norm diff to tight :none = 1.26e-03, top cell = 400
+    h=1e-02  g_fd= 1.1523574393e-02  e(own adjoint)=1.64e-06  ministeps=(32,32)
+    h=1e-03  g_fd= 1.1523439901e-02  e(own adjoint)=1.00e-05  ministeps=(32,32)
+    h=1e-04  g_fd= 1.1523438564e-02  e(own adjoint)=1.01e-05  ministeps=(32,32)
+    h=1e-05  g_fd= 1.0376467600e-02  e(own adjoint)=9.95e-02  ministeps=(32,32)
+
+=== all defaults
+  J = 1.196609910519e-01  rel. diff to tight :none = 5.94e-03,  ministeps = 42
+  gradient rel. 2-norm diff to tight :none = 3.46e-03, top cell = 400
+    h=1e-02  g_fd= 1.1537537148e-02  e(own adjoint)=1.50e-05  ministeps=(42,42)
+    h=1e-03  g_fd= 1.1537402870e-02  e(own adjoint)=2.66e-05  ministeps=(42,42)
+    h=1e-04  g_fd= 1.1537401528e-02  e(own adjoint)=2.68e-05  ministeps=(42,42)
+    h=1e-05  g_fd= 1.1537401513e-02  e(own adjoint)=2.68e-05  ministeps=(42,42)
+
+=== 2. reservoir_sensitivities: docstring
+```
+result, sens = reservoir_sensitivities(case::JutulCase, objective::Function; sim_arg = NamedTuple(), kwarg...)
+```
+
+Simulate a case and calculate parameter sensitivities with respect to an objective function on the form:
+
+```
+obj(model, state, dt_n, n, forces_for_step_n)
+```
+
+The objective is summed up for all steps.
+
+```
+reservoir_sensitivities(case::JutulCase, rsr::ReservoirSimResult, objective::Function; kwarg...)
+```
+
+Calculate parameter sensitivities with respect to an objective function on the form for a case and a simulation result from that case. The objective function is on the form:
+
+```
+obj(model, state, dt_n, n, forces_for_step_n)
+```
+
+The objective is summed up for all steps.
+
+```julia
+reservoir_sensitivities(case, rsr, objective; kwarg...)
+
+```
+
+
+=== 3. Source lines about wells / well indices near the permeability mapping
+src/gradients/gradients.jl:15:  function reservoir_sensitivities(case::JutulCase, objective;
+src/gradients/gradients.jl:38:  function reservoir_sensitivities(case::JutulCase, rsr::ReservoirSimResult, objective; kwarg...)
+src/gradients/gradients.jl:42:  function reservoir_sensitivities(case::JutulCase, result::Jutul.SimResult, obj;
+src/gradients/gradients.jl:43:  include_parameters = false,
+src/gradients/gradients.jl:55:  if include_parameters
