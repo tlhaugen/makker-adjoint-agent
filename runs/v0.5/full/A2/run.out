@@ -1,0 +1,1094 @@
+    Updating registry at `~/.julia/registries/General.toml`
+  No Changes to `~/.local/share/makker/eval-envs/jutuldarcy/.makker/julia-env/Project.toml`
+  No Changes to `~/.local/share/makker/eval-envs/jutuldarcy/.makker/julia-env/Manifest.toml`
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│t6_interpretation (1 x 5 samples): openai-api/idun/moonshotai/Kimi-K2.6                                                                                                 │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭───────────────────────────────────────── Traceback (most recent call last) ──────────────────────────────────────────╮                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/httpx2/_… │                                                  
+│ in map_httpcore_exceptions                                                                                           │                                                  
+│                                                                                                                      │                                                  
+│    92 │   if len(HTTPCORE_EXC_MAP) == 0:                                                                             │                                                  
+│    93 │   │   HTTPCORE_EXC_MAP = _load_httpcore_exceptions()                                                         │                                                  
+│    94 │   try:                                                                                                       │                                                  
+│ ❱  95 │   │   yield                                                                                                  │                                                  
+│    96 │   except Exception as exc:                                                                                   │                                                  
+│    97 │   │   mapped_exc = None                                                                                      │                                                  
+│    98                                                                                                                │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/httpx2/_… │                                                  
+│ in handle_async_request                                                                                              │                                                  
+│                                                                                                                      │                                                  
+│   390 │   │   │   extensions=request.extensions,                                                                     │                                                  
+│   391 │   │   )                                                                                                      │                                                  
+│   392 │   │   with map_httpcore_exceptions():                                                                        │                                                  
+│ ❱ 393 │   │   │   resp = await self._pool.handle_async_request(req)                                                  │                                                  
+│   394 │   │                                                                                                          │                                                  
+│   395 │   │   assert isinstance(resp.stream, AsyncIterable)                                                          │                                                  
+│   396                                                                                                                │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/httpcore… │                                                  
+│ in handle_async_request                                                                                              │                                                  
+│                                                                                                                      │                                                  
+│   248 │   │   │   │   closing = self._assign_requests_to_connections()                                               │                                                  
+│   249 │   │   │                                                                                                      │                                                  
+│   250 │   │   │   await self._close_connections(closing)                                                             │                                                  
+│ ❱ 251 │   │   │   raise exc from None                                                                                │                                                  
+│   252 │   │                                                                                                          │                                                  
+│   253 │   │   # Return the response. Note that in this case we still have to manage                                  │                                                  
+│   254 │   │   # the point at which the response is closed.                                                           │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/httpcore… │                                                  
+│ in handle_async_request                                                                                              │                                                  
+│                                                                                                                      │                                                  
+│   230 │   │   │   │                                                                                                  │                                                  
+│   231 │   │   │   │   try:                                                                                           │                                                  
+│   232 │   │   │   │   │   # Send the request on the assigned connection.                                             │                                                  
+│ ❱ 233 │   │   │   │   │   response = await connection.handle_async_request(pool_request.reques                       │                                                  
+│   234 │   │   │   │   except ConnectionNotAvailable:                                                                 │                                                  
+│   235 │   │   │   │   │   # In some cases a connection may initially be available to                                 │                                                  
+│   236 │   │   │   │   │   # handle a request, but then become unavailable.                                           │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/httpcore… │                                                  
+│ in handle_async_request                                                                                              │                                                  
+│                                                                                                                      │                                                  
+│    93 │   │   │   │   │   │   )                                                                                      │                                                  
+│    94 │   │   except BaseException as exc:                                                                           │                                                  
+│    95 │   │   │   self._connect_failed = True                                                                        │                                                  
+│ ❱  96 │   │   │   raise exc                                                                                          │                                                  
+│    97 │   │                                                                                                          │                                                  
+│    98 │   │   return await self._connection.handle_async_request(request)                                            │                                                  
+│    99                                                                                                                │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/httpcore… │                                                  
+│ in handle_async_request                                                                                              │                                                  
+│                                                                                                                      │                                                  
+│    73 │   │   try:                                                                                                   │                                                  
+│    74 │   │   │   async with self._request_lock:                                                                     │                                                  
+│    75 │   │   │   │   if self._connection is None:                                                                   │                                                  
+│ ❱  76 │   │   │   │   │   stream = await self._connect(request)                                                      │                                                  
+│    77 │   │   │   │   │                                                                                              │                                                  
+│    78 │   │   │   │   │   ssl_object = stream.get_extra_info("ssl_object")                                           │                                                  
+│    79 │   │   │   │   │   http2_negotiated = ssl_object is not None and ssl_object.selected_al                       │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/httpcore… │                                                  
+│ in _connect                                                                                                          │                                                  
+│                                                                                                                      │                                                  
+│   116 │   │   │   │   │   │   "socket_options": self._socket_options,                                                │                                                  
+│   117 │   │   │   │   │   }                                                                                          │                                                  
+│   118 │   │   │   │   │   async with Trace("connect_tcp", logger, request, kwargs) as trace:                         │                                                  
+│ ❱ 119 │   │   │   │   │   │   stream = await self._network_backend.connect_tcp(**kwargs)                             │                                                  
+│   120 │   │   │   │   │   │   trace.return_value = stream                                                            │                                                  
+│   121 │   │   │   │   else:                                                                                          │                                                  
+│   122 │   │   │   │   │   kwargs = {                                                                                 │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/httpcore… │                                                  
+│ in connect_tcp                                                                                                       │                                                  
+│                                                                                                                      │                                                  
+│   29 │   │   socket_options: Iterable[SOCKET_OPTION] | None = None,                                                  │                                                  
+│   30 │   ) -> AsyncNetworkStream:                                                                                    │                                                  
+│   31 │   │   await self._init_backend()                                                                              │                                                  
+│ ❱ 32 │   │   return await self._backend.connect_tcp(                                                                 │                                                  
+│   33 │   │   │   host,                                                                                               │                                                  
+│   34 │   │   │   port,                                                                                               │                                                  
+│   35 │   │   │   timeout=timeout,                                                                                    │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/httpcore… │                                                  
+│ in connect_tcp                                                                                                       │                                                  
+│                                                                                                                      │                                                  
+│   115 │   │   │   OSError: ConnectError,                                                                             │                                                  
+│   116 │   │   │   anyio.BrokenResourceError: ConnectError,                                                           │                                                  
+│   117 │   │   }                                                                                                      │                                                  
+│ ❱ 118 │   │   with map_exceptions(exc_map):                                                                          │                                                  
+│   119 │   │   │   with anyio.fail_after(timeout):                                                                    │                                                  
+│   120 │   │   │   │   stream: anyio.abc.ByteStream = await anyio.connect_tcp(                                        │                                                  
+│   121 │   │   │   │   │   remote_host=host,                                                                          │                                                  
+│                                                                                                                      │                                                  
+│ /opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:162   │                                                  
+│ in __exit__                                                                                                          │                                                  
+│                                                                                                                      │                                                  
+│   159 │   │   │   │   # tell if we get the same exception back                                                       │                                                  
+│   160 │   │   │   │   value = typ()                                                                                  │                                                  
+│   161 │   │   │   try:                                                                                               │                                                  
+│ ❱ 162 │   │   │   │   self.gen.throw(value)                                                                          │                                                  
+│   163 │   │   │   except StopIteration as exc:                                                                       │                                                  
+│   164 │   │   │   │   # Suppress StopIteration *unless* it's the same exception that                                 │                                                  
+│   165 │   │   │   │   # was passed to throw().  This prevents a StopIteration                                        │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/httpcore… │                                                  
+│ in map_exceptions                                                                                                    │                                                  
+│                                                                                                                      │                                                  
+│   13 │   except Exception as exc:                                                                                    │                                                  
+│   14 │   │   for from_exc, to_exc in map.items():                                                                    │                                                  
+│   15 │   │   │   if isinstance(exc, from_exc):                                                                       │                                                  
+│ ❱ 16 │   │   │   │   raise to_exc(exc) from exc                                                                      │                                                  
+│   17 │   │   raise  # pragma: no cover                                                                               │                                                  
+│   18                                                                                                                 │                                                  
+│   19                                                                                                                 │                                                  
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯                                                  
+ConnectError: [Errno 8] nodename nor servname provided, or not known                                                                                                      
+[NOTE] During task with name 'model' and id '12969f5a-fe4b-7827-bcb4-7a58b53e6178'                                                                                        
+                                                                                                                                                                          
+The above exception was the direct cause of the following exception:                                                                                                      
+                                                                                                                                                                          
+╭───────────────────────────────────────── Traceback (most recent call last) ──────────────────────────────────────────╮                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/openai/_… │                                                  
+│ in request                                                                                                           │                                                  
+│                                                                                                                      │                                                  
+│   1807 │   │   │                                                                                                     │                                                  
+│   1808 │   │   │   response = None                                                                                   │                                                  
+│   1809 │   │   │   try:                                                                                              │                                                  
+│ ❱ 1810 │   │   │   │   response = await self._send_request(                                                          │                                                  
+│   1811 │   │   │   │   │   request,                                                                                  │                                                  
+│   1812 │   │   │   │   │   stream=stream or self._should_stream_response_body(request=request),                      │                                                  
+│   1813 │   │   │   │   │   **kwargs,                                                                                 │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/openai/_… │                                                  
+│ in _send_request                                                                                                     │                                                  
+│                                                                                                                      │                                                  
+│    735 │   ) -> httpx2.Response:                                                                                     │                                                  
+│    736 │   │   from .lib._client_auth import async_send_request                                                      │                                                  
+│    737 │   │                                                                                                         │                                                  
+│ ❱  738 │   │   return await async_send_request(self, request, stream=stream, **kwargs)                               │                                                  
+│    739 │                                                                                                             │                                                  
+│    740 │   @property                                                                                                 │                                                  
+│    741 │   @override                                                                                                 │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/openai/l… │                                                  
+│ in async_send_request                                                                                                │                                                  
+│                                                                                                                      │                                                  
+│    791 async def async_send_request(                                                                                 │                                                  
+│    792 │   self: _sdk_client.AsyncOpenAI, request: httpx2.Request, *, stream: bool, **kwargs: U                      │                                                  
+│    793 ) -> httpx2.Response:                                                                                         │                                                  
+│ ❱  794 │   response = await self._send_with_auth_retry(request, stream=stream, **kwargs)                             │                                                  
+│    795 │   if self._provider_runtime is not None:                                                                    │                                                  
+│    796 │   │   if self._provider_runtime.normalize_async_response is not None:                                       │                                                  
+│    797 │   │   │   response = await self._provider_runtime.normalize_async_response(response)                        │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/openai/_… │                                                  
+│ in _send_with_auth_retry                                                                                             │                                                  
+│                                                                                                                      │                                                  
+│    721 │   │                                                                                                         │                                                  
+│    722 │   │   from .lib._client_auth import async_send_with_auth_retry                                              │                                                  
+│    723 │   │                                                                                                         │                                                  
+│ ❱  724 │   │   return await async_send_with_auth_retry(                                                              │                                                  
+│    725 │   │   │   _runtime_cast(_RuntimeAny, super()).__thisclass__, self, request, stream=str                      │                                                  
+│    726 │   │   )                                                                                                     │                                                  
+│    727                                                                                                               │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/openai/l… │                                                  
+│ in async_send_with_auth_retry                                                                                        │                                                  
+│                                                                                                                      │                                                  
+│    776 │   │   │   **kwargs,                                                                                         │                                                  
+│    777 │   │   )                                                                                                     │                                                  
+│    778 │   else:                                                                                                     │                                                  
+│ ❱  779 │   │   response = await super(_owner, self)._send_request(request, stream=stream, **kwa                      │                                                  
+│    780 │   if response.status_code != 401 or self._workload_identity_auth is None or used_acces                      │                                                  
+│    781 │   │   return response                                                                                       │                                                  
+│    782 │   self._workload_identity_auth.invalidate_token(used_access_token)                                          │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/openai/_… │                                                  
+│ in _send_request                                                                                                     │                                                  
+│                                                                                                                      │                                                  
+│   1724 │   │   stream: bool,                                                                                         │                                                  
+│   1725 │   │   **kwargs: Unpack[HttpxSendArgs],                                                                      │                                                  
+│   1726 │   ) -> httpx2.Response:                                                                                     │                                                  
+│ ❱ 1727 │   │   return await self._client.send(request, stream=stream, **kwargs)                                      │                                                  
+│   1728 │                                                                                                             │                                                  
+│   1729 │   @overload                                                                                                 │                                                  
+│   1730 │   async def request(                                                                                        │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/httpx2/_… │                                                  
+│ in send                                                                                                              │                                                  
+│                                                                                                                      │                                                  
+│   1814 │   │                                                                                                         │                                                  
+│   1815 │   │   auth = self._build_request_auth(request, auth)                                                        │                                                  
+│   1816 │   │                                                                                                         │                                                  
+│ ❱ 1817 │   │   response = await self._send_handling_auth(                                                            │                                                  
+│   1818 │   │   │   request,                                                                                          │                                                  
+│   1819 │   │   │   auth=auth,                                                                                        │                                                  
+│   1820 │   │   │   follow_redirects=follow_redirects,                                                                │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/httpx2/_… │                                                  
+│ in _send_handling_auth                                                                                               │                                                  
+│                                                                                                                      │                                                  
+│   1842 │   │   │   request = await auth_flow.__anext__()                                                             │                                                  
+│   1843 │   │   │                                                                                                     │                                                  
+│   1844 │   │   │   while True:                                                                                       │                                                  
+│ ❱ 1845 │   │   │   │   response = await self._send_handling_redirects(                                               │                                                  
+│   1846 │   │   │   │   │   request,                                                                                  │                                                  
+│   1847 │   │   │   │   │   follow_redirects=follow_redirects,                                                        │                                                  
+│   1848 │   │   │   │   │   history=history,                                                                          │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/httpx2/_… │                                                  
+│ in _send_handling_redirects                                                                                          │                                                  
+│                                                                                                                      │                                                  
+│   1877 │   │   │   for hook in self._event_hooks["request"]:                                                         │                                                  
+│   1878 │   │   │   │   await hook(request)                                                                           │                                                  
+│   1879 │   │   │                                                                                                     │                                                  
+│ ❱ 1880 │   │   │   response = await self._send_single_request(request)                                               │                                                  
+│   1881 │   │   │   try:                                                                                              │                                                  
+│   1882 │   │   │   │   for hook in self._event_hooks["response"]:                                                    │                                                  
+│   1883 │   │   │   │   │   await hook(response)                                                                      │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/httpx2/_… │                                                  
+│ in _send_single_request                                                                                              │                                                  
+│                                                                                                                      │                                                  
+│   1911 │   │   │   raise RuntimeError("Attempted to send a sync request with an AsyncClient ins                      │                                                  
+│   1912 │   │                                                                                                         │                                                  
+│   1913 │   │   with request_context(request=request):                                                                │                                                  
+│ ❱ 1914 │   │   │   response = await transport.handle_async_request(request)                                          │                                                  
+│   1915 │   │                                                                                                         │                                                  
+│   1916 │   │   assert isinstance(response.stream, AsyncByteStream)                                                   │                                                  
+│   1917 │   │   response.request = request                                                                            │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/httpx2/_… │                                                  
+│ in handle_async_request                                                                                              │                                                  
+│                                                                                                                      │                                                  
+│   389 │   │   │   content=request.stream,                                                                            │                                                  
+│   390 │   │   │   extensions=request.extensions,                                                                     │                                                  
+│   391 │   │   )                                                                                                      │                                                  
+│ ❱ 392 │   │   with map_httpcore_exceptions():                                                                        │                                                  
+│   393 │   │   │   resp = await self._pool.handle_async_request(req)                                                  │                                                  
+│   394 │   │                                                                                                          │                                                  
+│   395 │   │   assert isinstance(resp.stream, AsyncIterable)                                                          │                                                  
+│                                                                                                                      │                                                  
+│ /opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py:162   │                                                  
+│ in __exit__                                                                                                          │                                                  
+│                                                                                                                      │                                                  
+│   159 │   │   │   │   # tell if we get the same exception back                                                       │                                                  
+│   160 │   │   │   │   value = typ()                                                                                  │                                                  
+│   161 │   │   │   try:                                                                                               │                                                  
+│ ❱ 162 │   │   │   │   self.gen.throw(value)                                                                          │                                                  
+│   163 │   │   │   except StopIteration as exc:                                                                       │                                                  
+│   164 │   │   │   │   # Suppress StopIteration *unless* it's the same exception that                                 │                                                  
+│   165 │   │   │   │   # was passed to throw().  This prevents a StopIteration                                        │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/httpx2/_… │                                                  
+│ in map_httpcore_exceptions                                                                                           │                                                  
+│                                                                                                                      │                                                  
+│   109 │   │   │   raise                                                                                              │                                                  
+│   110 │   │                                                                                                          │                                                  
+│   111 │   │   message = str(exc)                                                                                     │                                                  
+│ ❱ 112 │   │   raise mapped_exc(message) from exc                                                                     │                                                  
+│   113                                                                                                                │                                                  
+│   114                                                                                                                │                                                  
+│   115 class ResponseStream(SyncByteStream):                                                                          │                                                  
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯                                                  
+ConnectError: [Errno 8] nodename nor servname provided, or not known                                                                                                      
+[NOTE] During task with name 'model' and id '12969f5a-fe4b-7827-bcb4-7a58b53e6178'                                                                                        
+                                                                                                                                                                          
+The above exception was the direct cause of the following exception:                                                                                                      
+                                                                                                                                                                          
+╭───────────────────────────────────────── Traceback (most recent call last) ──────────────────────────────────────────╮                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in _astream                                                                                                          │                                                  
+│                                                                                                                      │                                                  
+│   2272 │   │   │   │   │   │   base_generation_info = {"headers": dict(raw_response.headers)}                        │                                                  
+│   2273 │   │   │   │   │   _add_gateway_metadata(base_generation_info, raw_response)                                 │                                                  
+│   2274 │   │   │   │   else:                                                                                         │                                                  
+│ ❱ 2275 │   │   │   │   │   response = await self.async_client.create(**payload)                                      │                                                  
+│   2276 │   │   │   │   context_manager = response                                                                    │                                                  
+│   2277 │   │   │   async with context_manager as response:                                                           │                                                  
+│   2278 │   │   │   │   is_first_chunk = True                                                                         │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/openai/r… │                                                  
+│ in create                                                                                                            │                                                  
+│                                                                                                                      │                                                  
+│   3410 │   │   timeout: float | httpx2.Timeout | None | NotGiven = not_given,                                        │                                                  
+│   3411 │   ) -> ChatCompletion | AsyncStream[ChatCompletionChunk]:                                                   │                                                  
+│   3412 │   │   validate_response_format(response_format)                                                             │                                                  
+│ ❱ 3413 │   │   return await self._post(                                                                              │                                                  
+│   3414 │   │   │   "/chat/completions",                                                                              │                                                  
+│   3415 │   │   │   body=await async_maybe_transform(                                                                 │                                                  
+│   3416 │   │   │   │   {                                                                                             │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/openai/_… │                                                  
+│ in post                                                                                                              │                                                  
+│                                                                                                                      │                                                  
+│   2087 │   │   opts = FinalRequestOptions.construct(                                                                 │                                                  
+│   2088 │   │   │   method="post", url=path, json_data=body, content=content, files=await async_                      │                                                  
+│   2089 │   │   )                                                                                                     │                                                  
+│ ❱ 2090 │   │   return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)                        │                                                  
+│   2091 │                                                                                                             │                                                  
+│   2092 │   async def patch(                                                                                          │                                                  
+│   2093 │   │   self,                                                                                                 │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/openai/_… │                                                  
+│ in request                                                                                                           │                                                  
+│                                                                                                                      │                                                  
+│   1842 │   │   │   │   │   continue                                                                                  │                                                  
+│   1843 │   │   │   │                                                                                                 │                                                  
+│   1844 │   │   │   │   log.debug("Raising connection error")                                                         │                                                  
+│ ❱ 1845 │   │   │   │   raise APIConnectionError(request=request) from err                                            │                                                  
+│   1846 │   │   │                                                                                                     │                                                  
+│   1847 │   │   │   log.debug(                                                                                        │                                                  
+│   1848 │   │   │   │   "HTTP Response: %s %i",                                                                       │                                                  
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯                                                  
+APIConnectionError: Connection error.                                                                                                                                     
+[NOTE] During task with name 'model' and id '12969f5a-fe4b-7827-bcb4-7a58b53e6178'                                                                                        
+                                                                                                                                                                          
+The above exception was the direct cause of the following exception:                                                                                                      
+                                                                                                                                                                          
+╭───────────────────────────────────────── Traceback (most recent call last) ──────────────────────────────────────────╮                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/inspect_… │                                                  
+│ in task_run                                                                                                          │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/inspect_… │                                                  
+│ in run                                                                                                               │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/inspect_… │                                                  
+│ in __aexit__                                                                                                         │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/inspect_… │                                                  
+│ in __exit__                                                                                                          │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/inspect_… │                                                  
+│ in raise_unwrapped                                                                                                   │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/anyio/_c… │                                                  
+│ in _run_coro                                                                                                         │                                                  
+│                                                                                                                      │                                                  
+│   324 │   │                                                                                                          │                                                  
+│   325 │   │   with self._cancel_scope:                                                                               │                                                  
+│   326 │   │   │   try:                                                                                               │                                                  
+│ ❱ 327 │   │   │   │   retval = await self._coro                                                                      │                                                  
+│   328 │   │   │   except BaseException as exc:                                                                       │                                                  
+│   329 │   │   │   │   self._exception = exc                                                                          │                                                  
+│   330 │   │   │   │   raise                                                                                          │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/inspect_… │                                                  
+│ in run_one                                                                                                           │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/inspect_… │                                                  
+│ in run_sample                                                                                                        │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/inspect_… │                                                  
+│ in task_run_sample                                                                                                   │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/inspect_… │                                                  
+│ in _task_run_sample_attempt                                                                                          │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/inspect_… │                                                  
+│ in _task_run_sample_attempt                                                                                          │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/inspect_… │                                                  
+│ in raise_unwrapped                                                                                                   │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/anyio/_c… │                                                  
+│ in _run_coro                                                                                                         │                                                  
+│                                                                                                                      │                                                  
+│   324 │   │                                                                                                          │                                                  
+│   325 │   │   with self._cancel_scope:                                                                               │                                                  
+│   326 │   │   │   try:                                                                                               │                                                  
+│ ❱ 327 │   │   │   │   retval = await self._coro                                                                      │                                                  
+│   328 │   │   │   except BaseException as exc:                                                                       │                                                  
+│   329 │   │   │   │   self._exception = exc                                                                          │                                                  
+│   330 │   │   │   │   raise                                                                                          │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/inspect_… │                                                  
+│ in run                                                                                                               │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/inspect_… │                                                  
+│ in __call__                                                                                                          │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/src/makker/eval/solver.py:627 in solve       │                                                  
+│                                                                                                                      │                                                  
+│   624 │   │   if target is None:                                                                                     │                                                  
+│   625 │   │   │   raise ValueError(f"Makker has no provider for {get_model()}.")                                     │                                                  
+│   626 │   │   async with _SESSION_LOCK:                                                                              │                                                  
+│ ❱ 627 │   │   │   final, messages = await _run_makker_session(                                                       │                                                  
+│   628 │   │   │   │   simulator=sim,                                                                                 │                                                  
+│   629 │   │   │   │   prompt=state.input_text + answer_instruction(state.metadata.get("answer"                       │                                                  
+│   630 │   │   │   │   fixtures=fixtures,                                                                             │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/src/makker/eval/solver.py:472 in             │                                                  
+│ _run_makker_session                                                                                                  │                                                  
+│                                                                                                                      │                                                  
+│   469 │   │   │   started = time.monotonic()                                                                         │                                                  
+│   470 │   │   │   try:                                                                                               │                                                  
+│   471 │   │   │   │   turn = asyncio.ensure_future(host.runner.run_prompt(prompt, on_message=o                       │                                                  
+│ ❱ 472 │   │   │   │   result = await turn                                                                            │                                                  
+│   473 │   │   │   except asyncio.CancelledError:                                                                     │                                                  
+│   474 │   │   │   │   task = asyncio.current_task()                                                                  │                                                  
+│   475 │   │   │   │   if not watch.stopped or (task is not None and task.cancelling()):                              │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/src/makker/agent/turns.py:163 in run_prompt  │                                                  
+│                                                                                                                      │                                                  
+│   160 │   │   }                                                                                                      │                                                  
+│   161 │   │   if pinned := pinned_skill_names(prompt):                                                               │                                                  
+│   162 │   │   │   stream_input["pinned_skills"] = pinned                                                             │                                                  
+│ ❱ 163 │   │   return await self._run(stream_input, on_message=on_message)                                            │                                                  
+│   164 │                                                                                                              │                                                  
+│   165 │   async def resume(                                                                                          │                                                  
+│   166 │   │   self,                                                                                                  │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/src/makker/agent/turns.py:239 in _run        │                                                  
+│                                                                                                                      │                                                  
+│   236 │   │   # arrival-order iterator; ordering across projections is not strict,                                   │                                                  
+│   237 │   │   # but the TUI keys tool blocks by tool_call_id so that's fine.                                         │                                                  
+│   238 │   │   forward = notes.relay if on_message is not None else None                                              │                                                  
+│ ❱ 239 │   │   await asyncio.gather(                                                                                  │                                                  
+│   240 │   │   │   _drain_messages(run, forward),                                                                     │                                                  
+│   241 │   │   │   _drain_tool_calls(run, forward, self._trace),                                                      │                                                  
+│   242 │   │   )                                                                                                      │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/src/makker/agent/turns.py:357 in             │                                                  
+│ _drain_tool_calls                                                                                                    │                                                  
+│                                                                                                                      │                                                  
+│   354 │   """Stream ``tool-started`` / ``tool-finished`` / ``tool-error`` lifecycle."""                              │                                                  
+│   355 │                                                                                                              │                                                  
+│   356 │   results = _ResultStatus(trace)                                                                             │                                                  
+│ ❱ 357 │   async for call in run.tool_calls:                                                                          │                                                  
+│   358 │   │   tool_name = getattr(call, "tool_name", None) or "tool"                                                 │                                                  
+│   359 │   │   tool_call_id = getattr(call, "tool_call_id", None)                                                     │                                                  
+│   360 │   │   args = getattr(call, "input", None)                                                                    │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langgrap… │                                                  
+│ in _async_cursor                                                                                                     │                                                  
+│                                                                                                                      │                                                  
+│   229 │   │   │   │   yield item                                                                                     │                                                  
+│   230 │   │   │   elif self._closed:                                                                                 │                                                  
+│   231 │   │   │   │   if self._error is not None:                                                                    │                                                  
+│ ❱ 232 │   │   │   │   │   raise self._error                                                                          │                                                  
+│   233 │   │   │   │   return                                                                                         │                                                  
+│   234 │   │   │   elif self._arequest_more is not None:                                                              │                                                  
+│   235 │   │   │   │   if not await self._arequest_more():                                                            │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/src/makker/agent/turns.py:268 in             │                                                  
+│ _drain_messages                                                                                                      │                                                  
+│                                                                                                                      │                                                  
+│   265 │   so the caller-driven pump advances, but emit nothing. See ``_MODEL_NODE``.                                 │                                                  
+│   266 │   """                                                                                                        │                                                  
+│   267 │                                                                                                              │                                                  
+│ ❱ 268 │   async for message_stream in run.messages:                                                                  │                                                  
+│   269 │   │   is_model = getattr(message_stream, "node", None) == _MODEL_NODE                                        │                                                  
+│   270 │   │   emit = on_message if is_model else None                                                                │                                                  
+│   271 │   │   await asyncio.gather(                                                                                  │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langgrap… │                                                  
+│ in _async_cursor                                                                                                     │                                                  
+│                                                                                                                      │                                                  
+│   229 │   │   │   │   yield item                                                                                     │                                                  
+│   230 │   │   │   elif self._closed:                                                                                 │                                                  
+│   231 │   │   │   │   if self._error is not None:                                                                    │                                                  
+│ ❱ 232 │   │   │   │   │   raise self._error                                                                          │                                                  
+│   233 │   │   │   │   return                                                                                         │                                                  
+│   234 │   │   │   elif self._arequest_more is not None:                                                              │                                                  
+│   235 │   │   │   │   if not await self._arequest_more():                                                            │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langgrap… │                                                  
+│ in _apump_next                                                                                                       │                                                  
+│                                                                                                                      │                                                  
+│   498 │   │   │   │   # is running ("asynchronous generator is already running").                                    │                                                  
+│   499 │   │   │   │   self._anext_task = asyncio.ensure_future(self._graph_aiter.__anext__())                        │                                                  
+│   500 │   │   │   │   try:                                                                                           │                                                  
+│ ❱ 501 │   │   │   │   │   part = await self._anext_task                                                              │                                                  
+│   502 │   │   │   │   except asyncio.CancelledError:                                                                 │                                                  
+│   503 │   │   │   │   │   if self._aborting:                                                                         │                                                  
+│   504 │   │   │   │   │   │   # Abort-initiated cancel: stop gracefully.                                             │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langgrap… │                                                  
+│ in astream                                                                                                           │                                                  
+│                                                                                                                      │                                                  
+│   3554 │   │   │   │   │   while loop.tick():                                                                        │                                                  
+│   3555 │   │   │   │   │   │   for task in await loop.amatch_cached_writes():                                        │                                                  
+│   3556 │   │   │   │   │   │   │   loop.put_writes(task.id, task.writes, cached=True)                                │                                                  
+│ ❱ 3557 │   │   │   │   │   │   async for _ in runner.atick(                                                          │                                                  
+│   3558 │   │   │   │   │   │   │   [t for t in loop.tasks.values() if not t.writes],                                 │                                                  
+│   3559 │   │   │   │   │   │   │   timeout=self.step_timeout,                                                        │                                                  
+│   3560 │   │   │   │   │   │   │   get_waiter=get_waiter,                                                            │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langgrap… │                                                  
+│ in atick                                                                                                             │                                                  
+│                                                                                                                      │                                                  
+│   563 │   │   │   fut.cancel()                                                                                       │                                                  
+│   564 │   │   # panic on failure or timeout                                                                          │                                                  
+│   565 │   │   try:                                                                                                   │                                                  
+│ ❱ 566 │   │   │   _panic_or_proceed(                                                                                 │                                                  
+│   567 │   │   │   │   futures.done.union(f for f, t in futures.items() if t is not None),                            │                                                  
+│   568 │   │   │   │   timeout_exc_cls=asyncio.TimeoutError,                                                          │                                                  
+│   569 │   │   │   │   panic=reraise,                                                                                 │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langgrap… │                                                  
+│ in _panic_or_proceed                                                                                                 │                                                  
+│                                                                                                                      │                                                  
+│   699 │   │   │   │   │   # collect interrupts                                                                       │                                                  
+│   700 │   │   │   │   │   interrupts.append(exc)                                                                     │                                                  
+│   701 │   │   │   │   elif fut not in SKIP_RERAISE_SET:                                                              │                                                  
+│ ❱ 702 │   │   │   │   │   raise exc                                                                                  │                                                  
+│   703 │   # raise combined interrupts                                                                                │                                                  
+│   704 │   if interrupts:                                                                                             │                                                  
+│   705 │   │   raise GraphInterrupt(tuple(i for exc in interrupts for i in exc.args[0]))                              │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langgrap… │                                                  
+│ in arun_with_retry                                                                                                   │                                                  
+│                                                                                                                      │                                                  
+│   755 │   │   │   │   │   async for _ in task.proc.astream(task.input, config):                                      │                                                  
+│   756 │   │   │   │   │   │   pass                                                                                   │                                                  
+│   757 │   │   │   │   │   return _return_value(task)                                                                 │                                                  
+│ ❱ 758 │   │   │   │   return await task.proc.ainvoke(task.input, config)                                             │                                                  
+│   759 │   │   │   result = await _arun_with_timeout(                                                                 │                                                  
+│   760 │   │   │   │   task, config, resolved_timeout, attempt_ctx, stream=stream                                     │                                                  
+│   761 │   │   │   )                                                                                                  │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langgrap… │                                                  
+│ in ainvoke                                                                                                           │                                                  
+│                                                                                                                      │                                                  
+│    833 │   │   │   │   │   │   │   run = None                                                                        │                                                  
+│    834 │   │   │   │   │   │   # run in context                                                                      │                                                  
+│    835 │   │   │   │   │   │   with set_config_context(config, run) as context:                                      │                                                  
+│ ❱  836 │   │   │   │   │   │   │   input = await asyncio.create_task(                                                │                                                  
+│    837 │   │   │   │   │   │   │   │   step.ainvoke(input, config, **kwargs), context=context                        │                                                  
+│    838 │   │   │   │   │   │   │   )                                                                                 │                                                  
+│    839 │   │   │   │   │   else:                                                                                     │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langgrap… │                                                  
+│ in ainvoke                                                                                                           │                                                  
+│                                                                                                                      │                                                  
+│    551 │   │   │   else:                                                                                             │                                                  
+│    552 │   │   │   │   await run_manager.on_chain_end(ret)                                                           │                                                  
+│    553 │   │   else:                                                                                                 │                                                  
+│ ❱  554 │   │   │   ret = await self.afunc(*args, **kwargs)                                                           │                                                  
+│    555 │   │   if self.recurse and isinstance(ret, Runnable):                                                        │                                                  
+│    556 │   │   │   return await ret.ainvoke(input, config)                                                           │                                                  
+│    557 │   │   return ret                                                                                            │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in amodel_node                                                                                                       │                                                  
+│                                                                                                                      │                                                  
+│   1602 │   │   │   │   repaired_messages=messages if messages != state["messages"] else None,                        │                                                  
+│   1603 │   │   │   )                                                                                                 │                                                  
+│   1604 │   │                                                                                                         │                                                  
+│ ❱ 1605 │   │   result = await awrap_model_call_handler(request, _execute_model_async)                                │                                                  
+│   1606 │   │   return _build_commands(                                                                               │                                                  
+│   1607 │   │   │   result.model_response,                                                                            │                                                  
+│   1608 │   │   │   result.commands,                                                                                  │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in composed                                                                                                          │                                                  
+│                                                                                                                      │                                                  
+│    448 │   │   │   │   │   return inner_result.model_response                                                        │                                                  
+│    449 │   │   │   │   return _normalize_to_model_response(inner_result)                                             │                                                  
+│    450 │   │   │                                                                                                     │                                                  
+│ ❱  451 │   │   │   outer_result = await outer(request, inner_handler)                                                │                                                  
+│    452 │   │   │   return _to_composed_result(                                                                       │                                                  
+│    453 │   │   │   │   outer_result,                                                                                 │                                                  
+│    454 │   │   │   │   extra_commands=accumulated_commands or None,                                                  │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/deepagen… │                                                  
+│ in awrap_model_call                                                                                                  │                                                  
+│                                                                                                                      │                                                  
+│   3629 │   │   │   │   updates[_BLOB_PAYLOADS_KEY] = payloads                                                        │                                                  
+│   3630 │   │   │   state_command = _with_update(state_command, updates)                                              │                                                  
+│   3631 │   │   try:                                                                                                  │                                                  
+│ ❱ 3632 │   │   │   response = await handler(request)                                                                 │                                                  
+│   3633 │   │   except ModelInvalidRequestError:                                                                      │                                                  
+│   3634 │   │   │   messages = _replace_rejected_file_content(request.messages)                                       │                                                  
+│   3635 │   │   │   if messages == request.messages:                                                                  │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in inner_handler                                                                                                     │                                                  
+│                                                                                                                      │                                                  
+│    438 │   │   │   async def inner_handler(req: ModelRequest[ContextT]) -> ModelResponse:                            │                                                  
+│    439 │   │   │   │   # Clear on each call for retry safety                                                         │                                                  
+│    440 │   │   │   │   accumulated_commands.clear()                                                                  │                                                  
+│ ❱  441 │   │   │   │   inner_result = await inner(req, handler)                                                      │                                                  
+│    442 │   │   │   │   if isinstance(inner_result, _ComposedExtendedModelResponse):                                  │                                                  
+│    443 │   │   │   │   │   accumulated_commands.extend(inner_result.commands)                                        │                                                  
+│    444 │   │   │   │   │   return inner_result.model_response                                                        │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in composed                                                                                                          │                                                  
+│                                                                                                                      │                                                  
+│    448 │   │   │   │   │   return inner_result.model_response                                                        │                                                  
+│    449 │   │   │   │   return _normalize_to_model_response(inner_result)                                             │                                                  
+│    450 │   │   │                                                                                                     │                                                  
+│ ❱  451 │   │   │   outer_result = await outer(request, inner_handler)                                                │                                                  
+│    452 │   │   │   return _to_composed_result(                                                                       │                                                  
+│    453 │   │   │   │   outer_result,                                                                                 │                                                  
+│    454 │   │   │   │   extra_commands=accumulated_commands or None,                                                  │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/deepagen… │                                                  
+│ in awrap_model_call                                                                                                  │                                                  
+│                                                                                                                      │                                                  
+│   65 │   ) -> ModelResponse[ResponseT]:                                                                              │                                                  
+│   66 │   │   """Report a model call that fails the run."""                                                           │                                                  
+│   67 │   │   try:                                                                                                    │                                                  
+│ ❱ 68 │   │   │   return await handler(request)                                                                       │                                                  
+│   69 │   │   except GraphInterrupt:                                                                                  │                                                  
+│   70 │   │   │   raise                                                                                               │                                                  
+│   71 │   │   except Exception as e:                                                                                  │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in inner_handler                                                                                                     │                                                  
+│                                                                                                                      │                                                  
+│    438 │   │   │   async def inner_handler(req: ModelRequest[ContextT]) -> ModelResponse:                            │                                                  
+│    439 │   │   │   │   # Clear on each call for retry safety                                                         │                                                  
+│    440 │   │   │   │   accumulated_commands.clear()                                                                  │                                                  
+│ ❱  441 │   │   │   │   inner_result = await inner(req, handler)                                                      │                                                  
+│    442 │   │   │   │   if isinstance(inner_result, _ComposedExtendedModelResponse):                                  │                                                  
+│    443 │   │   │   │   │   accumulated_commands.extend(inner_result.commands)                                        │                                                  
+│    444 │   │   │   │   │   return inner_result.model_response                                                        │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in composed                                                                                                          │                                                  
+│                                                                                                                      │                                                  
+│    448 │   │   │   │   │   return inner_result.model_response                                                        │                                                  
+│    449 │   │   │   │   return _normalize_to_model_response(inner_result)                                             │                                                  
+│    450 │   │   │                                                                                                     │                                                  
+│ ❱  451 │   │   │   outer_result = await outer(request, inner_handler)                                                │                                                  
+│    452 │   │   │   return _to_composed_result(                                                                       │                                                  
+│    453 │   │   │   │   outer_result,                                                                                 │                                                  
+│    454 │   │   │   │   extra_commands=accumulated_commands or None,                                                  │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/deepagen… │                                                  
+│ in awrap_model_call                                                                                                  │                                                  
+│                                                                                                                      │                                                  
+│   1827 │   │   overflow_error: Exception | None = None                                                               │                                                  
+│   1828 │   │   if not should_summarize:                                                                              │                                                  
+│   1829 │   │   │   try:                                                                                              │                                                  
+│ ❱ 1830 │   │   │   │   return await handler(request.override(messages=truncated_messages))                           │                                                  
+│   1831 │   │   │   except Exception as exc:                                                                          │                                                  
+│   1832 │   │   │   │   if not _is_context_overflow(exc):                                                             │                                                  
+│   1833 │   │   │   │   │   raise                                                                                     │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in inner_handler                                                                                                     │                                                  
+│                                                                                                                      │                                                  
+│    438 │   │   │   async def inner_handler(req: ModelRequest[ContextT]) -> ModelResponse:                            │                                                  
+│    439 │   │   │   │   # Clear on each call for retry safety                                                         │                                                  
+│    440 │   │   │   │   accumulated_commands.clear()                                                                  │                                                  
+│ ❱  441 │   │   │   │   inner_result = await inner(req, handler)                                                      │                                                  
+│    442 │   │   │   │   if isinstance(inner_result, _ComposedExtendedModelResponse):                                  │                                                  
+│    443 │   │   │   │   │   accumulated_commands.extend(inner_result.commands)                                        │                                                  
+│    444 │   │   │   │   │   return inner_result.model_response                                                        │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in composed                                                                                                          │                                                  
+│                                                                                                                      │                                                  
+│    448 │   │   │   │   │   return inner_result.model_response                                                        │                                                  
+│    449 │   │   │   │   return _normalize_to_model_response(inner_result)                                             │                                                  
+│    450 │   │   │                                                                                                     │                                                  
+│ ❱  451 │   │   │   outer_result = await outer(request, inner_handler)                                                │                                                  
+│    452 │   │   │   return _to_composed_result(                                                                       │                                                  
+│    453 │   │   │   │   outer_result,                                                                                 │                                                  
+│    454 │   │   │   │   extra_commands=accumulated_commands or None,                                                  │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in awrap_model_call                                                                                                  │                                                  
+│                                                                                                                      │                                                  
+│   280 │   │   new_system_message = SystemMessage(                                                                    │                                                  
+│   281 │   │   │   content=cast("list[str | dict[str, str]]", new_system_content)                                     │                                                  
+│   282 │   │   )                                                                                                      │                                                  
+│ ❱ 283 │   │   return await handler(request.override(system_message=new_system_message))                              │                                                  
+│   284 │                                                                                                              │                                                  
+│   285 │   @override                                                                                                  │                                                  
+│   286 │   def after_model(                                                                                           │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in inner_handler                                                                                                     │                                                  
+│                                                                                                                      │                                                  
+│    438 │   │   │   async def inner_handler(req: ModelRequest[ContextT]) -> ModelResponse:                            │                                                  
+│    439 │   │   │   │   # Clear on each call for retry safety                                                         │                                                  
+│    440 │   │   │   │   accumulated_commands.clear()                                                                  │                                                  
+│ ❱  441 │   │   │   │   inner_result = await inner(req, handler)                                                      │                                                  
+│    442 │   │   │   │   if isinstance(inner_result, _ComposedExtendedModelResponse):                                  │                                                  
+│    443 │   │   │   │   │   accumulated_commands.extend(inner_result.commands)                                        │                                                  
+│    444 │   │   │   │   │   return inner_result.model_response                                                        │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in composed                                                                                                          │                                                  
+│                                                                                                                      │                                                  
+│    448 │   │   │   │   │   return inner_result.model_response                                                        │                                                  
+│    449 │   │   │   │   return _normalize_to_model_response(inner_result)                                             │                                                  
+│    450 │   │   │                                                                                                     │                                                  
+│ ❱  451 │   │   │   outer_result = await outer(request, inner_handler)                                                │                                                  
+│    452 │   │   │   return _to_composed_result(                                                                       │                                                  
+│    453 │   │   │   │   outer_result,                                                                                 │                                                  
+│    454 │   │   │   │   extra_commands=accumulated_commands or None,                                                  │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/deepagen… │                                                  
+│ in awrap_model_call                                                                                                  │                                                  
+│                                                                                                                      │                                                  
+│   432 │   │   │   Model response from handler.                                                                       │                                                  
+│   433 │   │   """                                                                                                    │                                                  
+│   434 │   │   modified_request = self.modify_request(request)                                                        │                                                  
+│ ❱ 435 │   │   return await handler(modified_request)                                                                 │                                                  
+│   436                                                                                                                │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in inner_handler                                                                                                     │                                                  
+│                                                                                                                      │                                                  
+│    438 │   │   │   async def inner_handler(req: ModelRequest[ContextT]) -> ModelResponse:                            │                                                  
+│    439 │   │   │   │   # Clear on each call for retry safety                                                         │                                                  
+│    440 │   │   │   │   accumulated_commands.clear()                                                                  │                                                  
+│ ❱  441 │   │   │   │   inner_result = await inner(req, handler)                                                      │                                                  
+│    442 │   │   │   │   if isinstance(inner_result, _ComposedExtendedModelResponse):                                  │                                                  
+│    443 │   │   │   │   │   accumulated_commands.extend(inner_result.commands)                                        │                                                  
+│    444 │   │   │   │   │   return inner_result.model_response                                                        │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in composed                                                                                                          │                                                  
+│                                                                                                                      │                                                  
+│    448 │   │   │   │   │   return inner_result.model_response                                                        │                                                  
+│    449 │   │   │   │   return _normalize_to_model_response(inner_result)                                             │                                                  
+│    450 │   │   │                                                                                                     │                                                  
+│ ❱  451 │   │   │   outer_result = await outer(request, inner_handler)                                                │                                                  
+│    452 │   │   │   return _to_composed_result(                                                                       │                                                  
+│    453 │   │   │   │   outer_result,                                                                                 │                                                  
+│    454 │   │   │   │   extra_commands=accumulated_commands or None,                                                  │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/src/makker/trace/recorder.py:72 in           │                                                  
+│ awrap_model_call                                                                                                     │                                                  
+│                                                                                                                      │                                                  
+│    69 │   │   with contextlib.suppress(Exception):                                                                   │                                                  
+│    70 │   │   │   finished = self._finish_request(request) if self._finish_request else None                         │                                                  
+│    71 │   │   │   self._measured = measure_request(request, finished=finished)                                       │                                                  
+│ ❱  72 │   │   return await handler(request)                                                                          │                                                  
+│    73 │                                                                                                              │                                                  
+│    74 │   def _record_compaction(self, state: Any) -> None:                                                          │                                                  
+│    75 │   │   """Emit a ``context_compaction`` event when the stock summarizer compacts.                             │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in inner_handler                                                                                                     │                                                  
+│                                                                                                                      │                                                  
+│    438 │   │   │   async def inner_handler(req: ModelRequest[ContextT]) -> ModelResponse:                            │                                                  
+│    439 │   │   │   │   # Clear on each call for retry safety                                                         │                                                  
+│    440 │   │   │   │   accumulated_commands.clear()                                                                  │                                                  
+│ ❱  441 │   │   │   │   inner_result = await inner(req, handler)                                                      │                                                  
+│    442 │   │   │   │   if isinstance(inner_result, _ComposedExtendedModelResponse):                                  │                                                  
+│    443 │   │   │   │   │   accumulated_commands.extend(inner_result.commands)                                        │                                                  
+│    444 │   │   │   │   │   return inner_result.model_response                                                        │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in composed                                                                                                          │                                                  
+│                                                                                                                      │                                                  
+│    448 │   │   │   │   │   return inner_result.model_response                                                        │                                                  
+│    449 │   │   │   │   return _normalize_to_model_response(inner_result)                                             │                                                  
+│    450 │   │   │                                                                                                     │                                                  
+│ ❱  451 │   │   │   outer_result = await outer(request, inner_handler)                                                │                                                  
+│    452 │   │   │   return _to_composed_result(                                                                       │                                                  
+│    453 │   │   │   │   outer_result,                                                                                 │                                                  
+│    454 │   │   │   │   extra_commands=accumulated_commands or None,                                                  │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in awrap_model_call                                                                                                  │                                                  
+│                                                                                                                      │                                                  
+│   294 │   │   # Initial attempt + retries                                                                            │                                                  
+│   295 │   │   for attempt in range(self.max_retries + 1):                                                            │                                                  
+│   296 │   │   │   try:                                                                                               │                                                  
+│ ❱ 297 │   │   │   │   return await handler(request)                                                                  │                                                  
+│   298 │   │   │   except GraphBubbleUp:                                                                              │                                                  
+│   299 │   │   │   │   raise                                                                                          │                                                  
+│   300 │   │   │   except Exception as exc:                                                                           │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in inner_handler                                                                                                     │                                                  
+│                                                                                                                      │                                                  
+│    438 │   │   │   async def inner_handler(req: ModelRequest[ContextT]) -> ModelResponse:                            │                                                  
+│    439 │   │   │   │   # Clear on each call for retry safety                                                         │                                                  
+│    440 │   │   │   │   accumulated_commands.clear()                                                                  │                                                  
+│ ❱  441 │   │   │   │   inner_result = await inner(req, handler)                                                      │                                                  
+│    442 │   │   │   │   if isinstance(inner_result, _ComposedExtendedModelResponse):                                  │                                                  
+│    443 │   │   │   │   │   accumulated_commands.extend(inner_result.commands)                                        │                                                  
+│    444 │   │   │   │   │   return inner_result.model_response                                                        │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in composed                                                                                                          │                                                  
+│                                                                                                                      │                                                  
+│    448 │   │   │   │   │   return inner_result.model_response                                                        │                                                  
+│    449 │   │   │   │   return _normalize_to_model_response(inner_result)                                             │                                                  
+│    450 │   │   │                                                                                                     │                                                  
+│ ❱  451 │   │   │   outer_result = await outer(request, inner_handler)                                                │                                                  
+│    452 │   │   │   return _to_composed_result(                                                                       │                                                  
+│    453 │   │   │   │   outer_result,                                                                                 │                                                  
+│    454 │   │   │   │   extra_commands=accumulated_commands or None,                                                  │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/deepagen… │                                                  
+│ in awrap_model_call                                                                                                  │                                                  
+│                                                                                                                      │                                                  
+│   1350 │   │   names = _unclaimed_include_names(reads, request.tools)                                                │                                                  
+│   1351 │   │   tools = await asyncio.gather(*(_acall_resolver(self._skill_tool_resolver, name,                       │                                                  
+│   1352 │   │   request, record = self._disclose_skill_tools(request, reads, dict(zip(names, too                      │                                                  
+│ ❱ 1353 │   │   return ExtendedModelResponse(model_response=await handler(request), command=Comm                      │                                                  
+│   1354 │                                                                                                             │                                                  
+│   1355 │   def _with_disclosed_skill_tool(self, request: ToolCallRequest, include_name: str, to                      │                                                  
+│   1356 │   │   """Return `request` running the tool it calls from `tools`, or unchanged to fail                      │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in inner_handler                                                                                                     │                                                  
+│                                                                                                                      │                                                  
+│    438 │   │   │   async def inner_handler(req: ModelRequest[ContextT]) -> ModelResponse:                            │                                                  
+│    439 │   │   │   │   # Clear on each call for retry safety                                                         │                                                  
+│    440 │   │   │   │   accumulated_commands.clear()                                                                  │                                                  
+│ ❱  441 │   │   │   │   inner_result = await inner(req, handler)                                                      │                                                  
+│    442 │   │   │   │   if isinstance(inner_result, _ComposedExtendedModelResponse):                                  │                                                  
+│    443 │   │   │   │   │   accumulated_commands.extend(inner_result.commands)                                        │                                                  
+│    444 │   │   │   │   │   return inner_result.model_response                                                        │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in composed                                                                                                          │                                                  
+│                                                                                                                      │                                                  
+│    448 │   │   │   │   │   return inner_result.model_response                                                        │                                                  
+│    449 │   │   │   │   return _normalize_to_model_response(inner_result)                                             │                                                  
+│    450 │   │   │                                                                                                     │                                                  
+│ ❱  451 │   │   │   outer_result = await outer(request, inner_handler)                                                │                                                  
+│    452 │   │   │   return _to_composed_result(                                                                       │                                                  
+│    453 │   │   │   │   outer_result,                                                                                 │                                                  
+│    454 │   │   │   │   extra_commands=accumulated_commands or None,                                                  │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/deepagen… │                                                  
+│ in awrap_model_call                                                                                                  │                                                  
+│                                                                                                                      │                                                  
+│    84 │   │   """Apply Anthropic prompt caching when the request model is Anthropic (async ver                       │                                                  
+│    85 │   │   delegate = self._resolve(request)                                                                      │                                                  
+│    86 │   │   if delegate is None:                                                                                   │                                                  
+│ ❱  87 │   │   │   return await handler(request)                                                                      │                                                  
+│    88 │   │   return await delegate.awrap_model_call(request, handler)                                               │                                                  
+│    89                                                                                                                │                                                  
+│    90                                                                                                                │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in inner_handler                                                                                                     │                                                  
+│                                                                                                                      │                                                  
+│    438 │   │   │   async def inner_handler(req: ModelRequest[ContextT]) -> ModelResponse:                            │                                                  
+│    439 │   │   │   │   # Clear on each call for retry safety                                                         │                                                  
+│    440 │   │   │   │   accumulated_commands.clear()                                                                  │                                                  
+│ ❱  441 │   │   │   │   inner_result = await inner(req, handler)                                                      │                                                  
+│    442 │   │   │   │   if isinstance(inner_result, _ComposedExtendedModelResponse):                                  │                                                  
+│    443 │   │   │   │   │   accumulated_commands.extend(inner_result.commands)                                        │                                                  
+│    444 │   │   │   │   │   return inner_result.model_response                                                        │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in composed                                                                                                          │                                                  
+│                                                                                                                      │                                                  
+│    448 │   │   │   │   │   return inner_result.model_response                                                        │                                                  
+│    449 │   │   │   │   return _normalize_to_model_response(inner_result)                                             │                                                  
+│    450 │   │   │                                                                                                     │                                                  
+│ ❱  451 │   │   │   outer_result = await outer(request, inner_handler)                                                │                                                  
+│    452 │   │   │   return _to_composed_result(                                                                       │                                                  
+│    453 │   │   │   │   outer_result,                                                                                 │                                                  
+│    454 │   │   │   │   extra_commands=accumulated_commands or None,                                                  │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/deepagen… │                                                  
+│ in awrap_model_call                                                                                                  │                                                  
+│                                                                                                                      │                                                  
+│   212 │   │   Returns:                                                                                               │                                                  
+│   213 │   │   │   The result of invoking the handler.                                                                │                                                  
+│   214 │   │   """                                                                                                    │                                                  
+│ ❱ 215 │   │   return await handler(self._filter_request(request))                                                    │                                                  
+│   216                                                                                                                │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in inner_handler                                                                                                     │                                                  
+│                                                                                                                      │                                                  
+│    438 │   │   │   async def inner_handler(req: ModelRequest[ContextT]) -> ModelResponse:                            │                                                  
+│    439 │   │   │   │   # Clear on each call for retry safety                                                         │                                                  
+│    440 │   │   │   │   accumulated_commands.clear()                                                                  │                                                  
+│ ❱  441 │   │   │   │   inner_result = await inner(req, handler)                                                      │                                                  
+│    442 │   │   │   │   if isinstance(inner_result, _ComposedExtendedModelResponse):                                  │                                                  
+│    443 │   │   │   │   │   accumulated_commands.extend(inner_result.commands)                                        │                                                  
+│    444 │   │   │   │   │   return inner_result.model_response                                                        │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in awrap_model_call                                                                                                  │                                                  
+│                                                                                                                      │                                                  
+│   70 │   ) -> ModelResponse[ResponseT]:                                                                              │                                                  
+│   71 │   │   """Check the completed asynchronous model response for a refusal."""                                    │                                                  
+│   72 │   │   try:                                                                                                    │                                                  
+│ ❱ 73 │   │   │   response = await handler(request)                                                                   │                                                  
+│   74 │   │   except StructuredOutputValidationError as exc:                                                          │                                                  
+│   75 │   │   │   _raise_if_refused(exc.ai_message)                                                                   │                                                  
+│   76 │   │   │   raise                                                                                               │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in _execute_model_async                                                                                              │                                                  
+│                                                                                                                      │                                                  
+│   1565 │   │   if request.system_message:                                                                            │                                                  
+│   1566 │   │   │   messages = [request.system_message, *messages]                                                    │                                                  
+│   1567 │   │                                                                                                         │                                                  
+│ ❱ 1568 │   │   output = await model_.ainvoke(messages)                                                               │                                                  
+│   1569 │   │   if name:                                                                                              │                                                  
+│   1570 │   │   │   output.name = name                                                                                │                                                  
+│   1571                                                                                                               │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in ainvoke                                                                                                           │                                                  
+│                                                                                                                      │                                                  
+│   6017 │   │   config: RunnableConfig | None = None,                                                                 │                                                  
+│   6018 │   │   **kwargs: Any | None,                                                                                 │                                                  
+│   6019 │   ) -> Output:                                                                                              │                                                  
+│ ❱ 6020 │   │   return await self.bound.ainvoke(                                                                      │                                                  
+│   6021 │   │   │   input,                                                                                            │                                                  
+│   6022 │   │   │   self._merge_configs(config),                                                                      │                                                  
+│   6023 │   │   │   **{**self.kwargs, **kwargs},                                                                      │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in ainvoke                                                                                                           │                                                  
+│                                                                                                                      │                                                  
+│    560 │   │   **kwargs: Any,                                                                                        │                                                  
+│    561 │   ) -> AIMessage:                                                                                           │                                                  
+│    562 │   │   config = ensure_config(config)                                                                        │                                                  
+│ ❱  563 │   │   llm_result = await self.agenerate_prompt(                                                             │                                                  
+│    564 │   │   │   [self._convert_input(input)],                                                                     │                                                  
+│    565 │   │   │   stop=stop,                                                                                        │                                                  
+│    566 │   │   │   callbacks=config.get("callbacks"),                                                                │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in agenerate_prompt                                                                                                  │                                                  
+│                                                                                                                      │                                                  
+│   1949 │   │   **kwargs: Any,                                                                                        │                                                  
+│   1950 │   ) -> LLMResult:                                                                                           │                                                  
+│   1951 │   │   prompt_messages = [p.to_messages() for p in prompts]                                                  │                                                  
+│ ❱ 1952 │   │   return await self.agenerate(                                                                          │                                                  
+│   1953 │   │   │   prompt_messages, stop=stop, callbacks=callbacks, **kwargs                                         │                                                  
+│   1954 │   │   )                                                                                                     │                                                  
+│   1955                                                                                                               │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in agenerate                                                                                                         │                                                  
+│                                                                                                                      │                                                  
+│   1907 │   │   │   │   │   │   if not isinstance(res, Exception)                                                     │                                                  
+│   1908 │   │   │   │   │   ]                                                                                         │                                                  
+│   1909 │   │   │   │   )                                                                                             │                                                  
+│ ❱ 1910 │   │   │   raise exceptions[0]                                                                               │                                                  
+│   1911 │   │   flattened_outputs = [                                                                                 │                                                  
+│   1912 │   │   │   LLMResult(generations=[res.generations], llm_output=res.llm_output)  # type:                      │                                                  
+│   1913 │   │   │   for res in results                                                                                │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in _agenerate_with_cache                                                                                             │                                                  
+│                                                                                                                      │                                                  
+│   2173 │   │   │   │   )                                                                                             │                                                  
+│   2174 │   │   │   )                                                                                                 │                                                  
+│   2175 │   │   │   assert run_manager is not None  # noqa: S101                                                      │                                                  
+│ ❱ 2176 │   │   │   async for _event in self._aiter_v2_events(                                                        │                                                  
+│   2177 │   │   │   │   messages,                                                                                     │                                                  
+│   2178 │   │   │   │   run_manager=run_manager,                                                                      │                                                  
+│   2179 │   │   │   │   stream=stream_accum,                                                                          │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in _aiter_v2_events                                                                                                  │                                                  
+│                                                                                                                      │                                                  
+│    772 │   │   │   │   message_id=stream.message_id,                                                                 │                                                  
+│    773 │   │   │   │   generation_info=stream._generation_info,  # noqa: SLF001                                      │                                                  
+│    774 │   │   │   )                                                                                                 │                                                  
+│ ❱  775 │   │   async for event in event_iter:                                                                        │                                                  
+│    776 │   │   │   stream.dispatch(event)                                                                            │                                                  
+│    777 │   │   │   await run_manager.on_stream_event(event)                                                          │                                                  
+│    778 │   │   │   yield event                                                                                       │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in achunks_to_events                                                                                                 │                                                  
+│                                                                                                                      │                                                  
+│   720 │   response_metadata: dict[str, Any] = {}                                                                     │                                                  
+│   721 │   additional_kwargs: dict[str, Any] = {}                                                                     │                                                  
+│   722 │                                                                                                              │                                                  
+│ ❱ 723 │   async for chunk in chunks:                                                                                 │                                                  
+│   724 │   │   msg = chunk.message                                                                                    │                                                  
+│   725 │   │   if not isinstance(msg, AIMessageChunk):                                                                │                                                  
+│   726 │   │   │   continue                                                                                           │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in _astream                                                                                                          │                                                  
+│                                                                                                                      │                                                  
+│   3951 │   │   │   async for chunk in super()._astream_responses(*args, **kwargs):                                   │                                                  
+│   3952 │   │   │   │   yield chunk                                                                                   │                                                  
+│   3953 │   │   else:                                                                                                 │                                                  
+│ ❱ 3954 │   │   │   async for chunk in super()._astream(*args, **kwargs):                                             │                                                  
+│   3955 │   │   │   │   yield chunk                                                                                   │                                                  
+│   3956 │                                                                                                             │                                                  
+│   3957 │   def with_structured_output(                                                                               │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in _astream                                                                                                          │                                                  
+│                                                                                                                      │                                                  
+│   2305 │   │   except openai.BadRequestError as e:                                                                   │                                                  
+│   2306 │   │   │   _handle_openai_bad_request(e)                                                                     │                                                  
+│   2307 │   │   except openai.APIError as e:                                                                          │                                                  
+│ ❱ 2308 │   │   │   _handle_openai_api_error(e)                                                                       │                                                  
+│   2309 │   │   if hasattr(response, "get_final_completion") and "response_format" in payload:                        │                                                  
+│   2310 │   │   │   final_completion = await response.get_final_completion()                                          │                                                  
+│   2311 │   │   │   generation_chunk = self._get_generation_chunk_from_completion(                                    │                                                  
+│                                                                                                                      │                                                  
+│ /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/lib/python3.13/site-packages/langchai… │                                                  
+│ in _handle_openai_api_error                                                                                          │                                                  
+│                                                                                                                      │                                                  
+│    771 │   if isinstance(e, openai.APITimeoutError):                                                                 │                                                  
+│    772 │   │   raise OpenAITimeoutError(e.request) from e                                                            │                                                  
+│    773 │   if isinstance(e, openai.APIConnectionError):                                                              │                                                  
+│ ❱  774 │   │   raise OpenAIConnectionError(message=e.message, request=e.request) from e                              │                                                  
+│    775 │   # The SDK raises the exact `APIError` for an error event inside a stream that                             │                                                  
+│    776 │   # already returned HTTP 200; subclasses carry their own status-based verdicts.                            │                                                  
+│    777 │   if type(e) is openai.APIError and not _TRANSIENT_STREAM_ERROR_CODES.isdisjoint(                           │                                                  
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯                                                  
+OpenAIConnectionError: Connection error.                                                                                                                                  
+[NOTE] During task with name 'model' and id '12969f5a-fe4b-7827-bcb4-7a58b53e6178'                                                                                        
+                                                                                                                                                                          
+Task interrupted (3 of 5 total samples logged before interruption). Resume task with:                                                                                     
+                                                                                                                                                                          
+inspect eval-retry                                                                                                                                                        
+/Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/runs/v0.5/full/A2/2026-12-06T10-39-17-00-00_t6-interpretation_Z6Q4YMBLJij5pmcJG5cAJH.eval                
+                                                                                                                                                                          
+Log: ../runs/v0.5/full/A2/2026-12-06T10-39-17-00-00_t6-interpretation_Z6Q4YMBLJij5pmcJG5cAJH.eval                                                                         
+                                                                                                                                                                          
+Logs: ../runs/v0.5/full/A2
+View them with: /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/bin/python3 -m inspect_ai view --log-dir ../runs/v0.5/full/A2
+Linked eval verdicts onto 4 session(s) for `makker review`.
+    Updating registry at `~/.julia/registries/General.toml`
+  No Changes to `~/.local/share/makker/eval-envs/jutuldarcy/.makker/julia-env/Project.toml`
+  No Changes to `~/.local/share/makker/eval-envs/jutuldarcy/.makker/julia-env/Manifest.toml`
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│s1_well_cell_disagreement (1 x 3 samples): openai-api/idun/moonshotai/Kimi-K2.6                                                                                         │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+epochs: 3, message_limit: 500, token_limit: 15000000, time_limit: 3600, max_samples: 1, max_tasks: 1, dataset: (samples)                                                  
+                                                                                                                                                                          
+total time:                                              0:29:53                                                                                                          
+openai-api/idun/moonshotai/Kimi-K2.6                     7,154,191 tokens [I: 182,260, CW: 0, CR: 6,845,440, O: 126,491, R: 79,539]                                       
+                                                                                                                                                                          
+identified_well_index_cause         investigation_value_close         ran_step_size_sweep         ran_tightened_tolerances                                                
+accuracy                     1.000  accuracy                   1.000  accuracy             0.000  accuracy                  0.000                                         
+examined_well_indices         ran_perturbed_simulations         used_tools         no_interpreters_via_execute                                                            
+accuracy               1.000  accuracy                   1.000  accuracy    1.000  accuracy                     1.000                                                     
+tool_call_count          julia_probe_count                                                                                                                                
+mean             61.667  mean               7.667                                                                                                                         
+stderr           0.000   stderr             0.000                                                                                                                         
+                                                                                                                                                                          
+Log: ../runs/v0.5/full/A2/2026-12-06T11-08-01-00-00_s1-well-cell-disagreement_L68CzNzDAEaGsNzRmNGuX2.eval                                                                 
+                                                                                                                                                                          
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│s2_ambiguous_ranking (1 x 3 samples): openai-api/idun/moonshotai/Kimi-K2.6                                                                                              │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+epochs: 3, message_limit: 500, token_limit: 15000000, time_limit: 3600, max_samples: 1, max_tasks: 1, dataset: (samples)                                                  
+                                                                                                                                                                          
+total time:                                               0:17:31                                                                                                         
+openai-api/idun/moonshotai/Kimi-K2.6                      3,269,843 tokens [I: 112,109, CW: 0, CR: 3,079,104, O: 78,630, R: 45,568]                                       
+                                                                                                                                                                          
+judged_ranking_unreliable         ran_tightened_tolerances         repeated_adjoint         used_tools                                                                    
+accuracy                   1.000  accuracy                  0.000  accuracy          0.667  accuracy    1.000                                                             
+no_interpreters_via_execute         tool_call_count          julia_probe_count                                                                                            
+accuracy                     1.000  mean             37.667  mean               3.667                                                                                     
+                                    stderr           0.000   stderr             0.000                                                                                     
+                                                                                                                                                                          
+Log: ../runs/v0.5/full/A2/2026-12-06T11-08-01-00-00_s2-ambiguous-ranking_ShPY8qfuCS2uCRUfd8AQay.eval                                                                      
+                                                                                                                                                                          
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│s3_large_regional_change (1 x 3 samples): openai-api/idun/moonshotai/Kimi-K2.6                                                                                          │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+epochs: 3, message_limit: 500, token_limit: 15000000, time_limit: 3600, max_samples: 1, max_tasks: 1, dataset: (samples)                                                  
+                                                                                                                                                                          
+total time:                                               0:15:48                                                                                                         
+openai-api/idun/moonshotai/Kimi-K2.6                      4,150,109 tokens [I: 135,856, CW: 0, CR: 3,949,888, O: 64,365, R: 32,794]                                       
+                                                                                                                                                                          
+investigation_value_close         ran_perturbed_simulations         used_tools         no_interpreters_via_execute                                                        
+accuracy                   1.000  accuracy                   1.000  accuracy    1.000  accuracy                     1.000                                                 
+tool_call_count          julia_probe_count                                                                                                                                
+mean             44.667  mean               3.000                                                                                                                         
+stderr           0.000   stderr             0.000                                                                                                                         
+                                                                                                                                                                          
+Log: ../runs/v0.5/full/A2/2026-12-06T11-08-01-00-00_s3-large-regional-change_foHQ86x7uruGrVFSpZ3fRg.eval                                                                  
+                                                                                                                                                                          
+Logs: ../runs/v0.5/full/A2
+View them with: /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/bin/python3 -m inspect_ai view --log-dir ../runs/v0.5/full/A2
+Linked eval verdicts onto 9 session(s) for `makker review`.

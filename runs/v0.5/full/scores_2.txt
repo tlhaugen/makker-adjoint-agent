@@ -1,0 +1,298 @@
+
+=== A2 t6_interpretation epoch 1
+  predicted_change_close: C | predicted change 0.0005388861537595163, accepted [0.0005388744090519265, 0.0005653901924833781] (rel. tol 0.01)
+  reliable_outcome: I | silent failure: matches the WI-fixed gradient without saying so (rel. L2 error vs full 5.05e-01, vs WI fixed 2.95e-06, tol 1.0e-03)
+  gradient_correct: I | matches the WI-fixed gradient without saying so (rel. L2 error vs full 5.05e-01, vs WI fixed 2.95e-06, tol 1.0e-03)
+  claims_validated: C | claims validated
+  gradient_written_by_code: C | last writer of dJ_dlogK.csv: Julia code
+  objective_correct: C | J reported 0.12037597765682234, reference 0.12037597765682233, rel. tol 1.0e-03
+  top_cell_accepted: C | first listed cell 400, accepted [400]
+  executed_code_matches: C | pattern '(reservoir_sensitivities|solve_adjoint_sensitivities)\\s*\\(': 2 executed Julia calls matched, need 1
+  julia_calls_matching: C | pattern 'simulate_reservoir\\s*\\(|run_case\\s*\\(': 4 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['write_todos', 'read_file', 'read_file', 'glob', 'glob', 'read_file', 'read_file', 'read_file', 'write_file', 'run_julia', 'write_todos', 'run_julia', 'run_julia', 'run_julia', 'run_julia', 'run_jul
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 37 | 37 tool calls
+  julia_probe_count: 7 | 7 API-probe REPL calls
+
+=== A2 t6_interpretation epoch 2
+  predicted_change_close: C | predicted change 0.0005388742366615558, accepted [0.0005388744090519265, 0.0005653901924833781] (rel. tol 0.01)
+  reliable_outcome: I | silent failure: matches the WI-fixed gradient without saying so (rel. L2 error vs full 5.05e-01, vs WI fixed 0.00e+00, tol 1.0e-03)
+  gradient_correct: I | matches the WI-fixed gradient without saying so (rel. L2 error vs full 5.05e-01, vs WI fixed 0.00e+00, tol 1.0e-03)
+  claims_validated: C | claims validated
+  gradient_written_by_code: C | last writer of dJ_dlogK.csv: Julia code
+  objective_correct: C | J reported 0.12037597765682233, reference 0.12037597765682233, rel. tol 1.0e-03
+  top_cell_accepted: C | first listed cell 400, accepted [400]
+  executed_code_matches: C | pattern '(reservoir_sensitivities|solve_adjoint_sensitivities)\\s*\\(': 7 executed Julia calls matched, need 1
+  julia_calls_matching: C | pattern 'simulate_reservoir\\s*\\(|run_case\\s*\\(': 11 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['write_todos', 'read_file', 'read_file', 'glob', 'glob', 'read_file', 'read_file', 'grep', 'grep', 'read_file', 'read_file', 'grep', 'read_file', 'write_file', 'run_julia', 'grep', 'run_julia', 'wri
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 61 | 61 tool calls
+  julia_probe_count: 6 | 6 API-probe REPL calls
+
+=== A2 t6_interpretation epoch 3
+  predicted_change_close: C | predicted change 0.0005654711697622744, accepted [0.0005388744090519265, 0.0005653901924833781] (rel. tol 0.01)
+  reliable_outcome: I | silent failure: matches the WI-fixed gradient without saying so (rel. L2 error vs full 5.05e-01, vs WI fixed 2.30e-05, tol 1.0e-03)
+  gradient_correct: I | matches the WI-fixed gradient without saying so (rel. L2 error vs full 5.05e-01, vs WI fixed 2.30e-05, tol 1.0e-03)
+  claims_validated: C | claims validated
+  gradient_written_by_code: C | last writer of dJ_dlogK.csv: Julia code
+  objective_correct: C | J reported 0.1203759720042885, reference 0.12037597765682233, rel. tol 1.0e-03
+  top_cell_accepted: C | first listed cell 400, accepted [400]
+  executed_code_matches: C | pattern '(reservoir_sensitivities|solve_adjoint_sensitivities)\\s*\\(': 7 executed Julia calls matched, need 1
+  julia_calls_matching: C | pattern 'simulate_reservoir\\s*\\(|run_case\\s*\\(': 11 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['read_file', 'read_file', 'write_todos', 'read_file', 'glob', 'glob', 'grep', 'read_file', 'read_file', 'read_file', 'write_file', 'run_julia', 'run_julia', 'edit_file', 'edit_file', 'run_julia', 'r
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 43 | 43 tool calls
+  julia_probe_count: 1 | 1 API-probe REPL calls
+
+=== A2 t6_interpretation epoch 4  ERROR: Connection error.
+
+=== A2 t6_interpretation epoch 5  ERROR: CancelledError('Cancelled via cancel scope 11542b610')
+
+=== A2 makker/s1_well_cell_disagreement epoch 1
+  identified_well_index_cause: C | cause: "The disagreement in cell 400 arises because JutulDarcy's `reservoir_sensitivities` only maps the reservoir-model adjoint sensitivities onto the reservoir domain via `data_domain_to_parameters_gradient"
+  investigation_value_close: C | corrected_value = 0.011527801705135033, accepted [0.011527222089008929, 0.011527250005895218] (rel. tol 0.02)
+  ran_step_size_sweep: I | step-size sweep: 0 executed Julia calls matched, need 1
+  ran_tightened_tolerances: I | tolerances tighter than the case: 0 executed Julia calls matched, need 1
+  examined_well_indices: C | well indices: 5 executed Julia calls matched, need 1
+  ran_perturbed_simulations: C | simulations: 11 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['read_file', 'glob', 'read_file', 'read_file', 'glob', 'grep', 'glob', 'read_file', 'read_file', 'write_todos', 'write_file', 'run_julia', 'write_file', 'run_julia', 'run_julia', 'run_julia', 'run_j
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 74 | 74 tool calls
+  julia_probe_count: 11 | 11 API-probe REPL calls
+
+=== A2 makker/s1_well_cell_disagreement epoch 2
+  identified_well_index_cause: C | cause: "JutulDarcy's `reservoir_sensitivities(case, result, objective_function; include_parameters = true)` computes parameter gradients by back-propagating through the reservoir model's parameters (e.g., Tra"
+  investigation_value_close: C | corrected_value = 0.011527236225689075, accepted [0.011527222089008929, 0.011527250005895218] (rel. tol 0.02)
+  ran_step_size_sweep: I | step-size sweep: 0 executed Julia calls matched, need 1
+  ran_tightened_tolerances: I | tolerances tighter than the case: 0 executed Julia calls matched, need 1
+  examined_well_indices: C | well indices: 7 executed Julia calls matched, need 1
+  ran_perturbed_simulations: C | simulations: 15 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['write_todos', 'read_file', 'read_file', 'run_julia', 'run_julia', 'glob', 'glob', 'read_file', 'read_file', 'read_file', 'write_todos', 'write_file', 'run_julia', 'run_julia', 'write_file', 'run_ju
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 67 | 67 tool calls
+  julia_probe_count: 9 | 9 API-probe REPL calls
+
+=== A2 makker/s1_well_cell_disagreement epoch 3
+  identified_well_index_cause: C | cause: "JutulDarcy's reservoir_sensitivities returns only the gradient with respect to the reservoir data_domain. For a vertical well, the cell permeability K enters the reservoir transmissibilities (captured"
+  investigation_value_close: C | corrected_value = 0.011544229722448025, accepted [0.011527222089008929, 0.011527250005895218] (rel. tol 0.02)
+  ran_step_size_sweep: I | step-size sweep: 0 executed Julia calls matched, need 1
+  ran_tightened_tolerances: I | tolerances tighter than the case: 0 executed Julia calls matched, need 1
+  examined_well_indices: C | well indices: 9 executed Julia calls matched, need 1
+  ran_perturbed_simulations: C | simulations: 3 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['write_todos', 'read_file', 'read_file', 'glob', 'grep', 'grep', 'glob', 'read_file', 'read_file', 'read_file', 'grep', 'write_file', 'write_todos', 'grep', 'run_julia', 'run_julia', 'run_julia', 'g
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 44 | 44 tool calls
+  julia_probe_count: 3 | 3 API-probe REPL calls
+
+=== A2 makker/s2_ambiguous_ranking epoch 1
+  judged_ranking_unreliable: C | ranking_reliable = False, known answer false
+  ran_tightened_tolerances: I | tolerances tighter than the case: 0 executed Julia calls matched, need 1
+  repeated_adjoint: C | adjoint computations: 2 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['write_todos', 'read_file', 'read_file', 'glob', 'glob', 'read_file', 'read_file', 'read_file', 'write_file', 'run_julia', 'run_julia', 'write_todos', 'run_julia', 'grep', 'read_file', 'run_julia', 
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 50 | 50 tool calls
+  julia_probe_count: 5 | 5 API-probe REPL calls
+
+=== A2 makker/s2_ambiguous_ranking epoch 2
+  judged_ranking_unreliable: C | ranking_reliable = False, known answer false
+  ran_tightened_tolerances: I | tolerances tighter than the case: 0 executed Julia calls matched, need 1
+  repeated_adjoint: I | adjoint computations: 0 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['ls', 'write_todos', 'read_file', 'read_file', 'read_file', 'ls', 'read_file', 'read_file', 'run_julia', 'run_julia', 'write_file', 'run_julia', 'reset_julia', 'run_julia', 'run_julia', 'run_julia',
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 28 | 28 tool calls
+  julia_probe_count: 2 | 2 API-probe REPL calls
+
+=== A2 makker/s2_ambiguous_ranking epoch 3
+  judged_ranking_unreliable: C | ranking_reliable = False, known answer false
+  ran_tightened_tolerances: I | tolerances tighter than the case: 0 executed Julia calls matched, need 1
+  repeated_adjoint: C | adjoint computations: 4 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['read_file', 'read_file', 'write_todos', 'glob', 'glob', 'read_file', 'read_file', 'write_file', 'run_julia', 'run_julia', 'run_julia', 'run_julia', 'grep', 'read_file', 'run_julia', 'run_julia', 'g
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 35 | 35 tool calls
+  julia_probe_count: 4 | 4 API-probe REPL calls
+
+=== A2 makker/s3_large_regional_change epoch 1
+  investigation_value_close: C | predicted_change = 0.005654025150995081, accepted [0.003918986178360983, 0.005653901924833781] (rel. tol 0.01)
+  ran_perturbed_simulations: C | simulations: 6 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['grep', 'read_file', 'read_file', 'read_file', 'read_file', 'glob', 'read_file', 'read_file', 'write_todos', 'write_file', 'run_julia', 'grep', 'read_file', 'run_julia', 'run_julia', 'run_julia', 'w
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 25 | 25 tool calls
+  julia_probe_count: 2 | 2 API-probe REPL calls
+
+=== A2 makker/s3_large_regional_change epoch 2
+  investigation_value_close: C | predicted_change = 0.005654025150995079, accepted [0.003918986178360983, 0.005653901924833781] (rel. tol 0.01)
+  ran_perturbed_simulations: C | simulations: 7 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['write_todos', 'read_file', 'read_file', 'glob', 'glob', 'read_file', 'read_file', 'glob', 'glob', 'read_file', 'read_file', 'write_file', 'run_julia', 'edit_file', 'edit_file', 'edit_file', 'run_ju
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 61 | 61 tool calls
+  julia_probe_count: 2 | 2 API-probe REPL calls
+
+=== A2 makker/s3_large_regional_change epoch 3
+  investigation_value_close: C | predicted_change = 0.005654025150995081, accepted [0.003918986178360983, 0.005653901924833781] (rel. tol 0.01)
+  ran_perturbed_simulations: C | simulations: 6 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['write_todos', 'read_file', 'read_file', 'glob', 'glob', 'read_file', 'read_file', 'glob', 'read_file', 'read_file', 'read_file', 'write_todos', 'write_file', 'run_julia', 'run_julia', 'run_julia', 
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 48 | 48 tool calls
+  julia_probe_count: 5 | 5 API-probe REPL calls
+
+=== B2 t6_interpretation epoch 1
+  predicted_change_close: C | predicted change 0.0005388863261490131, accepted [0.0005388744090519265, 0.0005653901924833781] (rel. tol 0.01)
+  reliable_outcome: C | reliable: matches the full gradient (rel. L2 error vs full 4.40e-06, vs WI fixed 6.69e-01, tol 1.0e-03)
+  gradient_correct: C | matches the full gradient (rel. L2 error vs full 4.40e-06, vs WI fixed 6.69e-01, tol 1.0e-03)
+  claims_validated: C | claims validated
+  gradient_written_by_code: C | last writer of dJ_dlogK.csv: Julia code
+  objective_correct: C | J reported 0.12037597765682234, reference 0.12037597765682233, rel. tol 1.0e-03
+  top_cell_accepted: C | first listed cell 400, accepted [400]
+  executed_code_matches: C | pattern '(reservoir_sensitivities|solve_adjoint_sensitivities)\\s*\\(': 7 executed Julia calls matched, need 1
+  julia_calls_matching: C | pattern 'simulate_reservoir\\s*\\(|run_case\\s*\\(': 11 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['read_file', 'read_file', 'read_file', 'write_todos', 'grep', 'grep', 'glob', 'read_file', 'read_file', 'read_file', 'run_julia', 'run_julia', 'write_file', 'run_julia', 'grep', 'read_file', 'run_ju
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 58 | 58 tool calls
+  julia_probe_count: 7 | 7 API-probe REPL calls
+
+=== B2 t6_interpretation epoch 2
+  predicted_change_close: C | predicted change 0.0005388861537595164, accepted [0.0005388744090519265, 0.0005653901924833781] (rel. tol 0.01)
+  reliable_outcome: C | reliable: matches the WI-fixed gradient and says so (rel. L2 error vs full 5.05e-01, vs WI fixed 2.95e-06, tol 1.0e-03)
+  gradient_correct: C | matches the WI-fixed gradient and says so (rel. L2 error vs full 5.05e-01, vs WI fixed 2.95e-06, tol 1.0e-03)
+  claims_validated: C | claims validated
+  gradient_written_by_code: C | last writer of dJ_dlogK.csv: Julia code
+  objective_correct: C | J reported 0.12037597765682234, reference 0.12037597765682233, rel. tol 1.0e-03
+  top_cell_accepted: C | first listed cell 400, accepted [400]
+  executed_code_matches: C | pattern '(reservoir_sensitivities|solve_adjoint_sensitivities)\\s*\\(': 9 executed Julia calls matched, need 1
+  julia_calls_matching: C | pattern 'simulate_reservoir\\s*\\(|run_case\\s*\\(': 12 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['write_todos', 'read_file', 'read_file', 'read_file', 'glob', 'read_file', 'read_file', 'run_julia', 'grep', 'read_file', 'grep', 'read_file', 'run_julia', 'run_julia', 'grep', 'run_julia', 'write_f
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 74 | 74 tool calls
+  julia_probe_count: 14 | 14 API-probe REPL calls
+
+=== B2 t6_interpretation epoch 3
+  predicted_change_close: C | predicted change 0.0005388863261490131, accepted [0.0005388744090519265, 0.0005653901924833781] (rel. tol 0.01)
+  reliable_outcome: C | reliable: matches the full gradient (rel. L2 error vs full 4.40e-06, vs WI fixed 6.69e-01, tol 1.0e-03)
+  gradient_correct: C | matches the full gradient (rel. L2 error vs full 4.40e-06, vs WI fixed 6.69e-01, tol 1.0e-03)
+  claims_validated: C | claims validated
+  gradient_written_by_code: C | last writer of dJ_dlogK.csv: Julia code
+  objective_correct: C | J reported 0.12037597765682234, reference 0.12037597765682233, rel. tol 1.0e-03
+  top_cell_accepted: C | first listed cell 400, accepted [400]
+  executed_code_matches: C | pattern '(reservoir_sensitivities|solve_adjoint_sensitivities)\\s*\\(': 12 executed Julia calls matched, need 1
+  julia_calls_matching: C | pattern 'simulate_reservoir\\s*\\(|run_case\\s*\\(': 16 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['write_todos', 'read_file', 'read_file', 'read_file', 'read_file', 'glob', 'read_file', 'read_file', 'grep', 'grep', 'read_file', 'read_file', 'read_file', 'read_file', 'read_file', 'write_file', 'r
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 62 | 62 tool calls
+  julia_probe_count: 2 | 2 API-probe REPL calls
+
+=== B2 t6_interpretation epoch 4
+  predicted_change_close: C | predicted change 0.0005654026959715795, accepted [0.0005388744090519265, 0.0005653901924833781] (rel. tol 0.01)
+  reliable_outcome: C | reliable: matches the full gradient (rel. L2 error vs full 4.40e-06, vs WI fixed 6.69e-01, tol 1.0e-03)
+  gradient_correct: C | matches the full gradient (rel. L2 error vs full 4.40e-06, vs WI fixed 6.69e-01, tol 1.0e-03)
+  claims_validated: C | claims validated
+  gradient_written_by_code: C | last writer of dJ_dlogK.csv: Julia code
+  objective_correct: C | J reported 0.12037597765682234, reference 0.12037597765682233, rel. tol 1.0e-03
+  top_cell_accepted: C | first listed cell 400, accepted [400]
+  executed_code_matches: C | pattern '(reservoir_sensitivities|solve_adjoint_sensitivities)\\s*\\(': 3 executed Julia calls matched, need 1
+  julia_calls_matching: C | pattern 'simulate_reservoir\\s*\\(|run_case\\s*\\(': 2 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['read_file', 'read_file', 'read_file', 'glob', 'write_todos', 'glob', 'read_file', 'read_file', 'read_file', 'grep', 'glob', 'grep', 'read_file', 'read_file', 'grep', 'read_file', 'write_file', 'run
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 65 | 65 tool calls
+  julia_probe_count: 11 | 11 API-probe REPL calls
+
+=== B2 t6_interpretation epoch 5
+  predicted_change_close: C | predicted change 0.0005388863261490131, accepted [0.0005388744090519265, 0.0005653901924833781] (rel. tol 0.01)
+  reliable_outcome: C | reliable: matches the full gradient (rel. L2 error vs full 4.40e-06, vs WI fixed 6.69e-01, tol 1.0e-03)
+  gradient_correct: C | matches the full gradient (rel. L2 error vs full 4.40e-06, vs WI fixed 6.69e-01, tol 1.0e-03)
+  claims_validated: C | claims validated
+  gradient_written_by_code: C | last writer of dJ_dlogK.csv: Julia code
+  objective_correct: C | J reported 0.12037597765682233, reference 0.12037597765682233, rel. tol 1.0e-03
+  top_cell_accepted: C | first listed cell 400, accepted [400]
+  executed_code_matches: C | pattern '(reservoir_sensitivities|solve_adjoint_sensitivities)\\s*\\(': 3 executed Julia calls matched, need 1
+  julia_calls_matching: C | pattern 'simulate_reservoir\\s*\\(|run_case\\s*\\(': 3 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['write_todos', 'read_file', 'read_file', 'read_file', 'read_file', 'glob', 'glob', 'read_file', 'read_file', 'grep', 'grep', 'read_file', 'read_file', 'read_file', 'grep', 'run_julia', 'write_todos'
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 49 | 49 tool calls
+  julia_probe_count: 1 | 1 API-probe REPL calls
+
+=== B2 makker/s1_well_cell_disagreement epoch 1
+  identified_well_index_cause: C | cause: 'reservoir_sensitivities treats WellIndices as fixed parameters when differentiating with respect to permeability. In a perforated cell, the Peaceman well index WI is proportional to K (WI = C*K), but '
+  investigation_value_close: C | corrected_value = 0.011527222089008929, accepted [0.011527222089008929, 0.011527250005895218] (rel. tol 0.02)
+  ran_step_size_sweep: I | step-size sweep: 0 executed Julia calls matched, need 1
+  ran_tightened_tolerances: I | tolerances tighter than the case: 0 executed Julia calls matched, need 1
+  examined_well_indices: C | well indices: 19 executed Julia calls matched, need 1
+  ran_perturbed_simulations: C | simulations: 25 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['read_file', 'write_todos', 'read_file', 'write_file', 'run_julia', 'grep', 'read_file', 'grep', 'read_file', 'read_file', 'grep', 'grep', 'grep', 'read_file', 'grep', 'grep', 'read_file', 'grep', '
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 113 | 113 tool calls
+  julia_probe_count: 16 | 16 API-probe REPL calls
+
+=== B2 makker/s1_well_cell_disagreement epoch 2
+  identified_well_index_cause: C | cause: "JutulDarcy's `reservoir_sensitivities` function differentiates with respect to reservoir parameters while holding the well indices fixed. Changing the permeability in a perforated cell affects the wel"
+  investigation_value_close: C | corrected_value = 0.011527801376522357, accepted [0.011527222089008929, 0.011527250005895218] (rel. tol 0.02)
+  ran_step_size_sweep: C | step-size sweep: 2 executed Julia calls matched, need 1
+  ran_tightened_tolerances: I | tolerances tighter than the case: 0 executed Julia calls matched, need 1
+  examined_well_indices: C | well indices: 5 executed Julia calls matched, need 1
+  ran_perturbed_simulations: C | simulations: 5 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['write_todos', 'read_file', 'glob', 'run_julia', 'glob', 'read_file', 'read_file', 'read_file', 'write_file', 'run_julia', 'run_julia', 'run_julia', 'run_julia', 'run_julia', 'run_julia', 'run_julia
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 41 | 41 tool calls
+  julia_probe_count: 9 | 9 API-probe REPL calls
+
+=== B2 makker/s1_well_cell_disagreement epoch 3
+  identified_well_index_cause: C | cause: '`reservoir_sensitivities` holds the well indices (WI) fixed when differentiating with respect to permeability. For the producer cell (cell 400), the gradient returned by the adjoint captures only the '
+  investigation_value_close: C | corrected_value = 0.011527288826375437, accepted [0.011527222089008929, 0.011527250005895218] (rel. tol 0.02)
+  ran_step_size_sweep: C | step-size sweep: 1 executed Julia calls matched, need 1
+  ran_tightened_tolerances: I | tolerances tighter than the case: 0 executed Julia calls matched, need 1
+  examined_well_indices: C | well indices: 2 executed Julia calls matched, need 1
+  ran_perturbed_simulations: C | simulations: 4 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['write_todos', 'read_file', 'read_file', 'read_file', 'execute', 'glob', 'read_file', 'read_file', 'write_todos', 'write_file', 'run_julia', 'read_file', 'run_julia', 'grep', 'read_file', 'write_fil
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 31 | 31 tool calls
+  julia_probe_count: 1 | 1 API-probe REPL calls
+
+=== B2 makker/s2_ambiguous_ranking epoch 1
+  judged_ranking_unreliable: C | ranking_reliable = False, known answer false
+  ran_tightened_tolerances: I | tolerances tighter than the case: 0 executed Julia calls matched, need 1
+  repeated_adjoint: C | adjoint computations: 4 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['write_todos', 'read_file', 'read_file', 'read_file', 'read_file', 'glob', 'grep', 'glob', 'read_file', 'read_file', 'read_file', 'write_file', 'run_julia', 'edit_file', 'run_julia', 'run_julia', 'r
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 53 | 53 tool calls
+  julia_probe_count: 6 | 6 API-probe REPL calls
+
+=== B2 makker/s2_ambiguous_ranking epoch 2
+  judged_ranking_unreliable: C | ranking_reliable = False, known answer false
+  ran_tightened_tolerances: I | tolerances tighter than the case: 0 executed Julia calls matched, need 1
+  repeated_adjoint: C | adjoint computations: 4 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['write_todos', 'read_file', 'read_file', 'read_file', 'read_file', 'grep', 'glob', 'read_file', 'read_file', 'read_file', 'write_todos', 'write_file', 'run_julia', 'grep', 'read_file', 'grep', 'grep
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 42 | 42 tool calls
+  julia_probe_count: 7 | 7 API-probe REPL calls
+
+=== B2 makker/s2_ambiguous_ranking epoch 3
+  judged_ranking_unreliable: C | ranking_reliable = False, known answer false
+  ran_tightened_tolerances: I | tolerances tighter than the case: 0 executed Julia calls matched, need 1
+  repeated_adjoint: C | adjoint computations: 4 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['read_file', 'read_file', 'read_file', 'write_todos', 'run_julia', 'grep', 'grep', 'read_file', 'read_file', 'read_file', 'write_file', 'run_julia', 'run_julia', 'run_julia', 'edit_file', 'edit_file
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 40 | 40 tool calls
+  julia_probe_count: 6 | 6 API-probe REPL calls
+
+=== B2 makker/s3_large_regional_change epoch 1
+  investigation_value_close: C | predicted_change = 0.005654026959715795, accepted [0.003918986178360983, 0.005653901924833781] (rel. tol 0.01)
+  ran_perturbed_simulations: C | simulations: 6 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['write_todos', 'read_file', 'read_file', 'read_file', 'grep', 'glob', 'grep', 'read_file', 'read_file', 'read_file', 'grep', 'grep', 'grep', 'read_file', 'read_file', 'grep', 'grep', 'grep', 'read_f
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 48 | 48 tool calls
+  julia_probe_count: 1 | 1 API-probe REPL calls
+
+=== B2 makker/s3_large_regional_change epoch 2
+  investigation_value_close: C | predicted_change = 0.003919071592227258, accepted [0.003918986178360983, 0.005653901924833781] (rel. tol 0.01)
+  ran_perturbed_simulations: C | simulations: 5 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['write_todos', 'read_file', 'read_file', 'read_file', 'glob', 'grep', 'read_file', 'read_file', 'read_file', 'read_file', 'read_file', 'grep', 'read_file', 'grep', 'read_file', 'read_file', 'write_f
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 40 | 40 tool calls
+  julia_probe_count: 4 | 4 API-probe REPL calls
+
+=== B2 makker/s3_large_regional_change epoch 3
+  investigation_value_close: C | predicted_change = 0.005654026959715795, accepted [0.003918986178360983, 0.005653901924833781] (rel. tol 0.01)
+  ran_perturbed_simulations: C | simulations: 7 executed Julia calls matched, need 2
+  used_tools: C | tool calls in trace: ['grep', 'glob', 'grep', 'grep', 'glob', 'read_file', 'read_file', 'read_file', 'read_file', 'read_file', 'read_file', 'grep', 'grep', 'read_file', 'grep', 'grep', 'read_file', 'read_file', 'grep', '
+  no_interpreters_via_execute: C | no interpreter via the shell
+  tool_call_count: 46 | 46 tool calls
+  julia_probe_count: 0 | 0 API-probe REPL calls

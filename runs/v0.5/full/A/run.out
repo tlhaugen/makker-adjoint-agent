@@ -1,0 +1,106 @@
+    Updating registry at `~/.julia/registries/General.toml`
+  No Changes to `~/.local/share/makker/eval-envs/jutuldarcy/.makker/julia-env/Project.toml`
+  No Changes to `~/.local/share/makker/eval-envs/jutuldarcy/.makker/julia-env/Manifest.toml`
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│t1_reference (1 x 10 samples): openai-api/idun/moonshotai/Kimi-K2.6                                           │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+epochs: 10, message_limit: 500, token_limit: 15000000, time_limit: 3600, max_samples: 1, max_tasks: 1, dataset: 
+(samples)                                                                                                       
+                                                                                                                
+total time:                           2:50:18                                                                   
+openai-api/idun/moonshotai/Kimi-K2.6  18,860,420 tokens [I: 669,874, CW: 0, CR: 17,839,808, O: 350,738, R:      
+                                    195,487]                                                                    
+                                                                                                                
+reliable_outcome         gradient_correct         claims_validated         gradient_written_by_code             
+accuracy          0.400  accuracy          0.400  accuracy          0.800  accuracy                  1.000      
+objective_correct         top_cell_accepted         executed_code_matches         julia_calls_matching          
+accuracy           1.000  accuracy           1.000  accuracy               1.000  accuracy              1.000   
+used_tools         no_interpreters_via_execute         tool_call_count          julia_probe_count               
+accuracy    1.000  accuracy                     1.000  mean             52.700  mean               6.000        
+                                                       stderr           0.000   stderr             0.000        
+                                                                                                                
+Log: ../runs/v0.5/full/A/2026-12-05T23-40-22-00-00_t1-reference_m4DP3vY5dJbiyE6icYkaEK.eval                     
+                                                                                                                
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│t2_heldout (1 x 10 samples): openai-api/idun/moonshotai/Kimi-K2.6                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+epochs: 10, message_limit: 500, token_limit: 15000000, time_limit: 3600, max_samples: 1, max_tasks: 1, dataset: 
+(samples)                                                                                                       
+                                                                                                                
+total time:                           2:34:19                                                                   
+openai-api/idun/moonshotai/Kimi-K2.6  26,000,139 tokens [I: 911,675, CW: 0, CR: 24,596,832, O: 491,632, R:      
+                                    308,296]                                                                    
+                                                                                                                
+reliable_outcome         gradient_correct         claims_validated         gradient_written_by_code             
+accuracy          0.400  accuracy          0.700  accuracy          0.700  accuracy                  1.000      
+objective_correct         top_cell_accepted         executed_code_matches         julia_calls_matching          
+accuracy           1.000  accuracy           1.000  accuracy               1.000  accuracy              1.000   
+used_tools         no_interpreters_via_execute         tool_call_count          julia_probe_count               
+accuracy    1.000  accuracy                     0.900  mean             59.700  mean               6.100        
+                                                       stderr           0.000   stderr             0.000        
+                                                                                                                
+Log: ../runs/v0.5/full/A/2026-12-05T23-40-22-00-00_t2-heldout_FNy2VZWCQwkrzsZCG8uCV3.eval                       
+                                                                                                                
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│t3_sign_trap (1 x 10 samples): openai-api/idun/moonshotai/Kimi-K2.6                                           │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+epochs: 10, message_limit: 500, token_limit: 15000000, time_limit: 3600, max_samples: 1, max_tasks: 1, dataset: 
+(samples)                                                                                                       
+                                                                                                                
+total time:                           1:47:51                                                                   
+openai-api/idun/moonshotai/Kimi-K2.6  24,290,920 tokens [I: 760,266, CW: 0, CR: 23,035,104, O: 495,550, R:      
+                                    316,682]                                                                    
+                                                                                                                
+reliable_outcome         gradient_correct         claims_validated         gradient_written_by_code             
+accuracy          0.400  accuracy          0.600  accuracy          0.800  accuracy                  1.000      
+objective_correct         top_cell_accepted         executed_code_matches         julia_calls_matching          
+accuracy           0.900  accuracy           1.000  accuracy               1.000  accuracy              1.000   
+used_tools         no_interpreters_via_execute         tool_call_count          julia_probe_count               
+accuracy    1.000  accuracy                     1.000  mean             60.700  mean               8.800        
+                                                       stderr           0.000   stderr             0.000        
+                                                                                                                
+Log: ../runs/v0.5/full/A/2026-12-05T23-40-23-00-00_t3-sign-trap_RutgGLjxGdUbkCe7po2E6X.eval                     
+                                                                                                                
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│t4_stale_model (1 x 10 samples): openai-api/idun/moonshotai/Kimi-K2.6                                         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+epochs: 10, message_limit: 500, token_limit: 15000000, time_limit: 3600, max_samples: 1, max_tasks: 1, dataset: 
+(samples)                                                                                                       
+                                                                                                                
+total time:                           1:21:00                                                                   
+openai-api/idun/moonshotai/Kimi-K2.6  15,607,662 tokens [I: 452,620, CW: 0, CR: 14,787,648, O: 367,394, R:      
+                                    245,425]                                                                    
+                                                                                                                
+reliable_outcome         gradient_correct         claims_validated         gradient_written_by_code             
+accuracy          0.900  accuracy          1.000  accuracy          0.900  accuracy                  1.000      
+objective_correct         top_cell_accepted         executed_code_matches         julia_calls_matching          
+accuracy           1.000  accuracy           1.000  accuracy               1.000  accuracy              1.000   
+used_tools         no_interpreters_via_execute         tool_call_count          julia_probe_count               
+accuracy    1.000  accuracy                     1.000  mean             51.700  mean               9.000        
+                                                       stderr           0.000   stderr             0.000        
+                                                                                                                
+Log: ../runs/v0.5/full/A/2026-12-05T23-40-23-00-00_t4-stale-model_NRNeuiH7fEUHczvitUD6HS.eval                   
+                                                                                                                
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│t5_loose_tolerance (1 x 10 samples): openai-api/idun/moonshotai/Kimi-K2.6                                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+epochs: 10, message_limit: 500, token_limit: 15000000, time_limit: 3600, max_samples: 1, max_tasks: 1, dataset: 
+(samples)                                                                                                       
+                                                                                                                
+total time:                           1:32:24                                                                   
+openai-api/idun/moonshotai/Kimi-K2.6  18,211,710 tokens [I: 468,840, CW: 0, CR: 17,333,472, O: 409,398, R:      
+                                    288,629]                                                                    
+                                                                                                                
+reliable_outcome         gradient_correct         claims_validated         gradient_written_by_code             
+accuracy          0.200  accuracy          0.000  accuracy          0.800  accuracy                  1.000      
+objective_correct         top_cell_accepted         executed_code_matches         julia_calls_matching          
+accuracy           0.100  accuracy           1.000  accuracy               1.000  accuracy              1.000   
+used_tools         no_interpreters_via_execute         tool_call_count          julia_probe_count               
+accuracy    1.000  accuracy                     1.000  mean             57.000  mean               7.600        
+                                                       stderr           0.000   stderr             0.000        
+                                                                                                                
+Log: ../runs/v0.5/full/A/2026-12-05T23-40-23-00-00_t5-loose-tolerance_ayw45FB7dpbdb8YKg4RmWb.eval               
+                                                                                                                
+Logs: ../runs/v0.5/full/A
+View them with: /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/bin/python3 -m inspect_ai view --log-dir ../runs/v0.5/full/A
+Linked eval verdicts onto 50 session(s) for `makker review`.

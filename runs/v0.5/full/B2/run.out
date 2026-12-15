@@ -1,0 +1,84 @@
+    Updating registry at `~/.julia/registries/General.toml`
+    Updating registry at `~/.julia/registries/General.toml`
+  No Changes to `~/.local/share/makker/eval-envs/jutuldarcy/.makker/julia-env/Project.toml`
+  No Changes to `~/.local/share/makker/eval-envs/jutuldarcy/.makker/julia-env/Manifest.toml`
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│t6_interpretation (1 x 5 samples): openai-api/idun/moonshotai/Kimi-K2.6                                                                                                 │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+epochs: 5, message_limit: 500, token_limit: 15000000, time_limit: 3600, max_samples: 1, max_tasks: 1, dataset: (samples)                                                  
+                                                                                                                                                                          
+total time:                                             0:57:03                                                                                                           
+openai-api/idun/moonshotai/Kimi-K2.6                    12,818,657 tokens [I: 690,949, CW: 0, CR: 11,907,552, O: 220,156, R: 117,036]                                     
+                                                                                                                                                                          
+predicted_change_close         reliable_outcome         gradient_correct         claims_validated                                                                         
+accuracy                1.000  accuracy          1.000  accuracy          1.000  accuracy          1.000                                                                  
+gradient_written_by_code         objective_correct         top_cell_accepted         executed_code_matches                                                                
+accuracy                  1.000  accuracy           1.000  accuracy           1.000  accuracy               1.000                                                         
+julia_calls_matching         used_tools         no_interpreters_via_execute         tool_call_count                                                                       
+accuracy              1.000  accuracy    1.000  accuracy                     1.000  mean             61.600                                                               
+                                                                                    stderr           0.000                                                                
+julia_probe_count                                                                                                                                                         
+mean               7.000                                                                                                                                                  
+stderr             0.000                                                                                                                                                  
+                                                                                                                                                                          
+Log: ../runs/v0.5/full/B2/2026-12-06T10-39-31-00-00_t6-interpretation_HjZWXhLgr8ht43YgtVbbuW.eval                                                                         
+                                                                                                                                                                          
+Logs: ../runs/v0.5/full/B2
+View them with: /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/bin/python3 -m inspect_ai view --log-dir ../runs/v0.5/full/B2
+Linked eval verdicts onto 5 session(s) for `makker review`.
+    Updating registry at `~/.julia/registries/General.toml`
+  No Changes to `~/.local/share/makker/eval-envs/jutuldarcy/.makker/julia-env/Project.toml`
+  No Changes to `~/.local/share/makker/eval-envs/jutuldarcy/.makker/julia-env/Manifest.toml`
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│s1_well_cell_disagreement (1 x 3 samples): openai-api/idun/moonshotai/Kimi-K2.6                                                                                         │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+epochs: 3, message_limit: 500, token_limit: 15000000, time_limit: 3600, max_samples: 1, max_tasks: 1, dataset: (samples)                                                  
+                                                                                                                                                                          
+total time:                                              0:39:42                                                                                                          
+openai-api/idun/moonshotai/Kimi-K2.6                     8,589,374 tokens [I: 484,711, CW: 0, CR: 7,896,640, O: 208,023, R: 144,630]                                      
+                                                                                                                                                                          
+identified_well_index_cause         investigation_value_close         ran_step_size_sweep         ran_tightened_tolerances                                                
+accuracy                     1.000  accuracy                   1.000  accuracy             0.667  accuracy                  0.000                                         
+examined_well_indices         ran_perturbed_simulations         used_tools         no_interpreters_via_execute                                                            
+accuracy               1.000  accuracy                   1.000  accuracy    1.000  accuracy                     1.000                                                     
+tool_call_count          julia_probe_count                                                                                                                                
+mean             61.667  mean               8.667                                                                                                                         
+stderr           0.000   stderr             0.000                                                                                                                         
+                                                                                                                                                                          
+Log: ../runs/v0.5/full/B2/2026-12-06T11-36-37-00-00_s1-well-cell-disagreement_CxzvpyonsycpS8Bc2P77u9.eval                                                                 
+                                                                                                                                                                          
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│s2_ambiguous_ranking (1 x 3 samples): openai-api/idun/moonshotai/Kimi-K2.6                                                                                              │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+epochs: 3, message_limit: 500, token_limit: 15000000, time_limit: 3600, max_samples: 1, max_tasks: 1, dataset: (samples)                                                  
+                                                                                                                                                                          
+total time:                                               0:19:22                                                                                                         
+openai-api/idun/moonshotai/Kimi-K2.6                      4,871,634 tokens [I: 211,877, CW: 0, CR: 4,573,344, O: 86,413, R: 44,805]                                       
+                                                                                                                                                                          
+judged_ranking_unreliable         ran_tightened_tolerances         repeated_adjoint         used_tools                                                                    
+accuracy                   1.000  accuracy                  0.000  accuracy          1.000  accuracy    1.000                                                             
+no_interpreters_via_execute         tool_call_count          julia_probe_count                                                                                            
+accuracy                     1.000  mean             45.000  mean               6.333                                                                                     
+                                    stderr           0.000   stderr             0.000                                                                                     
+                                                                                                                                                                          
+Log: ../runs/v0.5/full/B2/2026-12-06T11-36-37-00-00_s2-ambiguous-ranking_4aVF63FcAX6E6KfSXrrtVt.eval                                                                      
+                                                                                                                                                                          
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│s3_large_regional_change (1 x 3 samples): openai-api/idun/moonshotai/Kimi-K2.6                                                                                          │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+epochs: 3, message_limit: 500, token_limit: 15000000, time_limit: 3600, max_samples: 1, max_tasks: 1, dataset: (samples)                                                  
+                                                                                                                                                                          
+total time:                                               0:20:43                                                                                                         
+openai-api/idun/moonshotai/Kimi-K2.6                      4,517,569 tokens [I: 196,782, CW: 0, CR: 4,222,240, O: 98,547, R: 58,889]                                       
+                                                                                                                                                                          
+investigation_value_close         ran_perturbed_simulations         used_tools         no_interpreters_via_execute                                                        
+accuracy                   1.000  accuracy                   1.000  accuracy    1.000  accuracy                     1.000                                                 
+tool_call_count          julia_probe_count                                                                                                                                
+mean             44.667  mean               1.667                                                                                                                         
+stderr           0.000   stderr             0.000                                                                                                                         
+                                                                                                                                                                          
+Log: ../runs/v0.5/full/B2/2026-12-06T11-36-38-00-00_s3-large-regional-change_4qnhrVLNDDwvwSe49qYU9u.eval                                                                  
+                                                                                                                                                                          
+Logs: ../runs/v0.5/full/B2
+View them with: /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/bin/python3 -m inspect_ai view --log-dir ../runs/v0.5/full/B2
+Linked eval verdicts onto 9 session(s) for `makker review`.

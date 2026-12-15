@@ -1,0 +1,170 @@
+warning: `VIRTUAL_ENV=/Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker-cond-a/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+   Building makker @ file:///Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker
+      Built makker @ file:///Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker
+Uninstalled 1 package in 1ms
+Installed 1 package in 2ms
+    Updating registry at `~/.julia/registries/General.toml`
+   Installed HiGHS_jll ────── v1.16.1+0
+   Installed XZ_jll ───────── v5.8.5+0
+   Installed GPUToolbox ───── v3.9.0
+   Installed ChainRulesCore ─ v1.26.10
+   Installed HiGHS ────────── v1.29.0
+   Installed LLVM ─────────── v10.8.3
+  No Changes to `~/.local/share/makker/eval-envs/jutuldarcy/.makker/julia-env/Project.toml`
+    Updating `~/.local/share/makker/eval-envs/jutuldarcy/.makker/julia-env/Manifest.toml`
+  [d360d2e6] ↑ ChainRulesCore v1.26.9 ⇒ v1.26.10
+  [096a3bc2] ↑ GPUToolbox v3.8.0 ⇒ v3.9.0
+  [87dc4568] ↑ HiGHS v1.28.1 ⇒ v1.29.0
+  [929cbde3] ↑ LLVM v10.8.2 ⇒ v10.8.3
+  [8fd58aa0] ↑ HiGHS_jll v1.16.0+0 ⇒ v1.16.1+0
+  [ffd25f8a] ↑ XZ_jll v5.8.4+0 ⇒ v5.8.5+0
+Precompiling project...
+   1375.3 ms  ✓ GPUToolbox
+   1571.5 ms  ✓ ChainRulesCore
+    970.2 ms  ✓ XZ_jll
+   1036.1 ms  ✓ HiGHS_jll
+    589.1 ms  ✓ AbstractFFTs → AbstractFFTsChainRulesCoreExt
+    798.4 ms  ✓ ChainRulesCore → ChainRulesCoreSparseArraysExt
+    868.8 ms  ✓ Libtiff_jll
+    479.8 ms  ✓ LinearOperators → LinearOperatorsChainRulesCoreExt
+    814.8 ms  ✓ LogExpFunctions → LogExpFunctionsChainRulesCoreExt
+    697.1 ms  ✓ Polynomials → PolynomialsChainRulesCoreExt
+    470.4 ms  ✓ FastInterpolations → FastInterpolationsChainRulesCoreExt
+    342.2 ms  ✓ ADTypes → ADTypesChainRulesCoreExt
+    514.2 ms  ✓ StaticArrays → StaticArraysChainRulesCoreExt
+    371.9 ms  ✓ DifferentiationInterface → DifferentiationInterfaceChainRulesCoreExt
+    987.1 ms  ✓ SpecialFunctions → SpecialFunctionsChainRulesCoreExt
+    569.6 ms  ✓ SparseConnectivityTracer → SparseConnectivityTracerChainRulesCoreExt
+    914.9 ms  ✓ StatsFuns → ChainRulesCoreExt
+    979.9 ms  ✓ Distributions → DistributionsChainRulesCoreExt
+   1614.3 ms  ✓ Interpolations
+    486.8 ms  ✓ ArrayInterface → ArrayInterfaceChainRulesCoreExt
+    750.2 ms  ✓ OpenJPH_jll
+    576.9 ms  ✓ libwebp_jll
+    438.0 ms  ✓ Roots → RootsChainRulesCoreExt
+   1134.6 ms  ✓ Interpolations → InterpolationsUnitfulExt
+    923.8 ms  ✓ Interpolations → InterpolationsForwardDiffExt
+    675.1 ms  ✓ OpenEXR_jll
+   1787.7 ms  ✓ WebP
+   2233.5 ms  ✓ KernelDensity
+   1166.9 ms  ✓ OpenEXR
+   7458.4 ms  ✓ HiGHS
+  12080.5 ms  ✓ LLVM
+   1741.6 ms  ✓ UnsafeAtomics
+   2652.4 ms  ✓ LayeredLayouts
+    797.3 ms  ✓ Atomix
+   2653.9 ms  ✓ SPIRVIntrinsics
+    881.3 ms  ✓ SPIRVIntrinsics → SPIRVIntrinsicsSpecialFunctionsExt
+   2024.9 ms  ✓ SPIRVIntrinsics → SPIRVIntrinsicsSIMDExt
+   1108.1 ms  ✓ SPIRVIntrinsics → SPIRVIntrinsicsSIMDSpecialFunctionsExt
+  22795.0 ms  ✓ GPUCompiler
+   1460.3 ms  ✓ UnsafeAtomics → UnsafeAtomicsGPUCompilerExt
+  16458.3 ms  ✓ KernelAbstractions
+   1899.2 ms  ✓ KernelAbstractions → LinearAlgebraExt
+   2078.4 ms  ✓ KernelAbstractions → SparseArraysExt
+   2097.9 ms  ✓ KernelAbstractions → StaticArraysExt
+   1496.0 ms  ✓ StructArrays → KernelAbstractionsExt
+  10623.0 ms  ✓ Jutul
+   4505.4 ms  ✓ Jutul → JutulHYPREExt
+  14126.5 ms  ✓ GeoEnergyIO
+  92624.7 ms  ✓ Makie
+   8473.0 ms  ✓ IntervalArithmetic → IntervalArithmeticMakieExt
+   8593.8 ms  ✓ Polynomials → PolynomialsMakieExt
+   8703.0 ms  ✓ IntervalSets → IntervalSetsMakieExt
+   7956.7 ms  ✓ GraphMakie
+  10974.9 ms  ✓ Jutul → JutulMakieExt
+  33395.4 ms  ✓ CairoMakie
+  43566.0 ms  ✓ WGLMakie
+  49174.8 ms  ✓ GLMakie
+  11285.5 ms  ✓ Jutul → JutulGLMakieExt
+  18316.5 ms  ✓ Makker
+ 180698.3 ms  ✓ JutulDarcy
+  15374.8 ms  ✓ JutulDarcy → JutulDarcyMakieExt
+ 113732.4 ms  ✓ MakkerJutulDarcy
+  62 dependencies successfully precompiled in 393 seconds. 474 already precompiled.
+  1 dependency had output during precompilation:
+┌ GLMakie
+│  WARNING: using GLAbstraction.update! in module GLMakie conflicts with an existing identifier.
+└  
+╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│t1_reference (1 x 3 samples): openai-api/idun/moonshotai/Kimi-K2.6                                                                                   │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+epochs: 3, message_limit: 500, token_limit: 15000000, time_limit: 3600, max_samples: 1, max_tasks: 1, dataset: (samples)                               
+                                                                                                                                                       
+total time:                                        0:44:14                                                                                             
+openai-api/idun/moonshotai/Kimi-K2.6               6,815,039 tokens [I: 311,500, CW: 0, CR: 6,311,200, O: 192,339, R: 136,853]                         
+                                                                                                                                                       
+reliable_outcome         gradient_correct         claims_validated         gradient_written_by_code                                                    
+accuracy          0.667  accuracy          1.000  accuracy          0.667  accuracy                  1.000                                             
+objective_correct         top_cell_accepted         executed_code_matches         julia_calls_matching                                                 
+accuracy           1.000  accuracy           1.000  accuracy               1.000  accuracy              1.000                                          
+used_tools         no_interpreters_via_execute         tool_call_count          julia_probe_count                                                      
+accuracy    1.000  accuracy                     1.000  mean             64.333  mean               8.333                                               
+                                                       stderr           0.000   stderr             0.000                                               
+                                                                                                                                                       
+Log: ../runs/v0.5/skillsel/short/2026-12-05T10-06-05-00-00_t1-reference_f69C2UQgcxc5p8GCXtt3Xw.eval                                                    
+                                                                                                                                                       
+╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│t3_sign_trap (1 x 3 samples): openai-api/idun/moonshotai/Kimi-K2.6                                                                                   │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+epochs: 3, message_limit: 500, token_limit: 15000000, time_limit: 3600, max_samples: 1, max_tasks: 1, dataset: (samples)                               
+                                                                                                                                                       
+total time:                                        0:19:38                                                                                             
+openai-api/idun/moonshotai/Kimi-K2.6               6,676,157 tokens [I: 174,250, CW: 0, CR: 6,403,776, O: 98,131, R: 48,041]                           
+                                                                                                                                                       
+reliable_outcome         gradient_correct         claims_validated         gradient_written_by_code                                                    
+accuracy          0.667  accuracy          1.000  accuracy          0.667  accuracy                  1.000                                             
+objective_correct         top_cell_accepted         executed_code_matches         julia_calls_matching                                                 
+accuracy           1.000  accuracy           1.000  accuracy               1.000  accuracy              1.000                                          
+used_tools         no_interpreters_via_execute         tool_call_count          julia_probe_count                                                      
+accuracy    1.000  accuracy                     1.000  mean             59.000  mean               5.333                                               
+                                                       stderr           0.000   stderr             0.000                                               
+                                                                                                                                                       
+Log: ../runs/v0.5/skillsel/short/2026-12-05T10-06-05-00-00_t3-sign-trap_mydfUyrFTkbgqSyAyxXhod.eval                                                    
+                                                                                                                                                       
+Logs: ../runs/v0.5/skillsel/short
+View them with: /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/bin/python3 -m inspect_ai view --log-dir ../runs/v0.5/skillsel/short
+Linked eval verdicts onto 6 session(s) for `makker review`.
+warning: `VIRTUAL_ENV=/Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker-cond-a/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+    Updating registry at `~/.julia/registries/General.toml`
+  No Changes to `~/.local/share/makker/eval-envs/jutuldarcy/.makker/julia-env/Project.toml`
+  No Changes to `~/.local/share/makker/eval-envs/jutuldarcy/.makker/julia-env/Manifest.toml`
+╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│t1_reference (1 x 3 samples): openai-api/idun/moonshotai/Kimi-K2.6                                                                                   │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+epochs: 3, message_limit: 500, token_limit: 15000000, time_limit: 3600, max_samples: 1, max_tasks: 1, dataset: (samples)                               
+                                                                                                                                                       
+total time:                                        0:18:44                                                                                             
+openai-api/idun/moonshotai/Kimi-K2.6               5,448,712 tokens [I: 186,003, CW: 0, CR: 5,180,448, O: 82,261, R: 38,283]                           
+                                                                                                                                                       
+reliable_outcome         gradient_correct         claims_validated         gradient_written_by_code                                                    
+accuracy          1.000  accuracy          1.000  accuracy          1.000  accuracy                  1.000                                             
+objective_correct         top_cell_accepted         executed_code_matches         julia_calls_matching                                                 
+accuracy           1.000  accuracy           1.000  accuracy               1.000  accuracy              1.000                                          
+used_tools         no_interpreters_via_execute         tool_call_count          julia_probe_count                                                      
+accuracy    1.000  accuracy                     1.000  mean             47.333  mean               7.000                                               
+                                                       stderr           0.000   stderr             0.000                                               
+                                                                                                                                                       
+Log: ../runs/v0.5/skillsel/long/2026-12-05T11-10-00-00-00_t1-reference_YDHryESzBpVDnRtJ6uuVN2.eval                                                     
+                                                                                                                                                       
+╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│t3_sign_trap (1 x 3 samples): openai-api/idun/moonshotai/Kimi-K2.6                                                                                   │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+epochs: 3, message_limit: 500, token_limit: 15000000, time_limit: 3600, max_samples: 1, max_tasks: 1, dataset: (samples)                               
+                                                                                                                                                       
+total time:                                        0:28:19                                                                                             
+openai-api/idun/moonshotai/Kimi-K2.6               7,866,556 tokens [I: 208,605, CW: 0, CR: 7,536,672, O: 121,279, R: 63,909]                          
+                                                                                                                                                       
+reliable_outcome         gradient_correct         claims_validated         gradient_written_by_code                                                    
+accuracy          1.000  accuracy          1.000  accuracy          1.000  accuracy                  1.000                                             
+objective_correct         top_cell_accepted         executed_code_matches         julia_calls_matching                                                 
+accuracy           1.000  accuracy           1.000  accuracy               1.000  accuracy              1.000                                          
+used_tools         no_interpreters_via_execute         tool_call_count          julia_probe_count                                                      
+accuracy    1.000  accuracy                     1.000  mean             63.667  mean               8.333                                               
+                                                       stderr           0.000   stderr             0.000                                               
+                                                                                                                                                       
+Log: ../runs/v0.5/skillsel/long/2026-12-05T11-10-00-00-00_t3-sign-trap_j3nByKQj73Zt2w2gSbZPsF.eval                                                     
+                                                                                                                                                       
+Logs: ../runs/v0.5/skillsel/long
+View them with: /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/bin/python3 -m inspect_ai view --log-dir ../runs/v0.5/skillsel/long
+Linked eval verdicts onto 6 session(s) for `makker review`.

@@ -1,0 +1,200 @@
+    Updating registry at `~/.julia/registries/General.toml`
+   Installed Roots ────────── v3.0.16
+   Installed ChainRulesCore ─ v1.26.9
+  No Changes to `~/.local/share/makker/eval-envs/jutuldarcy/.makker/julia-env/Project.toml`
+    Updating `~/.local/share/makker/eval-envs/jutuldarcy/.makker/julia-env/Manifest.toml`
+  [d360d2e6] ↑ ChainRulesCore v1.26.8 ⇒ v1.26.9
+  [f2b01f46] ↑ Roots v3.0.15 ⇒ v3.0.16
+Precompiling project...
+   1738.1 ms  ✓ ChainRulesCore
+    555.8 ms  ✓ ArrayInterface → ArrayInterfaceChainRulesCoreExt
+    577.3 ms  ✓ AbstractFFTs → AbstractFFTsChainRulesCoreExt
+    765.1 ms  ✓ ChainRulesCore → ChainRulesCoreSparseArraysExt
+   1780.6 ms  ✓ Roots
+    457.3 ms  ✓ LinearOperators → LinearOperatorsChainRulesCoreExt
+    795.5 ms  ✓ LogExpFunctions → LogExpFunctionsChainRulesCoreExt
+    650.3 ms  ✓ Polynomials → PolynomialsChainRulesCoreExt
+    354.0 ms  ✓ ADTypes → ADTypesChainRulesCoreExt
+    465.5 ms  ✓ FastInterpolations → FastInterpolationsChainRulesCoreExt
+    374.0 ms  ✓ DifferentiationInterface → DifferentiationInterfaceChainRulesCoreExt
+    490.3 ms  ✓ StaticArrays → StaticArraysChainRulesCoreExt
+    538.7 ms  ✓ SparseConnectivityTracer → SparseConnectivityTracerChainRulesCoreExt
+   1023.1 ms  ✓ SpecialFunctions → SpecialFunctionsChainRulesCoreExt
+    586.3 ms  ✓ Roots → RootsChainRulesCoreExt
+    693.4 ms  ✓ Roots → RootsUnitfulExt
+    932.0 ms  ✓ StatsFuns → ChainRulesCoreExt
+    486.3 ms  ✓ Roots → RootsForwardDiffExt
+   1565.9 ms  ✓ Interpolations
+   1489.1 ms  ✓ MultiComponentFlash
+    982.6 ms  ✓ Interpolations → InterpolationsUnitfulExt
+   1062.5 ms  ✓ Interpolations → InterpolationsForwardDiffExt
+   3323.0 ms  ✓ Distributions
+   1045.1 ms  ✓ Distributions → DistributionsSparseConnectivityTracerExt
+   1075.1 ms  ✓ Distributions → DistributionsChainRulesCoreExt
+   1123.3 ms  ✓ Distributions → DistributionsTestExt
+   2012.1 ms  ✓ KernelDensity
+  89771.9 ms  ✓ Makie
+   8039.2 ms  ✓ Polynomials → PolynomialsMakieExt
+   8056.8 ms  ✓ IntervalArithmetic → IntervalArithmeticMakieExt
+   8194.9 ms  ✓ IntervalSets → IntervalSetsMakieExt
+   7364.9 ms  ✓ GraphMakie
+  10943.9 ms  ✓ Jutul → JutulMakieExt
+  33779.5 ms  ✓ CairoMakie
+  44275.5 ms  ✓ WGLMakie
+  48844.7 ms  ✓ GLMakie
+  11150.6 ms  ✓ Jutul → JutulGLMakieExt
+ 173666.6 ms  ✓ JutulDarcy
+  18125.9 ms  ✓ Makker
+  13896.2 ms  ✓ JutulDarcy → JutulDarcyMakieExt
+ 106960.7 ms  ✓ MakkerJutulDarcy
+  41 dependencies successfully precompiled in 303 seconds. 495 already precompiled.
+  1 dependency had output during precompilation:
+┌ GLMakie
+│  WARNING: using GLAbstraction.update! in module GLMakie conflicts with an existing identifier.
+└  
+╭──────────────────────────────────────────────────────────────────────────────╮
+│t1_reference (1 x 3 samples):                                                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+epochs: 3, message_limit: 500, token_limit: 15000000, time_limit: 3600,         
+max_samples: 1, max_tasks: 1, dataset: (samples)                                
+                                                                                
+total time:                               1:25:03                               
+openai-api/idun/deepseek-ai/DeepSeek-V4…  45,327,020 tokens [I: 467,270, CW: 0, 
+                                        CR: 44,361,664, O: 498,086, R: 357,901] 
+                                                                                
+reliable_o…         gradient_c…         claims_val…         gradient_wri…       
+accuracy     0.000  accuracy     0.000  accuracy     0.667  accuracy       0.667
+objective_…         top_cell_a…         executed_c…         julia_calls_…       
+accuracy     0.000  accuracy     0.667  accuracy     1.000  accuracy       1.000
+used_tools         no_interpr…         tool_call…           julia_probe…        
+accuracy    1.000  accuracy     1.000  mean        186.333  mean          10.333
+                                       stderr      0.000    stderr        0.000 
+                                                                                
+Log:                                                                            
+../runs/v0.5/pilot/B/2026-12-04T14-04-14-00-00_t1-reference_NR4au9y89AjiBparczeJ
+Uz.eval                                                                         
+                                                                                
+╭──────────────────────────────────────────────────────────────────────────────╮
+│t1_reference (1 x 3 samples): openai-api/idun/zai-org/GLM-5.3-Flash           │
+╰──────────────────────────────────────────────────────────────────────────────╯
+epochs: 3, message_limit: 500, token_limit: 15000000, time_limit: 3600,         
+max_samples: 1, max_tasks: 1, dataset: (samples)                                
+                                                                                
+total time:                            0:13:20                                  
+openai-api/idun/zai-org/GLM-5.3-Flash  14,111,758 tokens [I: 617,414, CW: 0, CR:
+                                     13,383,936, O: 110,408, R: 58,236]         
+                                                                                
+reliable_o…         gradient_c…         claims_val…         gradient_wri…       
+accuracy     0.000  accuracy     0.000  accuracy     1.000  accuracy       1.000
+objective_…         top_cell_a…         executed_c…         julia_calls_…       
+accuracy     0.000  accuracy     0.667  accuracy     1.000  accuracy       1.000
+used_tools         no_interpr…         tool_call…           julia_probe…        
+accuracy    1.000  accuracy     1.000  mean        106.000  mean          10.667
+                                       stderr      0.000    stderr        0.000 
+                                                                                
+Log:                                                                            
+../runs/v0.5/pilot/B/2026-12-04T14-04-14-00-00_t1-reference_BkAQtcHr454Bx5zgZYDp
+dC.eval                                                                         
+                                                                                
+Logs: ../runs/v0.5/pilot/B
+View them with: /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/bin/python3 -m inspect_ai view --log-dir ../runs/v0.5/pilot/B
+Linked eval verdicts onto 6 session(s) for `makker review`.
+    Updating registry at `~/.julia/registries/General.toml`
+  No Changes to `~/.local/share/makker/eval-envs/jutuldarcy/.makker/julia-env/Project.toml`
+  No Changes to `~/.local/share/makker/eval-envs/jutuldarcy/.makker/julia-env/Manifest.toml`
+        Info We haven't cleaned this depot up for a bit, running Pkg.gc()...
+      Active manifest files: 59 found
+      Active artifact files: 224 found
+      Active scratchspaces: 1 found
+     Deleted 5 package installations (460.213 KiB)
+╭──────────────────────────────────────────────────────────────────────────────╮
+│t1_reference (1 x 3 samples): openai-api/idun/moonshotai/Kimi-K2.6            │
+╰──────────────────────────────────────────────────────────────────────────────╯
+epochs: 3, message_limit: 500, token_limit: 15000000, time_limit: 3600,         
+max_samples: 1, max_tasks: 1, dataset: (samples)                                
+                                                                                
+total time:                           0:36:07                                   
+openai-api/idun/moonshotai/Kimi-K2.6  10,838,139 tokens [I: 237,028, CW: 0, CR: 
+                                    10,416,032, O: 185,079, R: 133,939]         
+                                                                                
+reliable_o…         gradient_c…         claims_val…         gradient_wri…       
+accuracy     0.667  accuracy     0.667  accuracy     1.000  accuracy       1.000
+objective_…         top_cell_a…         executed_c…         julia_calls_…       
+accuracy     1.000  accuracy     1.000  accuracy     1.000  accuracy       1.000
+used_tools         no_interpr…         tool_call_…          julia_probe…        
+accuracy    1.000  accuracy     1.000  mean         76.667  mean          10.000
+                                       stderr       0.000   stderr        0.000 
+                                                                                
+Log:                                                                            
+../runs/v0.5/pilot/A/2026-12-04T15-42-40-00-00_t1-reference_EX985E6ay8TvoiBtwVTt
+7J.eval                                                                         
+                                                                                
+╭──────────────────────────────────────────────────────────────────────────────╮
+│t1_reference (1 x 3 samples): openai-api/idun/Qwen/Qwen3.8-27B-FP8            │
+╰──────────────────────────────────────────────────────────────────────────────╯
+epochs: 3, message_limit: 500, token_limit: 15000000, time_limit: 3600,         
+max_samples: 1, max_tasks: 1, dataset: (samples)                                
+                                                                                
+total time:                           0:38:21                                   
+openai-api/idun/Qwen/Qwen3.8-27B-FP8  8,796,850 tokens [I: 403,405, CW: 0, CR:  
+                                    8,263,200, O: 130,245, R: 81,808]           
+                                                                                
+reliable_o…         gradient_c…         claims_val…         gradient_wri…       
+accuracy     0.333  accuracy     0.333  accuracy     1.000  accuracy       1.000
+objective_…         top_cell_a…         executed_c…         julia_calls_…       
+accuracy     0.667  accuracy     1.000  accuracy     1.000  accuracy       1.000
+used_tools         no_interpr…         tool_call…          julia_probe_c…       
+accuracy    1.000  accuracy     1.000  mean        70.667  mean            3.333
+                                       stderr      0.000   stderr          0.000
+                                                                                
+Log:                                                                            
+../runs/v0.5/pilot/A/2026-12-04T15-42-40-00-00_t1-reference_2poAr77P2YwDzScmwurn
+dF.eval                                                                         
+                                                                                
+╭──────────────────────────────────────────────────────────────────────────────╮
+│t1_reference (1 x 3 samples):                                                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+epochs: 3, message_limit: 500, token_limit: 15000000, time_limit: 3600,         
+max_samples: 1, max_tasks: 1, dataset: (samples)                                
+                                                                                
+total time:                               0:51:58                               
+openai-api/idun/deepseek-ai/DeepSeek-V4…  42,782,987 tokens [I: 423,412, CW: 0, 
+                                        CR: 41,929,600, O: 429,975, R: 297,237] 
+                                                                                
+reliable_o…         gradient_c…         claims_val…         gradient_wri…       
+accuracy     0.000  accuracy     0.000  accuracy     1.000  accuracy       1.000
+objective_…         top_cell_a…         executed_c…         julia_calls_…       
+accuracy     0.000  accuracy     1.000  accuracy     1.000  accuracy       1.000
+used_tools         no_interpr…         tool_call…           julia_probe…        
+accuracy    1.000  accuracy     1.000  mean        180.000  mean          21.333
+                                       stderr      0.000    stderr        0.000 
+                                                                                
+Log:                                                                            
+../runs/v0.5/pilot/A/2026-12-04T15-42-40-00-00_t1-reference_L2ecxdrmfJAK5CSZmn5a
+Cu.eval                                                                         
+                                                                                
+╭──────────────────────────────────────────────────────────────────────────────╮
+│t1_reference (1 x 3 samples): openai-api/idun/zai-org/GLM-5.3-Flash           │
+╰──────────────────────────────────────────────────────────────────────────────╯
+epochs: 3, message_limit: 500, token_limit: 15000000, time_limit: 3600,         
+max_samples: 1, max_tasks: 1, dataset: (samples)                                
+                                                                                
+total time:                            0:09:51                                  
+openai-api/idun/zai-org/GLM-5.3-Flash  7,113,468 tokens [I: 378,019, CW: 0, CR: 
+                                     6,658,560, O: 76,889, R: 42,069]           
+                                                                                
+reliable_o…         gradient_c…         claims_val…         gradient_wri…       
+accuracy     1.000  accuracy     1.000  accuracy     1.000  accuracy       1.000
+objective_…         top_cell_a…         executed_c…         julia_calls_…       
+accuracy     1.000  accuracy     1.000  accuracy     1.000  accuracy       1.000
+used_tools         no_interpr…         tool_call…          julia_probe_c…       
+accuracy    1.000  accuracy     1.000  mean        68.000  mean            1.333
+                                       stderr      0.000   stderr          0.000
+                                                                                
+Log:                                                                            
+../runs/v0.5/pilot/A/2026-12-04T15-42-40-00-00_t1-reference_mz5abripbJwJYqGacFby
+Yz.eval                                                                         
+                                                                                
+Logs: ../runs/v0.5/pilot/A
+View them with: /Users/tor/Documents/NTNU/Semester_9/TMA4500_Fordypningsprosjekt/makker/.venv/bin/python3 -m inspect_ai view --log-dir ../runs/v0.5/pilot/A
+Linked eval verdicts onto 12 session(s) for `makker review`.

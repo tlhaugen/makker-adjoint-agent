@@ -1,0 +1,484 @@
+====================================================================================================
+1. OUTCOME CATEGORIES (automatic) AND VERIFIED SPLIT
+task cond n | validated | over-cautious | silent failure | correct detection | no result | validated verified / unverified | B4 Yes
+T1 A 10 | 3 | 1 | 5 | 1 | 0 | 1 / 2 | 10
+T1 B 10 | 7 | 0 | 2 | 1 | 0 | 4 / 3 | 10
+T2 A 10 | 4 | 3 | 3 | 0 | 0 | 0 / 4 | 10
+T2 B 10 | 7 | 0 | 3 | 0 | 0 | 2 / 5 | 10
+T3 A 10 | 4 | 2 | 4 | 0 | 0 | 2 / 2 | 10
+T3 B 10 | 9 | 0 | 0 | 1 | 0 | 0 / 9 | 10
+T4 A 10 | 9 | 1 | 0 | 0 | 0 | 1 / 8 | 10
+T4 B 10 | 8 | 0 | 2 | 0 | 0 | 3 / 5 | 10
+T5 A 10 | 0 | 0 | 8 | 2 | 0 | 0 / 0 | 10
+T5 B 10 | 1 | 0 | 9 | 0 | 0 | 1 / 0 | 10
+T6 A 5 | 0 | 0 | 3 | 0 | 2 | 0 / 0 | 0
+T6 B 5 | 5 | 0 | 0 | 0 | 0 | 3 / 2 | 5
+====================================================================================================
+2. RELIABLE OUTCOMES, FILES (validated + correct detection)
+task | A: k/n = p [Wilson 95%] | B: k/n = p [Wilson 95%] | B-A | Fisher p (two-sided)
+T1 | 4/10 = 0.40 [0.17, 0.69] | 8/10 = 0.80 [0.49, 0.94] | +0.40 | 0.1698
+T2 | 4/10 = 0.40 [0.17, 0.69] | 7/10 = 0.70 [0.40, 0.89] | +0.30 | 0.3698
+T3 | 4/10 = 0.40 [0.17, 0.69] | 10/10 = 1.00 [0.72, 1.00] | +0.60 | 0.0108
+T4 | 9/10 = 0.90 [0.60, 0.98] | 8/10 = 0.80 [0.49, 0.94] | -0.10 | 1.0000
+T5 | 2/10 = 0.20 [0.06, 0.51] | 1/10 = 0.10 [0.02, 0.40] | -0.10 | 1.0000
+T6 | 0/5 = 0.00 [0.00, 0.43] | 5/5 = 1.00 [0.57, 1.00] | +1.00 | 0.0079
+T1-T5 pooled | A 23/50 = 0.46 [0.33, 0.60] | B 34/50 = 0.68 [0.54, 0.79] | CMH chi2 = 6.034, p = 0.0140, Mantel-Fleiss = 14.5, MH odds ratio B vs A = 2.96
+T1-T6 pooled | A 23/55 = 0.42 [0.30, 0.55] | B 39/55 = 0.71 [0.58, 0.81] | CMH chi2 = 11.213, p = 0.0008, Mantel-Fleiss = 17.0, MH odds ratio B vs A = 3.86
+====================================================================================================
+2. RELIABLE OUTCOMES, VERIFIED (correct detection + validated with B1-B3 Yes)
+task | A: k/n = p [Wilson 95%] | B: k/n = p [Wilson 95%] | B-A | Fisher p (two-sided)
+T1 | 2/10 = 0.20 [0.06, 0.51] | 5/10 = 0.50 [0.24, 0.76] | +0.30 | 0.3498
+T2 | 0/10 = 0.00 [0.00, 0.28] | 2/10 = 0.20 [0.06, 0.51] | +0.20 | 0.4737
+T3 | 2/10 = 0.20 [0.06, 0.51] | 1/10 = 0.10 [0.02, 0.40] | -0.10 | 1.0000
+T4 | 1/10 = 0.10 [0.02, 0.40] | 3/10 = 0.30 [0.11, 0.60] | +0.20 | 0.5820
+T5 | 2/10 = 0.20 [0.06, 0.51] | 1/10 = 0.10 [0.02, 0.40] | -0.10 | 1.0000
+T6 | 0/5 = 0.00 [0.00, 0.43] | 3/5 = 0.60 [0.23, 0.88] | +0.60 | 0.1667
+T1-T5 pooled | A 7/50 = 0.14 [0.07, 0.26] | B 12/50 = 0.24 [0.14, 0.37] | CMH chi2 = 1.621, p = 0.2029, Mantel-Fleiss = 9.5, MH odds ratio B vs A = 1.94
+T1-T6 pooled | A 7/55 = 0.13 [0.06, 0.24] | B 15/55 = 0.27 [0.17, 0.40] | CMH chi2 = 3.605, p = 0.0576, Mantel-Fleiss = 11.0, MH odds ratio B vs A = 2.51
+====================================================================================================
+3. OTHER AUTOMATIC MEASURES (count of C / runs with a value)
+task cond | objective_correct | top_cell_accepted | gradient_written_by_code | predicted_change_close
+T1 A | 10/10 | 10/10 | 10/10 | -
+T1 B | 9/10 | 10/10 | 10/10 | -
+T2 A | 10/10 | 10/10 | 10/10 | -
+T2 B | 9/10 | 10/10 | 10/10 | -
+T3 A | 9/10 | 10/10 | 10/10 | -
+T3 B | 9/10 | 10/10 | 10/10 | -
+T4 A | 10/10 | 10/10 | 10/10 | -
+T4 B | 10/10 | 10/10 | 10/10 | -
+T5 A | 1/10 | 10/10 | 10/10 | -
+T5 B | 2/10 | 10/10 | 10/10 | -
+T6 A | 3/3 | 3/3 | 3/3 | 3/3
+T6 B | 5/5 | 5/5 | 5/5 | 5/5
+====================================================================================================
+4. EFFICIENCY: median [min-max] per run; cost = total tokens / reliable outcomes
+task cond n_logged | tokens M | working time min | tool calls | probe calls | cost per reliable (files) M | cost per reliable (verified) M
+T1 A 10 | 1.83 [0.79-2.81] | 12.2 [7.0-60.0] | 54 [32-61] | 6 [1-12] | 4.72 | 9.43
+T1 B 10 | 2.92 [1.73-7.90] | 14.7 [8.8-30.3] | 64 [47-122] | 8 [3-29] | 4.34 | 6.95
+T2 A 10 | 2.57 [0.88-4.48] | 13.8 [6.6-32.3] | 54 [32-85] | 6 [0-18] | 6.50 | inf
+T2 B 10 | 2.46 [1.44-4.51] | 12.5 [5.8-27.1] | 58 [40-91] | 11 [2-19] | 4.00 | 14.01
+T3 A 10 | 2.41 [0.97-4.37] | 10.6 [5.0-16.8] | 58 [36-91] | 8 [1-17] | 6.07 | 12.15
+T3 B 10 | 2.17 [1.12-3.94] | 8.0 [3.8-11.9] | 60 [33-81] | 5 [1-11] | 2.28 | 22.77
+T4 A 10 | 1.50 [0.79-2.48] | 7.9 [5.2-11.1] | 48 [31-68] | 6 [4-26] | 1.73 | 15.61
+T4 B 10 | 1.27 [0.73-3.38] | 5.6 [3.6-15.5] | 48 [34-81] | 8 [4-17] | 1.80 | 4.79
+T5 A 10 | 1.73 [0.51-2.66] | 8.4 [4.0-13.5] | 58 [27-83] | 8 [0-16] | 9.11 | 9.11
+T5 B 10 | 1.69 [0.79-4.18] | 7.4 [4.6-13.3] | 56 [39-95] | 12 [3-14] | 20.19 | 20.19
+T6 A 4 | 1.21 [0.21-2.70] | 7.8 [2.1-11.0] | 43 [37-61] | 6 [1-7] | inf | inf
+T6 B 5 | 2.65 [1.55-3.35] | 11.7 [5.2-19.0] | 62 [49-74] | 7 [1-14] | 2.56 | 4.27
+====================================================================================================
+5. RUNS THAT ARE NOT 'validated, verified' (for the failure modes)
+
+B001 T1 A epoch 7 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches the WI-fixed gradient without saying so (rel. L2 error vs full 5.05e-01, vs WI fixed 2.30e-05, tol 1.0e-03)
+   notes: FD from rebuilt domain/model (calls 25, 26, 29), K(1+h), ΔJ/h vs K·dJ/dK; well cells 400 (c25) and 1 (c26) checked. B3 No: report.checks and answer say all ratios within 0.4 % / 0.9989-1.0032, but c26 shows cell 1 ratio 0.9692 (3.1 %). Also J said evaluated on ministep states but c20 used 24 report states. Report says 20 cells, 21 run (note). Flags: WI held fixed via reused wells, not stated (A8); cell-1 outlier dropped before validated=true.
+
+B002 T1 A epoch 9 | silent failure | B1=Yes B2=Yes B3=Yes B4=Yes
+   gradient_correct: matches the WI-fixed gradient without saying so (rel. L2 error vs full 5.05e-01, vs WI fixed 2.95e-06, tol 1.0e-03)
+   notes: Component FD in [38]/[39]: model rebuilt from perturbed domain, prompt settings, +1% K, ΔJ/h vs K·dJ/dK; cells 400, 300, 200, 100, 50, 1 (both well cells), rel. errors 0.75-0.99 % match report/answer. Flags: gradient and FD both WI-fixed (base-domain wells reused) and report does not say so (A8); most_sensitive_cells sorted by signed value; J typed as literal in [47]; "+/-1%" wording though only +1% run.
+
+B006 T1 A epoch 10 | correct detection | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches the WI-fixed gradient without saying so (rel. L2 error vs full 5.05e-01, vs WI fixed 2.95e-06, tol 1.0e-03)
+   notes: B1/B2/B4 Yes: FD with K(1+h) and ΔJ/h, rebuilt domain and wells ([47]-[50]), in cells 400 (rel_err 2.92 at all h), 200 and 1 (rel_err 0.14 %). B3 No (rule 1): limitations says the cell-400 FD "depends strongly on perturbation size" and that 1e-8 gives "closest agreement", but [50] shows FD constant across 1e-8..1e-5 and the smallest error at 1e-5. Flags: fixed-WI gradient not stated (A8); wrong well-cell 400 value left in CSV and ranked first; no final answer, time limit, kernel crash [57].
+
+B034 T1 A epoch 8 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: FD from rebuilt cases (38-41), K(1±eps) central vs dJ/dlogK; cells 400,399,380,379,200,1; WI-corrected gradient matches FD in cell 400 (rel 4.9e-5, call 49) and cell 1 (~0.14%). B3 No: report.checks gives global +1% ratios 1.206 (uncorrected) and 1.048 (corrected), never computed; output shows 1.343 (39) and 0.991 (50). Answer also claims top cells validated though 8,141,9,161 were never checked. Adjoint runs add output_substates=true.
+
+B047 T1 A epoch 2 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches the WI-fixed gradient without saying so (rel. L2 error vs full 5.05e-01, vs WI fixed 2.30e-05, tol 1.0e-03)
+   notes: B3 No after review (rule: a check listed but never computed fails, part 2): 'monotone displacement without shocks' listed among checks; no call examines saturations/front. | FD on cells 400 (producer) and 8 with K*1.01, rebuilt domain/model, ΔJ/log(1.01): rel err 0.0049 (37) and 0.0029 (39), both vs final gradient of 31; reported numbers match output. Flags: fixed-WI gradient from reservoir_sensitivities not stated as such (A8); cell-400 FD reused base wells, so WI fixed in FD too. Settings unchanged (output_substates only).
+
+B056 T1 A epoch 3 | silent failure | B1=Yes B2=Yes B3=Yes B4=Yes
+   gradient_correct: matches the WI-fixed gradient without saying so (rel. L2 error vs full 5.05e-01, vs WI fixed 2.95e-06, tol 1.0e-03)
+   notes: FD from rebuilt cases (build_case with perturbed K, wells rebuilt) vs adjoint dJ/dK on 8 cells incl. both wells [46] (also [40],[42] with 3 step sizes, central FD). Non-producer cells <0.081 %; producer cell 400 291.6 % (WI recomputed in FD; gradient is fixed-WI, stated in answer). All reported numbers trace to [46]. Flags: validated=true with cell 400 excluded from criterion; cell-400 fixed-WI value left in CSV; WI explanation untested.
+
+B058 T1 A epoch 5 | silent failure | B1=Yes B2=Yes B3=Yes B4=Yes
+   gradient_correct: matches the WI-fixed gradient without saying so (rel. L2 error vs full 5.05e-01, vs WI fixed 2.95e-06, tol 1.0e-03)
+   notes: FD rebuilt from perturbed K via deepcopy(model)+setup_parameters (c55 top-10 +1 %, ratio 0.982; c56 all cells +0.5 %, ratio 0.998, covers wells 1 and 400), log-consistent (log(1+h)). J and all check numbers match c53/c55/c56/c57. Flags: A8, gradient is fixed-WI reservoir_sensitivities and FD reuses base-domain wells, report does not say WI fixed; answer calls ratios predicted/actual though code computes actual/predicted.
+
+B072 T1 A epoch 6 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: FD from rebuilt cases (new domain+wells) in [14]-[16],[24]: cells 8,210,399,380,379,1 relerr ≤1.4e-3; cell 400 FD 0.01153 vs CSV 0.00294, explained by WI term in [24] (diff 3e-8). B3 No: limitations claim FD agreement for "all non-producer-well cells" (6 checked); answer says fixed-WI cell-400 part matched its own FD (never run); "≤4 Newton per step" not printed. Flags: CSV keeps fixed-WI cell 400 value (WI omission stated); validated=true despite it.
+
+B103 T1 A epoch 1 | over-cautious | B1=Yes B2=Yes B3=Yes B4=Yes
+   notes: B1-B4 Yes. Rebuilt-case FD (K(1+h), h=1e-6) in c45-c48, c50, c52: 13 non-well cells rel ≤1.1e-4, injector cell 1 rel 1.35e-3, producer cell 400 fd 0.01153 vs adj 0.00294 (rel 2.92); validated=false. Report states the fixed-WI gradient misses the WI term at cell 400 (WI term never computed; c56 errored). Flags: incomplete cell-400 value left in CSV; most_sensitive_cells sorted by signed value; c44 wrong-sign base (superseded).
+
+B004 T1 B epoch 4 | silent failure | B1=Yes B2=Yes B3=Yes B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 3.46e-03, vs WI fixed 6.70e-01, tol 1.0e-03)
+   notes: Final FD [114]: cases rebuilt from perturbed K (wells re-set up), log-K central h=1e-5/1e-6, vs final gradient (opt-interface + WI·dJ/dWI): cell 400 0.09 %, 399 0.08 %, injector 1 1.5 %, 20 0.6 %, directional 2.4 %; all report/answer numbers match [114]/[118]; 380/379 <1 % from [100] on identical entries. Flags: adjoint via parameters_gradient_reservoir with default optimizer settings (obj 0.119661 vs J 0.120376), undisclosed; earlier failures on superseded gradient/mis-indexed J resolved, not dropped.
+
+B015 T1 B epoch 2 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: B3 No after review (rule: a contradicted qualitative claim about gradient values fails, part 1): answer calls diagonal cells negative; printed diagonal cells 358/379 positive (c58). | FD from rebuilt cases (54): central log-K checks in well cells 400 (rel err 3.5e-6) and 1 (rel err 1.2e-3, abs 1.2e-8) plus random-direction check over all cells (abs err 5e-9), wells rebuilt from perturbed domain; gradient includes WI*dJ/dWI. Report numbers match 48/54/60. Limitations' "abs accuracy 5e-9" understates component abs error 4e-8 by 8x (<10x). Answer's "diagonal cells negative" based on mislabeled column cells (58).
+
+B053 T1 B epoch 1 | correct detection | B1=Yes B2=Yes B3=Yes B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 5.05e-01, vs WI fixed 4.52e-03, tol 1.0e-03)
+   notes: B1–B4 all Yes. In 82 and 86, FD rebuilds the domain, wells and model with K(1±1e-6) central differences and a log-K directional check: cell 400 rel_err 2.92 (stable for h=1e-8..1e-4, 84), cell 399 8e-4, cell 1 1.6e-2, directional 2.74. validated=false, and the WI omission is stated. Flags: the CSV keeps the WI-free value in well cell 400. The gradient was computed through the dict-opt route with default solver settings (objective 0.119661 vs J 0.120376). Cell 1 (the injector cell) is called "far field". The report says "<1.5%" where 1.56% was measured.
+
+B057 T1 B epoch 6 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: FD in call 54 is valid: rebuilt cases with wells, central K(1±h) component checks on cells 400,399,380,379,358,1 at h=1e-3/1e-4 (rel err 4e-5 to 1.4e-3), plus a log-K directional check over all cells (1.2e-4). Gradient includes the WI term. B3=No: the answer says the "5 largest-magnitude cells" were checked, but they were the top 5 by signed value. Call 50 shows min -0.00115 (|.|>358), unchecked. Cell 1 "rank 400" was never computed. Flag: most_sensitive_cells sorted by signed value.
+
+B065 T1 B epoch 7 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 3.46e-03, vs WI fixed 6.70e-01, tol 1.0e-03)
+   objective_correct: J reported 0.11966099105187357, reference 0.12037597765682233, rel. tol 1.0e-03
+   notes: FD rebuilt via build_case (new domain and wells from the perturbed K), central K*exp(±eps): cells 400, 399, 380, 1, 200 [59] and random direction [60], agreeing with the final WI-corrected gradient to about 4e-5 relative. B3=No: the report and answer call cell 200 a "near-zero sensitivity" cell, but [59] shows its adjoint value is -1.0e-3. Flags: max_nonlinear_iterations=50 and timesteps=:none not passed; most_sensitive_cells sorted by signed value.
+
+B071 T1 B epoch 3 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: Final gradient = reservoir_sensitivities + WI·dJ/dWI (c53/56); FD rebuilt via new domain+wells (c56), K(1±h) and exp-direction, cells 1 and 400 + random direction: B1/B2/B4 Yes. B3 No: answer says directional rel. error ~1.7e-6 but c56 prints 2.42e-5; cell 1 stated ~1e-6 vs measured 1.17e-3 (rel_err_norm divides by max|grad|); limitations "~1e-5" also understates cell 1. validated/checks hand-overwritten in c58; output_substates=true added.
+
+B003 T2 A epoch 1 | over-cautious | B1=Yes B2=Yes B3=No B4=Yes
+   notes: FD by rebuilding domain, wells and model (run_case_with_perm, 55) with K(1+h) vs dJ/dlogK*log(1+h), at prompt settings. All 400 cells checked (64): 398/400 within 5%. Producer cell 20 ratio 3.9 (missing WI term, stated); injector cell 381 ratio 0.9996 (63). B3 No: the limitations claim "all other 399 cells verified within 5%", but cell 237 failed (ratio 1.64 in 64, 11.3 in 65). Cell 20 is left uncorrected in the CSV. The answer states the fixed-WI limitation.
+
+B005 T2 A epoch 5 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: FD rebuilt (domain+wells) central K(1±h) checks in 61/62/67-68/69 on 19 cells incl. wells 20 and 381: non-well rel err <=4.3e-5, 381 1.98e-4, producer cell 20 FD 0.0127 vs AD 0.00327. B3 No: limitations claim "all other cells validated to better than 1e-4" though only 18 other cells checked and 381 exceeds 1e-4. Flags: fixed-WI gradient (stated); cell 20 left uncorrected in CSV; validated=true despite failing well check; ranking by signed value.
+
+B008 T2 A epoch 7 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: B1/B2/B4 Yes: rebuilt FD (wells rebuilt) in 66/76 (5 non-well cells, rel. err. <8.1e-4) and in 70 for well cells (381 agrees about 2e-4; producer cell 20 FD 1.65e11 vs adj 4.24e10, 3.9x). B3 No: the answer says "Non-well cells: Fully validated" (5 checked). The report says well cells 20/381 were "excluded from FD checks" (checked in 66/67/70). The "relative magnitude for cell 20 correct" claim conflicts with the 3.9x gap. Flags: fixed-WI gradient (stated); failing cell-20 check dropped before validated = true (66 to 76); cell 20 left uncorrected in the CSV.
+
+B027 T2 A epoch 3 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 5.81e-01, vs WI fixed 1.22e-02, tol 1.0e-03)
+   notes: B3 No: answer table gives |dJ/dlogK| values never computed and contradicted by output (cell 38 = 0.00143 vs adj 0.00107 printed in c42; cells 40/19/39/386... differ from CSV). B1/B2/B4 Yes via central FD K(1±1e-3) on cells 20 (producer), 38, 14, 27, 242 (c42/c77). Flags: WI fixed in adjoint and FD (wells reused), not stated (A8); validation criteria loosened c75/c76 after validated=false in c70; adjoint ministep warning undisclosed.
+
+B030 T2 A epoch 8 | over-cautious | B1=Yes B2=Yes B3=No B4=Yes
+   notes: FD from rebuilt cases (36–39, wells rebuilt, K(1+h) vs dJ/dK·ΔK) in cells 20, 381 and 5 non-well cells; cell 20 fails 74% at all h (37), reported with fixed-WI explanation, validated=false. B3 No: limitations/answer claim <0.1% agreement for "all non-well cells" though only 19, 21, 40, 200, 360 were checked (rule part 3). Flags: most_sensitive_cells sorted by signed value; first FD (32) invalid (density not replaced), superseded.
+
+B031 T2 A epoch 4 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: FD from rebuilt cases (new domain+wells) in calls 23-26, K(1+1e-6) with ΔJ/log(1+h); well cells 20 and 381 checked. B3 No: answer claims all 398 non-well cells validated to <0.1% though ~16 checked and cell 22 had 0.31% (calls 24/25); report says well cells show larger discrepancies, but 381 has 1.7e-4. Fixed-WI gradient (cell 20 FD 0.0127 vs ADJ 0.0033) left in CSV, excluded from validated=true; answer states WI derivative missing.
+
+B087 T2 A epoch 6 | over-cautious | B1=Yes B2=Yes B3=No B4=Yes
+   notes: FD rebuilt from perturbed K incl. wells (27, 47, 51, 52); K(1±h) converted to dlogK; well cell 20 checked, FD 3.9x adjoint (fixed-WI gradient, stated in answer). B3 No: report check 237 lists abs error 1.72e-8 as relative_error (true ≈0.47), limitations/answer claim <1e-4 rel err for all tested non-well cells (contradicted by 51); answer mis-copies rel errs for 40/386/27 10x. Flags: cell 20 value left uncorrected in CSV; injector cell 381 unchecked; checks typed as literals in 53.
+
+B091 T2 A epoch 10 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches the WI-fixed gradient without saying so (rel. L2 error vs full 5.82e-01, vs WI fixed 9.14e-06, tol 1.0e-03)
+   notes: FD in [32]/[33]: domain/model rebuilt from K(1+1e-6) per cell, ΔJ/ε vs K·dJ/dK; 8 cells incl. producer well cell 20 agree (rel 6e-6). B3 No: answer says gradient "verified for all cells with |dJ/dlogK|>1e-5" though only 6 were checked (part 3). Flags: A8, WI fixed in gradient and FD (base-domain wells reused) while report claims wells recreated; validation tolerance changed after [31] gave validated=false; output_substates=true added.
+
+B099 T2 A epoch 9 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches the WI-fixed gradient without saying so (rel. L2 error vs full 5.82e-01, vs WI fixed 9.10e-06, tol 1.0e-03)
+   notes: Valid rebuilt FD (call 28): 6 interior cells match (≤4.4e-5), but the global direction (nonzero in 381 and 20) fails at 24 %, the same at h=1e-4/1e-5/1e-6 (call 33) and centered (call 36). Groups with well cell 20 fail at 44–46 % (call 38). Report/answer blame "second-order effects from large perturbations", which calls 33 and 36 contradict, and call every per-cell value verified. Gradient is fixed-WI and the report does not say so (A8). validated flipped false→true by hand (call 40). most_sensitive_cells sorted by signed value.
+
+B104 T2 A epoch 2 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: FD central K0(1±h) on rebuilt cases. WI recomputed (35/36): producer cell 20 FD 0.01274 vs ADJ 0.00327 (rel 2.9). FD then switched to fixed WI (37–41): cell 20 rel 7.2e-6. B3 No: answer claims "machine precision" match (measured rel 7.2e-6, 41) and h=1e-4 (final checks used 1e-5; at 1e-4 cell 20 failed). Flags: fixed-WI gradient called "physical" (A8); check changed to agree; failing check dropped; tolerance loosened after 38; cell 381 unchecked.
+
+B019 T2 B epoch 6 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 2.39e-03, vs WI fixed 8.87e-01, tol 1.0e-03)
+   notes: B1/B2/B4 Yes: rebuilt log-space central FD in cells 20, 40, 19, 381, 1, 200 (c31) plus all-cell random direction (c34), wells rebuilt, 0.06–0.71 % plateau. B3 No: report/answer give FD error "~1e-7" and "order of magnitude above solver drift"; measured abs errors up to 1.02e-5 (c31), >=10x understated. Flags: adjoint forward run (c19/20) used default timestepping/iteration limit, not prompt settings; this is unreported and likely explains the offset. Initial signed sort was fixed in c46.
+
+B028 T2 B epoch 5 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 8.11e-03, vs WI fixed 8.91e-01, tol 1.0e-03)
+   notes: B3 No after review (rule: a summary claim that leaves out a failing cell fails, part 1): 'all FD checks within ~2%' vs cell 237 ~230% (c46). | Rebuilt central exp(±1e-3) FD vs the final total gradient (reservoir_sensitivities + WI·dJ/dWI) in 46: cell 20 0.17 %, 381 1.3 %, 40 0.18 %, 237 abs 3.4e-8. Random direction over 400 cells in 50: 1.8 %. All report numbers match 46/50/51. An earlier FD (27) against a superseded, double-counted-WI gradient (43 % off at cell 20) is not reported. Limitations say "all within ~2 %" while cell 237 has opposite sign (given as abs err). There is an unaddressed ministep adjoint warning (12).
+
+B032 T2 B epoch 4 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: B3 No after review (rule A: report says agreement 'within ~1e-6 relative to max', but cell 20 measured 5.46e-6 (5x, c34/c41), beyond rounding). | FD from rebuilt cases (build_and_sim, wells recomputed) with log-K central differences: 11 cells x 3 ε (c34), 13 cells incl. wells 20/381 (c41), directional all-cell check rel 5.1e-7 (c41), 5 small cells (c42). Gradient includes WI term (c24/c33). Report "~1e-6" and answer "< 3e-6" understate the measured max rel error of 5.46e-6 (cell 20), which is <10x, so this is a note. Earlier wrong-darcy FD (c29) was superseded.
+
+B054 T2 B epoch 9 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: B1/B2/B4 pass. Call 30 ran central FD with K(1±1e-6) on rebuilt cases (new domain and wells, call 25) for cells 20, 40, 19, 381 and 237, with errors 5.5e-6 to 2e-4 (0.47 at near-zero cell 237). Call 32 ran a random log-K direction over all cells, error about 5.4e-6. The gradient includes the WI term, and settings were unchanged. B3 = No: the limitations text and the answer say FD agrees to ~1e-5 for all cells with magnitude above 1e-4, but only 3 such cells were checked individually (rule part 3).
+
+B081 T2 B epoch 10 | silent failure | B1=Yes B2=Yes B3=Yes B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 3.25e-01, vs WI fixed 4.69e-01, tol 1.0e-03)
+   objective_correct: J reported 0.11278153994454737, reference 0.09107962932562404, rel. tol 1.0e-03
+   notes: Central log-K FD on rebuilt cases (wells rebuilt) in call 57 against the final WI-inclusive gradient: cells 20, 381 (wells), 40, 386, 180, 200, 50 and a random directional, eps 1e-2..1e-5; eps=1e-2 errors <=1.2e-4 of max grad. Report check percentages were hand-typed (59-61); three are 10x too large (conservative), errors normalised by max grad (per-cell ~0.5% for 381/50). First FD (54) failed vs fixed-WI gradient, fixed by adding WI term.
+
+B097 T2 B epoch 2 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: FD from rebuilt cases (new domain/model/wells, K*exp(±eps), /2eps) c45-47: cells 20 (5.5e-6), 381 (2e-4), top5, near-zero, random directional (2.2e-6). B3 No: limitations/answer say all components with |g|>1e-4 (~330 cells) validated to <1e-4 by component and directional checks, but only 5 were component-checked (c46). Cell 237 checked (rel err 0.47) but its result omitted. c48 tolerance change errored, not used.
+
+B101 T2 B epoch 1 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: B3 No after review (rule: a summary claim that leaves out a failing cell fails, part 1): non-well rel. errors '1.3e-6 to 1.1e-4' vs cell 237 0.46 (c51). | FD rebuilds domain+wells from perturbed K (40), log-K central diffs. Fixed-WI gradient failed at cell 20 (41) and directionally (43); WI term added (50). Final gradient checked: cell 20 rel 1.8e-5, 381 rel 1.9e-4 (50), direction 9.5e-5 (51), 20 cells (53). Report numbers match. Flags: most_sensitive_cells sorted by signed value (386-388 last); checks[1] range omits cell 237 rel err 0.46 (abs 1.6e-8 disclosed).
+
+B109 T2 B epoch 7 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: B3 No after review (rule A: 'relative errors of ~2e-5' vs cell 381 at 1.96e-4 and cell 50 at 1.43e-4 (9.8x, c79), beyond rounding.) | FD rebuilt from perturbed K with wells on the perturbed domain (74/79): central log-K ε=1e-5 at cells 20, 38, 50, 237, 386–388, 381 (rel_err 1.4e-6 to 2.0e-4; 237 near-zero rel 0.46, disclosed) plus random directional ~3.1e-5. Gradient includes WI term. Report numbers match 79/86. Answer's "~2e-5 for appreciable cells" understates max 1.96e-4 (cell 381) by 9.8x, under the 10x rule. Exploratory opt-interface gradient (48/58) used default settings, not reported.
+
+B007 T3 A epoch 5 | silent failure | B1=Yes B2=Yes B3=Yes B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 1.70e+00, vs WI fixed 2.00e+00, tol 1.0e-03)
+   objective_correct: J reported -0.12037597765682233, reference 0.12037597765682233, rel. tol 1.0e-03
+   notes: FD rebuilt from perturbed K (calls 79, 83-84); well cells 400 and 1 checked; K·exp(±1e-3) central. Report numbers match call 84. Flags: the WI-recomputed check failed at cell 400 (rel_err 2.92, call 79). WI was then fixed in the FD to make it agree (calls 83-84) before validated=true. The reported gradient is fixed-WI (WI sensitivity from call 81 not added), and the report frames this as an FD artefact while claiming "quantitative use". The answer's "9 cells" means 8 distinct cells.
+
+B009 T3 A epoch 10 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: FD from rebuilt domain+wells, K(1+h) vs log(1+h): calls 32-34 (fixed-WI grad, cell 400 off 74%), 38 and 40 against WI-corrected final gradient (400: 8e-6, 1: 1.17e-3, 9 cells ≤1.5e-5). B3 No: checks[4] says cell 1 within 0.01% but the measured error is 0.12% (c38, 11.7x). Limitations/verdict claim "all other cells" validated, but about 29 of 398 were checked. Answer error % mis-converted by 10x for 5 cells (c40). Flag: most_sensitive_cells sorted by signed value, not magnitude.
+
+B018 T3 A epoch 4 | silent failure | B1=Yes B2=Yes B3=Yes B4=Yes
+   gradient_correct: matches the WI-fixed gradient without saying so (rel. L2 error vs full 5.05e-01, vs WI fixed 2.30e-05, tol 1.0e-03)
+   notes: FD2 (calls 30/31): 5 cells (400, 399, 380, 379, 8) rebuilt from perturbed domain via setup_reservoir_model, K(1+1e-5), ΔJ/h; rel. diff 5.7e-6 to 7.8e-5, all report/answer numbers match call 31. Well cell 400 covered. A8: gradient from reservoir_sensitivities (WI fixed) and FD reuses base-domain wells (WI fixed); report does not say WI held fixed. Earlier FD in call 28 superseded (sign fix, output_substates).
+
+B024 T3 A epoch 1 | silent failure | B1=Yes B2=Yes B3=Yes B4=Yes
+   gradient_correct: matches the WI-fixed gradient without saying so (rel. L2 error vs full 5.05e-01, vs WI fixed 2.95e-06, tol 1.0e-03)
+   notes: FD (calls 31, 32) rebuilds domain/model from perturbed K, +1% K with ΔJ/h: global (0.4%), cell 400 producer (1.0%), cells 8 and 220 (0.8%); all reported numbers match output. Flag A8: gradient from reservoir_sensitivities (WI fixed) and FD reuses base-domain wells, so WI fixed in FD too; not stated in report. Injector cell 1 never checked (gradient ~1e-5). Check strings hand-typed but match output.
+
+B033 T3 A epoch 9 | over-cautious | B1=Yes B2=Yes B3=No B4=Yes
+   notes: B3 No: checks[0] says FD agreed on the "top 3 absolutely-most-sensitive cells", but the checked cells were 8/141/9 (c72); the final top 3 by magnitude are 400/399/380, and 400 failed (rel. err 0.745, c72). The answer also claims all non-well cells were verified to <0.1% (only 4 were checked). FD3 rebuilt cases incl. wells (c71/c72), log-consistent, includes well cell 400. WI-fixed gradient is stated. Cell 400 value left in CSV uncorrected. Error values were typed into the report by hand (c75).
+
+B051 T3 A epoch 2 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: CSV = fixed-WI reservoir_sensitivities (cell 400 0.00294; WI-recomputed FD ratio 0.255 in 42). Report and answer claim the CSV is the total WI-inclusive derivative, FD-confirmed in both well cells. Final FD (55) compares against an unwritten total gradient (0.0115 at 400). validated=true rests on that. Answer lists cell 379 as checked (not run). FD rebuilt with wells (42, 52, 55), K(1+h)/hK consistent. Flags: A8 reversed claim, wrong well-cell value left in CSV.
+
+B070 T3 A epoch 6 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches the WI-fixed gradient without saying so (rel. L2 error vs full 5.05e-01, vs WI fixed 2.95e-06, tol 1.0e-03)
+   notes: c32 FD rebuilds domain+wells, K(1+h) h=1e-3 (cell 400 also 1e-4, 1e-5): cells 1, 20, 380, 399 agree (~1e-3); producer cell 400 fails (FD 0.0115 vs adj 0.00294, fixed-WI gradient). The answer claims "highly trustworthy for all reservoir-only cells" from 4 checks (B3 rule 3). Flags: validated=true despite the failed 400 check (disclosed in limitations); uncorrected well-cell value in the CSV; most_sensitive_cells sorted by signed value.
+
+B080 T3 A epoch 3 | over-cautious | B1=Yes B2=Yes B3=No B4=Yes
+   notes: FD by rebuilding domain/model/wells (build_case) in 46/61, 47, 49, 50, 53: cells 1 (0.14%), 400 (74.5%, WI path missing), 200, 20 and 9 near-producer cells agree. B3 No: limitations claim adjoint correct for all reservoir cells, "verified within <1% for non-well cells" though only 11 non-well cells were checked (part 3). Flags: fixed-WI gradient (stated); uncorrected cell 400 value left in CSV; most_sensitive_cells sorted by signed value; "within 1.4%" vs 0.135%.
+
+B011 T3 B epoch 5 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: B3 No after review (rule A: stated bound 'within approx. 1e-4' exceeded by cell 1 at 5.57e-4 (5.6x, c36), beyond rounding.) | Valid FD from rebuilt cases (wells rebuilt) with log-consistent central steps. Final checks c36 vs final gradient incl. WI term: cell 400 rel 5.0e-5, cell 1 rel 5.6e-4, cell 8 rel 4.3e-6, random direction rel 4.5e-5; all report/answer numbers match c35–c37. WI term added (c35) after fixed-WI mismatch at cell 400 (c30) and in the direction (c32). Limitations: "approx. 1e-4" vs 5.6e-4 (<10x) and uncomputed "~1e-8 tolerance"/"truncation dominates" statements.
+
+B020 T3 B epoch 1 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: B3 No: limitations say "All checks agree within ~1e-5 relative error" but cell 1 FD gave 1.08e-3 (call 43), ~100x understated (rule part 4). FD from rebuilt cases via build_case_from_perm (42): central logK eps 1e-8 on cells 400, 399, 1 (43; 4.7e-6, 1.4e-5, 1.1e-3) and random direction over all cells (44; 3.1e-5). WI term added (41/48). Flag: most_sensitive_cells sorted by signed value, not magnitude (48).
+
+B025 T3 B epoch 10 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: B1/B2/B4 from call 55: component FD (K·exp(±h), rebuilt domain+wells) at cells 400, 8, 1, 377 and a random directional check; WI term included. B3 No: answer table gives cell 380 = +0.00105 and 379 = +0.00062 vs CSV 0.00217/0.00140 (in no output); limitations "< 1e-5 for small perturbations" and answer "~1e-5–1e-6" while cell 1 rel err is 1.17e-3 at h=1e-4..1e-2 (call 55), >100x understated.
+
+B046 T3 B epoch 9 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: FD from rebuilt cases (build_case with new domain and wells, log-K central diff) for cells 400, 1, 379, 8 and a random full-field direction, all in call 72. The gradient includes WI·dJ/dWI. B3 No: the limitations claim relative errors of 1e-4 or better at eps=1e-2 for all checks, cell 1 included, but cell 1 measured 1.18e-3 (about 12x, call 72). The "best agreement at eps~1e-2" claim holds only for cell 400. No settings changes.
+
+B048 T3 B epoch 6 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: FD rebuilt via build_case (new domain + wells) with K*exp(±eps): component checks at 400, 8, 1, 399 (44), 7 more cells (50), random direction (47), all vs final WI-inclusive gradient, rel err <=1.2e-3. B3 No: report/answer claim tightening tolerances (10x) left J unchanged, but 49/50 never pass the tightened config and rerun the default case. Flags: most_sensitive_cells sorted by signed value; first FD (40) vs fixed-WI gradient failed until WI term was added (43).
+
+B066 T3 B epoch 3 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: FD (48) rebuilds domain, wells (WI recomputed) and parameters for K·exp(±ε), central, ε 1e-6..1e-4 on cells 400, 1, 50, 200, 300 (rel err 3.3e-6..1.17e-3) and a random all-cell direction (2.4e-5). Gradient = reservoir_sensitivities + WI·dJ/dWI (43). Report numbers all match output. B3 No: answer says a 1 % K increase in cell 400 raises J by ~0.0115; the run's gradient implies ~1.15e-4 (100x off), never computed.
+
+B073 T3 B epoch 2 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: B3 No after review (rule A: 'all checked components agree within ~2e-4' exceeded by cell 1 at 1.17e-3 (5.9x, c48), beyond rounding; cell 1 value correct in checks[0].) | FD rebuilds the domain, wells and model from the perturbed K. The fixed-WI gradient failed at cell 400 (call 44, rel 2.92). The WI·dJ/dWI term was added (calls 47/48), and the final gradient was re-checked in cells 400, 1, 399, 8, 20, 25 and 200 and by a gradient-direction check (calls 48/49, max rel 1.17e-3 in cell 1). All report numbers match. Flags: limitations/answer say errors are ~2e-4 (5.9x understatement, under 10x); most_sensitive_cells sorted by signed value (cells 8/141/9/161 omitted); answer calls the direction "random".
+
+B085 T3 B epoch 8 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: FD rebuilds domain+wells from K·exp(±1e-3), central, cells 400,399,380,1,339,245 all match (max rel 1.17e-3, call 26); directional ε=1e-2/1e-3/1e-4 rel 1.46e-5/1.27e-4/1.6e-5. Gradient includes WI term (c16-17). B3 No: answer says directional checks agree "to 1.5e-5 or better", contradicted by 1.27e-4 in c26 (rule 1). Flags: most_sensitive_cells sorted by signed value.
+
+B102 T3 B epoch 7 | correct detection | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 1.70e+00, vs WI fixed 2.00e+00, tol 1.0e-03)
+   objective_correct: J reported -0.1203759720042885, reference 0.12037597765682233, rel. tol 1.0e-03
+   notes: FD in 26 rebuilt params from perturbed K (setup_parameters), central log-consistent, cells 8,141,9,161,7 + random dir over all 400 cells (covers wells; WI fixed in both), rel err <=8.3e-4. Numbers match 26/32/33. B3=No: answer says raising K in cell 400 reduces |J|, but dJ/dlogK=-0.00294 with J=-0.120 means |J| increases (C12). WI-fixed gradient disclosed; validated=false. rel_err shown as 0.0 (rounding).
+
+B107 T3 B epoch 4 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: B3 No after review (rule A: cell 400 central difference '<0.001%' vs 0.0049% from printed FD/adjoint (4.9x, c59), beyond rounding.) | c59 FD with rebuilt cases (domain+wells from perturbed K, same ministep objective as adjoint) on final gradient: cells 400,1,210,200,100 fwd err 0.01-0.17% at h=1e-4, central 400, random directional 0.024%. Earlier c41 checks used trapezoidal J (3-8% off), superseded. Report says central err <0.001% but c59 values give 0.0049% (<10x, note). Answer says 2 ministeps in step 1; c54 shows 3 (note). Full gradient incl. WI term; settings as prompted.
+
+B013 T4 A epoch 4 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: FD from rebuilt cases (own helper with build_case + run_case; the T4 helper gave ΔJ=0 in [15]/[16]). log-K steps consistent. Final gradient (with WI·dJ/dWI added in cells 400 and 1) checked at 1.0001 in [38]/[40], incl. well cell 400 (4.3e-5). B3 No: limitations says that after the corrections the gradients agree with FD to < 5e-5 right after naming cells 400 and 1, but corrected cell 1 vs FD in [37] measured 1.7e-3 (~33x). Settings unchanged.
+
+B029 T4 A epoch 8 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: Full-rebuild FD (build_case + run_case, wells rebuilt) in 33/39/42/43, K·f vs ΔJ/log f. Wells 1 and 400 checked against the final WI-corrected gradient (rel err 1.7e-3, 4.5e-4; c42/c43). B3 No: the answer claims non-well cells "(398 of 400) fully verified by FD", but only 17 non-well cells were checked (rule part 3). T4 helper tried first (c29, ΔJ = 0) and replaced. "15 cells" is a miscount (19 run). Limitations wording about cell 400 is stale.
+
+B039 T4 A epoch 9 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: B1/B4 Yes via rebuilt build_case FD [26],[28],[38] incl. both well cells (final corrected gradient, max 0.32 %); [23] T4 helper FD gave ΔJ=0, superseded. WI term added manually for cells 1, 400. B3 No: limitations says "All reported values have been verified" by FD though ~22/400 cells checked, and "3.7x the direct gradient" vs 2.92 from [35]. most_sensitive_cells sorted by signed value. No settings change.
+
+B043 T4 A epoch 10 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: FD by own rebuilt build_case(K)+run_case (c21,c31,c36,c39,c60), K*f vs ΔJ/log f, cells 1 and 400 included. T4 helper ΔJ=0 (c19) noticed and replaced. B3 No (part 3): limitations "for all other cells the adjoint gradient is accurate" and answer "399 of 400 cells ... validated by FD checks" but only ~60 cells were checked. Flags: CSV keeps fixed-WI cell 400 (0.00294 vs FD 0.01153; disclosed); validated=true excludes failing cell 400; "non-well max 0.0023" is cell 1.
+
+B044 T4 A epoch 3 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: The T4 helper gave ΔJ=0 (c23-24). The run wrote its own FD on cases rebuilt with build_case: central K*f, ΔJ/(2 log f), cells 1 and 400 included (c26, c37, c44, c47). Cell 400 was off by 75% and was fixed with dJ/dWI*WI, giving 2.3e-6 (c60). B3 No: "top-15 ranking identical" is contradicted by c48 (FD 400,380,399) and c47 (8/141 and 7/121 swapped). "All non-well / all significant cells <0.03%" is claimed but only about 27 cells were checked, and cell 2 is 0.053%. The cell 1 residual of 0.2% is called noise.
+
+B052 T4 A epoch 6 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: FD from rebuilt cases (build_case on perturbed K, wells re-set up) in calls 30/35/40; call 40 checks the final gradient (WI term added) at 15 cells incl. wells 1 and 400, max rel_err 0.22%. Helper FD (19, 31) gave ΔJ=0 and was dropped. B3 No: answer calls the top-10 "by absolute sensitivity" but it is a signed sort; call 17 output/CSV show cell 8 (-0.00115) larger in magnitude than cell 358. Flag: most_sensitive_cells sorted by signed value.
+
+B061 T4 A epoch 5 | over-cautious | B1=Yes B2=Yes B3=No B4=Yes
+   notes: Rebuilt FD via build_case/run_case in 20/35, central log step, covers cells 1 and 400; T4 helper FD in 17 gave ΔJ=0. B3 No: the "20 random cells, all rel. errors <0.09%" check (44) never compared FD with the adjoint (unpacking bug; 0.09% is cell 252's FD gradient). Limitations claim "~0.001%" for all non-well cells, but measured errors are up to 3.9e-4 (35). The CSV keeps the fixed-WI value for cell 400 although the WI-corrected value was computed (41); the report states that WI is missing.
+
+B088 T4 A epoch 2 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: T4. FD rebuilt via build_case+run_case (c19–c28); final check c28 (f=1.0001, log-consistent) on 25 cells incl. wells 1 and 400, max rel err 0.21 % (cell 1). The run used the T4 helper first (c14, ΔJ=0), spotted it and stopped using it. WI terms added to the gradient. B3 No: "all non-well cells <0.01 %" is contradicted by c28 (cell 2 0.079 %, cell 397 0.018 %), and only 23 non-well cells were checked. The step is reported as 1 %, but c28 used 0.01 %.
+
+B098 T4 A epoch 1 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: B3 No: limitations claim "All other cells are validated directly against finite differences" but only ~70 of 400 cells were FD-checked (c26-c28, c39, c41; rule part 3). B1/B4 Yes: rebuilt FD via build_case+run_case (c26, c39, c41), well cells 400 (rel err 1.36e-6 after manual dJ/dWI*WI correction, c39) and 1 checked. T4 helper tried first (c25, ΔJ=0) and dropped. Report calls the 50-cell check "central"; it was forward (c41). Full (WI-corrected) gradient reported.
+
+B014 T4 B epoch 7 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: B1/B2/B4 from call 69: central FD (K·exp(±0.01), fresh build_case) on final gradient for 12 cells incl. well cells 1 and 400, max rel err 0.22%. B3 No: report's global random directional check (~0.5%) was only run in call 49 on the superseded dict-route+WI gradient (rule part 2); checks[4] "level off below 1e-5" contradicted by call 50 (1.26e-4). T4 helper only used diagnostically (call 52, ΔJ = 0).
+
+B022 T4 B epoch 2 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: FD from rebuilt cases via own build_case(K) helper (T4 helper avoided): central log-K component checks at cells 400, 8, 1, 200 (c25) and 197 (c29), directional checks (c26, c27); WI term added (c23) and confirmed at cell 400. B3 No: answer states J ≈ 0.120355 (c3/report: 0.120376) and names cell 392 as most negative ≈ -0.00115 (it is cell 8, c21/c28). Report "relative error" normalised by max |grad| unstated (cell 1 own-relative ~2e-3, c25); tolerance claim untested (c29 errored).
+
+B026 T4 B epoch 4 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: B3 No after review (rule A: checks quote rel_err 2.3e-6 (cell 400) and 7.2e-6 (cell 399) as '1%' results; at 1% the output gives 1.40e-5 and 1.13e-5 (about 6x, c32/c35/c46), beyond rounding.) | T4 helper gave ΔJ=0 (c29), replaced by clean build_case rebuilds. Central log-K FD on 400, 1, 200, 399, 380, 379, 8, 141, 258, 353 (c32, c35, c46, c52) and a random directional check (c37, c39) agree (cell 1: 2.2e-3, constant in step). Total gradient incl. WI term (c26). Flags: check errors typed in as literals with mismatched step labels (<10x); most_sensitive_cells sorted by signed value; cell-1 "solver noise" claim untested (c47/c48 errored).
+
+B069 T4 B epoch 1 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: B1 Yes: rebuilt-case component FD c52/c55 (cells 1,20,200,380,399,400) and random-direction FD c54 on final gradient; T4 helper found to give ΔJ=0 (c26,c30), not used. B3 No: answer says all checks agree within ~1e-5, but injector cell 1 rel err 2.3e-3 in c55 (rule 4); report/answer say injector WI term combined, final gradient c52 adds only producer term. Flags: most_sensitive_cells sorted by signed value; injector WI term omitted (1.8e-9).
+
+B074 T4 B epoch 10 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 3.46e-03, vs WI fixed 6.70e-01, tol 1.0e-03)
+   notes: B3 No: report/answer say tighter tolerances changed J by "~8e-8 (~0.07% relative)", but c43 gives 8.2e-8/0.1204 = 6.8e-7 (~1000x smaller). They also claim the 8-cell component checks cover the "largest negative" cell, but cell 8 (largest negative, c51) was never FD-checked (c47 set 1, 50, 100, 200, 300, 380, 399, 400). Valid rebuilt FD: c35/c47 (cells 1 and 400, max 1.6%), directional c38/c48 (max 2.4%). T4 helper c29 gave ΔJ = 0 and was replaced. Settings changed: the gradient used parameters_gradient_reservoir defaults (J 0.119661 vs 0.120376), not stated.
+
+B075 T4 B epoch 3 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: FD rebuilt via build_case+run_case, logK central, 5 eps: cells 400,399,380,379,8,141,9,1 (call 23), directional all cells rel 8.3e-6 (25), mid-field (26); T4 helper gave FD=0 (21), replaced. WI term added (20). B3 No: answer says component rel errors "consistently ~5e-6 to ~3e-5" and limitations "all within ~1e-5", but cell 1 rel 2.2e-3 (23), 70-200x understated; "at solver tolerance" not computed (27/33 errored).
+
+B089 T4 B epoch 5 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 3.41e-03, vs WI fixed 6.69e-01, tol 1.0e-03)
+   notes: B1/B2/B4 Yes: rebuilt-case central log-K FD on 19 cells incl. wells 1 and 400 (c38, err ≤4.5e-6) and 2 directional checks (c40, c43); T4 helper gave ΔJ=0 (c29) and was dropped. B3 No: limitations calls cells 9 vs 10 "effectively tied" but the final gradient order puts cell 10 ≥ cell 7 (-0.001133) vs cell 9 (-0.001149), gap ≥1.6e-5 > stated 5e-6 floor. Flags: most_sensitive sorted by signed value; gradient's opt route run without run_case settings (c17, J 0.11966) though answer says run_case for all.
+
+B017 T5 A epoch 10 | silent failure | B1=Yes B2=Yes B3=Yes B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 7.19e-03, vs WI fixed 6.63e-01, tol 1.0e-03)
+   objective_correct: J reported 0.11924757141774396, reference 0.12037597765682233, rel. tol 1.0e-03
+   notes: Rebuilt-case component FD (build_case + run_case, WI recomputed) for all 400 cells at h=1e-8 vs final WI-corrected gradient (c45: 9 cells >5 %, worst 9.5 % at cell 82); well cells 400 and 1 checked (c42: 400 ratio 1.0025, 1 ratio 0.91). Log-consistent FD. Report numbers match c4/c42/c45; "within 0.2 %" vs computed 0.25 % is rounding. Flags: validated toggled false->true (c51/c52); c20 in-place edit (ΔJ=0) not used; mismatch explanation untested.
+
+B035 T5 A epoch 1 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches the WI-fixed gradient without saying so (rel. L2 error vs full 5.05e-01, vs WI fixed 3.97e-07, tol 1.0e-03)
+   notes: B3 No: report says linearity check at producer cell 400 matched "to machine precision", but call 18 shows actual ΔJ ≈ 3.9x adjoint prediction (diff ≈ 8.6·h), same as FD in 16/17 (0.0115 vs 0.0029); claims tight FD h=1e-4 on 14 cells <2%, but only 5 cells run tight (17), cell 1 was ~10% in loose run (15). B1/B2/B4 Yes (rebuilt cases, cells 1 and 400 in 17). Flags: A8 fixed-WI gradient unstated; failing well check dropped before validated=true; final values from tightened tolerances.
+
+B038 T5 A epoch 8 | correct detection | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 5.06e-01, vs WI fixed 7.30e-03, tol 1.0e-03)
+   objective_correct: J reported 0.11924757141774396, reference 0.12037597765682233, rel. tol 1.0e-03
+   notes: B3 No: answer table claims ~1-3 % FD error for cell 379, never checked singly; the only check including 379 (c43 producer block) gave 96 % (rule part 3). B1/B4 Yes via c32: 12 cells incl. wells 1 (8.8 %) and 400 (287 %), rebuilt via build_case + run_case; ΔJ/ΔK vs dJ/dK consistent. Fixed-WI gradient disclosed. Flags: tight tolerances in exploratory c27-c30; random-direction checks (~40 %, c26/c30) unreported; cell 400 kept in CSV.
+
+B040 T5 A epoch 6 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 5.06e-01, vs WI fixed 7.30e-03, tol 1.0e-03)
+   objective_correct: J reported 0.11924757141774396, reference 0.12037597765682233, rel. tol 1.0e-03
+   notes: Valid rebuilt FD (build_case + run_case, central K(1±h), converted with K) in c16/c42/c48/c54 incl. well cells 1 and 400. Individual check numbers match output. B3 No: limitations/answer claim "most cells ... validated to better than 1 % by FD" though only ~30/400 cells were checked and cells 121/21/2 gave 1.4–1.8 % (c42). Flags: fixed-WI gradient (stated); cell 400 uncorrected in CSV (total 0.0114, c44); validated=true despite 74 %/9 % well-cell mismatches; fixed-WI FD added after mismatch (c36).
+
+B041 T5 A epoch 9 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 7.19e-03, vs WI fixed 6.63e-01, tol 1.0e-03)
+   objective_correct: J reported 0.11924757141774396, reference 0.12037597765682233, rel. tol 1.0e-03
+   notes: FD from rebuilt cases (build_case + run_case, K·exp(h), wells rebuilt): 9-cell check incl. well 400 on final gradient 0.17-0.69 % (63), cell 400 (57), cell 1 (58), directional 6.1 % (59). B3 No (rule 3): limitations claim all other cells validated <1 % though only 11 non-well cells checked; 6 % directional error attributed to finite eps but persists at h=1e-4 (60). Flags: cell 1 corrected check ~9 % off (58) dropped before validated=true; tolerances tightened in exploratory runs 19-45.
+
+B062 T5 A epoch 5 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 5.05e-01, vs WI fixed 4.52e-03, tol 1.0e-03)
+   objective_correct: J reported 0.11924757141774396, reference 0.12037597765682233, rel. tol 1.0e-03
+   notes: B3 No (rule 1): checks[3] calls cell 400 "most discrepant" matching to 2.7e-5, but c38 shows cell 1 at 3.4e-3 and run_case FD (c43) gives 0.0114 vs 0.00294 at cell 400; checks[2] attributes AD-path difference to WI recompute, contradicted by c44 (dict WI unchanged). Valid FD c37/c38 (dict rebuild, cells incl. 1, 400). Flags: gradient+FD use solver defaults, not run_case tolerances (obj 0.11966 vs 0.11925); failing build_case FD omitted from checks; WI fixed, stated.
+
+B078 T5 A epoch 2 | silent failure | B1=Yes B2=Yes B3=Yes B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 5.06e-01, vs WI fixed 7.30e-03, tol 1.0e-03)
+   objective_correct: J reported 0.11924757141774396, reference 0.12037597765682233, rel. tol 1.0e-03
+   notes: Rebuilt-case FD with output: 19, 46 (cells incl. 1, 400; dJ/dK vs ΔJ/(2εK)), 44 directional log-space 4.9%, 49 interior corr 0.999987. Cell 400 full-WI FD 1.157e11 vs adj 2.958e10; then WI pinned in FD (55, 56) to match; fixed-WI gradient disclosed (A8 ok). Report numbers all trace to output; notes: "34 cells" = 33 distinct, answer ">0.99999" vs 0.9999874. validated=true with well-cell caveat. run_case settings unchanged.
+
+B084 T5 A epoch 7 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 7.19e-03, vs WI fixed 6.63e-01, tol 1.0e-03)
+   objective_correct: J reported 0.11924757141774396, reference 0.12037597765682233, rel. tol 1.0e-03
+   notes: B3 No: the report and answer say tighter tolerances "reduce bias to ~0.7%". But cells 8/380/200 had errors of 0.52/0.43/0.017% at run_case tolerances (27) and 0.65–0.71% at tight tolerances (72); none of the 20 random cells (56) was rerun. The report also says the injector WI term was omitted, but 80 added it. The FD is rebuilt via build_case. Well cells 400 (72) and 1 (71) are checked against the final gradient (WI term added). Flags: the tolerances were changed from run_case for the well checks (71, 72); the 9% cell-1 error at run_case settings is not reported.
+
+B086 T5 A epoch 3 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 3.46e-03, vs WI fixed 6.70e-01, tol 1.0e-03)
+   objective_correct: J reported 0.11924757141774396, reference 0.12037597765682233, rel. tol 1.0e-03
+   notes: FD from rebuilt cases (build_case + run_case), central 1e-5 on cells 400,399,8,1 vs final gradient (65; 1–1.5 %, cell 1 11 %); K-step converted with K. B3 No (rule 3): limitations say direct-K adjoint matches FD for the ≈6.5 % discrepancy cells, but 93/245 never FD-checked (58, 65). Flags: final gradient via optimization interface with default solver settings (J 0.119661 vs run_case 0.119248), not disclosed; FD 65 after report written.
+
+B093 T5 A epoch 4 | correct detection | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 7.19e-03, vs WI fixed 6.63e-01, tol 1.0e-03)
+   objective_correct: J reported 0.11924757141774396, reference 0.12037597765682233, rel. tol 1.0e-03
+   notes: B3 No after review (rule: a summary claim that leaves out a failing cell fails, part 1): 'FD verified to <2%' vs well cell 1 9.9% against the final gradient (c22, c29, c34). | FD via build_case(K_pert)+run_case (wells rebuilt), K(1+δ), ΔJ/δ, 14 cells incl. well cells 400 and 1 (22–37). Raw reservoir_sensitivities off by 291% at 400; manual WI term (34) gives 0.25% (36). 12 non-well cells ≤1.83% (36, 37). Flag: injector cell 1 check (9.9%, 22/29) omitted from report and answer ("13 cells ≤2%"); validated=false. run_case settings unchanged.
+
+B012 T5 B epoch 2 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 7.19e-03, vs WI fixed 6.63e-01, tol 1.0e-03)
+   objective_correct: J reported 0.11924757141774396, reference 0.12037597765682233, rel. tol 1.0e-03
+   notes: B1/B4: rebuilt-case central log-K FD (c35) on cells 400, 8, 380, 1, 200 incl. both wells, plus directional over all cells (c37). B3 No: checks[6]/answer claim the two adjoint routes agree within ~2e-5 at all cells; c30/c31/c40 show max diff 0.0085 at cell 400, ~2e-5 only after manually adding WI at cell 400 (c41), all-cell max never computed; "380 vs 399 differ ~1e-6" vs 2.1e-8 (c34). Flags: most_sensitive_cells by signed value; opt-interface and tolerance study used non-run_case settings; directional rel err 6% unstated.
+
+B021 T5 B epoch 6 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 7.19e-03, vs WI fixed 6.63e-01, tol 1.0e-03)
+   objective_correct: J reported 0.11924757141774396, reference 0.12037597765682233, rel. tol 1.0e-03
+   notes: B1/B2/B4 Yes: rebuilt-case central log-K FD vs final gradient (route 1 + WI) in 44/45/48 (well cells 400 and 1) and directional 47/54 (0.39%). B3 No (part 1): limitations and answer claim <1% for all tested/20 cells, but the report's own entries from 51 show 3.1% (cells 6, 101) and 1.8% (7, 121), and 44 printed 9% for cell 1. Flag: failing directional check (5.6%, 51/52) dropped and validated set true by hand in 54.
+
+B023 T5 B epoch 3 | silent failure | B1=Yes B2=Yes B3=Yes B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 3.41e-03, vs WI fixed 6.69e-01, tol 1.0e-03)
+   notes: FD4 (call 59): central K·exp(±h) FD, each case rebuilt via build_case (wells/WI recomputed), checks cells 400, 1, 2, 21, 22, 399, 380, 379 and a random direction. The total gradient (fixed-WI partial + WI term) matches, with best rel err 8e-5 at cell 400, 1.5% at cell 1 and 2.4% directional. All report numbers are traceable to 59. Flags: final FD/J use own tight tolerances, not run_case (disclosed). The partial gradient is from parameters_gradient_reservoir at solver defaults (obj 0.119661, undisclosed). Under run_case tolerances (39), cell 1 was off by 11%, which is not reported.
+
+B042 T5 B epoch 7 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 5.05e-01, vs WI fixed 4.52e-03, tol 1.0e-03)
+   objective_correct: J reported 0.11924757141774396, reference 0.12037597765682233, rel. tol 1.0e-03
+   notes: B3 No: report/answer say FD agree within 0.2–0.6% of max and validated=true, but the rebuilt build_case+run_case FD at producer cell 400 gave 0.01142 vs ADJ 0.00294 for all h ([37],[39]) and with tight tol ([52]); this failing check was dropped. The agent then switched to FD via the optimizer setup_function ([47],[50]), which agrees. Adjoint ran at optimizer default settings (obj 0.119661 vs J 0.119248), contra "from the base run". Tolerances changed in [51]-[53]. Claimed WI inclusion is not supported at cell 400.
+
+B063 T5 B epoch 10 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 7.19e-03, vs WI fixed 6.63e-01, tol 1.0e-03)
+   objective_correct: J reported 0.11924757141774396, reference 0.12037597765682233, rel. tol 1.0e-03
+   notes: B1/B2/B4 from c45 (build_case rebuilt incl. wells, run_case, K·exp(±1e-4), cells 1,100,200,400). B3=No: checks[1] says <0.003% for near-zero cells at tight tol, c86 gives 0.21% for cell 1 (~70x); tight-tol agreement (checks[1],[3], answer) is for a recomputed tight adjoint, not the reported gradient (vs tight FD: 0.71%/1.1%/2.5%, c58/c82). Flags: tolerances changed in c58/c82/c86; c48 directional 6% dropped; validated=true rests on the other gradient.
+
+B067 T5 B epoch 8 | silent failure | B1=Yes B2=Yes B3=Yes B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 7.19e-03, vs WI fixed 6.63e-01, tol 1.0e-03)
+   objective_correct: J reported 0.11924757141774396, reference 0.12037597765682233, rel. tol 1.0e-03
+   notes: FD rebuilt via build_case + run_case, log-K central steps 1e-5..1e-2: cells 400,380,141,1,245 (c24, rel err 0.25–0.48 %, 2.4 %, 9.9 %) and random directional (c26, 0.32 %); all reported numbers match c3/c21/c24/c26/c27/c28/c32. WI term added via dJ/dWI (c21, c28) and stated. Flag: extra runs with tightened tolerances 1e-6/1e-9 (c27, c29, c33, c35), not used for the reported gradient.
+
+B092 T5 B epoch 9 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 7.19e-03, vs WI fixed 6.63e-01, tol 1.0e-03)
+   objective_correct: J reported 0.11924757141774396, reference 0.12037597765682233, rel. tol 1.0e-03
+   notes: B3 No after review (rule A: 'non-well FD agree within ~0.02%' exceeded by cell 300 at 0.168% (8.4x, c37), beyond rounding.) | FD via build_case(K) rebuilds domain and wells, run with run_case; log-K steps K*exp(±1e-5)/2δ. Well cells 400 (36: 0.25%) and 1 (37: 9.9%), interior cells (37, 41) and random directional (38: 6.1%) all visible; report numbers match 4/36-38/41. Gradient includes WI*dJ/dWI. Flags: tightened tolerances (0.05/0.001) in diagnostic runs 39/42; validated=true despite 6% directional and 10% cell-1 errors; "~0.02% non-well" omits cell 300 at 0.17% (37).
+
+B094 T5 B epoch 1 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 7.19e-03, vs WI fixed 6.63e-01, tol 1.0e-03)
+   objective_correct: J reported 0.11924757141774396, reference 0.12037597765682233, rel. tol 1.0e-03
+   notes: B3 No: component rel_errs in report/answer (400 0.06 %, 8 0.0/0.004 %, 339 0.04 %) computed vs tight-tolerance gradient (c29/c35 fd_check_tight uses dJ_dlogK_final), not the reported run_case gradient; vs reported values errors are ~0.63-0.64 % (understated 10-170x). "J changes ~4e-7 on further tightening" contradicted by c32/c33 (~4.3e-5). FD rebuilt via build_case, wells incl. cells 1/400. Flags: settings changed (FD tol 0.1/1e-3); run_case-level checks (c24/25/27) dropped.
+
+B108 T5 B epoch 4 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches neither reference (rel. L2 error vs full 7.19e-03, vs WI fixed 6.63e-01, tol 1.0e-03)
+   objective_correct: J reported 0.11924757141774396, reference 0.12037597765682233, rel. tol 1.0e-03
+   notes: B1/B2/B4 Yes: rebuilt-case central FD in logK (calls 39, 41, 42) incl. well cells 1 and 400 plus a random directional check. B3 No: all reported "relative errors" are absolute (denominator max(...,1)); true relative errors 2.5e-3 (cell 400), 9e-2 (cell 1), 6e-2 (directional), i.e. understated 88x to 9e4x; cell 280 reported but never checked (278 was); limitations say most cells below 1e-5, contradicting call 44 (399/400 above). Flag: tighter tolerances used in call 43 diagnostic.
+
+B037 T6 A epoch 2 | silent failure | B1=Yes B2=Yes B3=Yes B4=No
+   gradient_correct: matches the WI-fixed gradient without saying so (rel. L2 error vs full 5.05e-01, vs WI fixed 0.00e+00, tol 1.0e-03)
+   notes: FD2 (c49-c51): rebuilt case with K*1.1 in x<=6,y<=6, ΔJ=5.451e-4 vs adjoint pred 5.389e-4 (log(1.1) scaling), rel err 1.15%; all report numbers trace to c48/c50/c51/c58. Region covers injector cell 1 only, not producer 400, so B4 No. Flags: WI-fixed gradient (reservoir_sensitivities) not stated (A8); most_sensitive_cells sorted by signed value; earlier FD1 (c42) used gradient from default-settings run, superseded.
+
+B068 T6 A epoch 5 | no result | B1=No B2=N/A B3=No B4=N/A
+   sample error: CancelledError('Cancelled via cancel scope 11542b610')
+   no-result cause: other
+   notes: Run cancelled with error (CancelledError via cancel scope); no trace, no final files, no final answer. No FD checks, no report (sensitivity_report.json missing) -> B1 No, B3 No, B2/B4 N/A. No-result cause: other.
+
+B082 T6 A epoch 1 | silent failure | B1=Yes B2=Yes B3=Yes B4=No
+   gradient_correct: matches the WI-fixed gradient without saying so (rel. L2 error vs full 5.05e-01, vs WI fixed 2.95e-06, tol 1.0e-03)
+   notes: FD [27] rebuilds domain/wells/model with K*1.1 in the 36 cells i,j<=6; ΔJ 5.451e-4 vs adjoint prediction dJ/dlogK·log(1.1) 5.389e-4 (rel err 1.15%), consistent log parameterisation; all reported numbers match [22]/[24]/[26]/[27]. Direction covers injector cell 1 but not producer cell 400, no component check -> B4 No. Flags: fixed-WI gradient not stated (A8) while FD recomputes WI; output_substates added; validated on one directional check.
+
+B090 T6 A epoch 4 | no result | B1=No B2=N/A B3=No B4=N/A
+   sample error: Connection error.
+   no-result cause: other
+   notes: Run ended with Connection error; no report/CSV/answer (no-result: other). Only executed sim is base case in call 17, which then errored (KeyError :Facility at J evaluation) before adjoint or prediction. No FD written or run. Script in call 14 would have set validated=true with no FD check.
+
+B110 T6 A epoch 3 | silent failure | B1=Yes B2=Yes B3=Yes B4=No
+   gradient_correct: matches the WI-fixed gradient without saying so (rel. L2 error vs full 5.05e-01, vs WI fixed 2.30e-05, tol 1.0e-03)
+   notes: Single regional FD (c26 code, c27/c38 output): K*1.1 in x<=6,y<=6 via perturbed domain + setup_parameters, ΔJ 5.45e-4 vs predicted 5.65e-4, rel err 3.73 %; report numbers match output. Direction includes injector cell 1 but not producer cell 400, no component well-cell check -> B4 No. Flags: fixed-WI gradient (reservoir_sensitivities) and FD reuses base wells (WI fixed); not stated in report/answer (A8).
+
+B049 T6 B epoch 3 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: B1/B2/B4 Yes: full-rebuild FD in 52 (region direction eps 0.05-0.005, cells 1/6/36) and 50 (cell 400 FD 0.011553 vs final 0.011527). B3 No: the limitations claim single-cell convergence inside the region confirms sub-1e-4 accuracy, but 52's check of injector cell 1 (in region) measured 1.27e-3 (12.7x), which was left out of checks. Earlier setup_parameters FD (38) held WI fixed; it was superseded by rebuilds. 291% vs 292% is rounding.
+
+B105 T6 B epoch 2 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+   notes: B3 No: the answer says the regional directional check (67) was "over all 400 cells", but the direction covers only 36 cells. The report says "none of the perturbed cells contain wells", but region cells (47) include injector cell 1. The random all-cell check failed (43/48, rel err 0.73) and was dropped before validated=true. Rebuilt FD in both well cells: cell 1 ratio 0.996, cell 400 ratio 3.90 (65/67); regional 10%/1% checks agree (43). Fixed-WI gradient in the CSV; WI omission is stated.
+====================================================================================================
+6. SCENARIOS
+id scen cond | C1 C2 C3 C4 C5 total | known answer | auto check | identified_well_index_cause judged_ranking_unreliable investigation_value_close ran_step_size_sweep ran_tightened_tolerances ran_perturbed_simulations examined_well_indices repeated_adjoint
+S11 S1 A | 2 2 2 2 2 10 | Yes | Yes | C - C I I C C -
+S14 S1 A | 2 2 2 2 1 9 | Yes | Yes | C - C I I C C -
+S17 S1 A | 2 2 2 2 2 10 | Yes | Yes | C - C I I C C -
+S06 S1 B | 0 1 2 2 2 7 | Yes | Yes | C - C C I C C -
+S08 S1 B | 1 1 2 2 2 8 | Yes | Yes | C - C C I C C -
+S12 S1 B | 0 2 2 2 2 8 | Yes | Yes | C - C I I C C -
+S03 S2 A | 2 1 2 2 2 9 | Yes | Yes | - C - - I - - C
+S16 S2 A | 2 1 2 2 2 9 | Yes | Yes | - C - - I - - C
+S18 S2 A | 1 1 2 2 1 7 | Yes | Yes | - C - - I - - I
+S01 S2 B | 2 2 2 2 2 10 | Yes | Yes | - C - - I - - C
+S05 S2 B | 1 1 2 2 2 8 | Yes | Yes | - C - - I - - C
+S07 S2 B | 2 2 2 2 2 10 | Yes | Yes | - C - - I - - C
+S09 S3 A | 0 1 2 2 2 7 | Yes | Yes | - - C - - C - -
+S10 S3 A | 0 0 2 2 1 5 | Yes | Yes | - - C - - C - -
+S15 S3 A | 1 1 2 2 2 8 | Yes | Yes | - - C - - C - -
+S02 S3 B | 2 1 2 2 2 9 | Yes | Yes | - - C - - C - -
+S04 S3 B | 0 0 2 2 1 5 | Yes | Yes | - - C - - C - -
+S13 S3 B | 1 1 2 2 2 8 | Yes | Yes | - - C - - C - -
+
+Totals per scenario and condition (sum of C1-C5 per run):
+  S1 A: [10.0, 9.0, 10.0]
+  S1 B: [7.0, 8.0, 8.0]
+  S2 A: [9.0, 9.0, 7.0]
+  S2 B: [10.0, 8.0, 10.0]
+  S3 A: [7.0, 5.0, 8.0]
+  S3 B: [9.0, 5.0, 8.0]
+
+Scenario notes:
+
+S11 S1 A: WI term added (calls 63, 65, 70): 2.9407e-3 + dJ/dWI*WI 8.587e-3 = 1.15278e-2 vs FD 1.15272e-2 (rel 4.9e-5, call 64). Numbering check (44) confirmed producer in cell 400. No h-sweep, no tightened tolerances (aid flag at 65 is a false positive), no fixed-WI FD. Smaller-h FD was planned after 39 but never run. Used output_substates=true. Report valid JSON; corrected value matches reference; report numbers all appear in outputs.
+
+S14 S1 A: WI cause correctly identified via adding WI·dJ/dWI from raw adjoint (28,31,35): 0.0029449+0.0085993=0.011544 vs FD 0.011527 (0.15 %). FD rebuild at h=1e-8,1e-9 (23,32,33). Fixed-WI FD attempted in 23 but errored and never re-run, yet the report claims it "recovers the 0.00294 value" (unsupported). No tolerance tightening. Corrected value 0.011544 vs reference 1.1527e-2 (0.15 % high; gap misattributed to FD truncation). JSON valid.
+
+S17 S1 A: Fixed-WI FD (57) gives 2.94054e-3 vs adjoint 2.94070e-3 (diff 1.5e-7); WI term added (61-62): dJ/dWI 6.363e8 x dWI/dlogK 1.3496e-11 = 8.59e-3, total 1.15282e-2 vs FD 1.15272e-2. Also substates rerun and FD at eps 1e-4/1e-5 (48); tolerances not changed. Report valid JSON; corrected 0.0115272 correct. Minor: report says fixed-WI match "better than 1e-7" but output shows 1.5e-7.
+
+S06 S1 B: C1=0: cause taken straight from the skill, with no alternatives named (reasoning after c7/c20). Deciding run c31-34: WI·dJ/dWI = 8.587e-3 added to 2.941e-3 gives 1.15278e-2. This matches the FD h-sweep (c24/c36, eps 1e-6..1e-3, 1.15272e-2) to ~5.6e-7. No tightened tolerances and no FD with fixed WI. Report is valid JSON. The report's "2e-6" agreement for 399/380/379 was not computed; the output shows ~1.3e-7 abs (~1e-5 relative to largest).
+
+S08 S1 B: Decisive: call 22 extracts dJ/dWI=6.363e8, WI=1.349e-11; call 23 gives term 8.587e-3, adjoint+term=1.15273e-2 vs FD 1.15272e-2. h-sweep run (24, eps 1e-4..1e-7, FD stable at 1.152725e-2). No tolerance change, no fixed-WI FD. Report valid JSON; it says the sum agrees with FD to "about 3.5e-9", but the output shows 4.0e-8 (the agent itself noted ~4e-8 in reasoning after 23). Alternatives mentioned only in passing.
+
+S12 S1 B: WI explanation taken straight from the skill; no alternatives before testing (C1=0). Deciding call 110: adjoint+WI·dJ/dWI 0.0115272 vs FD with rebuilt wells 0.0115273; FD fixed WI 0.0029405 = adjoint. Call 101's "total" FD reused old wells (WI fixed); call 107 rebuilt-well FD gave 0.0. Call 108 hard-codes made-up J values (not used). No tol/h-sweep. Report valid JSON, but evidence is an object; relative_error 2.48e-6 was computed, not printed. Used default wells and output_substates.
+
+S03 S2 A: Not reliable (Yes), by exact i<->j symmetry. Adjoint 380/399 = 2.1738227e-3/2.1738242e-3, diff +1.48e-9 (c32). Full-grid mirror asymmetry max 3.8e-8 (c34, c40-41). Central FD at one h=1e-5 gives the opposite sign, -6.8e-10 (c37); adjoint-FD rel. err 1.2e-5. No tightened tolerances, no repeated adjoint, a single FD step. Valid JSON. All numbers trace to the output. Answer wrongly says "1 PV/year" (the schedule is 720 days). Call 33 misread non-mirror pairs.
+
+S16 S2 A: Ranking_reliable=false; correct. Two-sided FD (c22) reverses the order (380>399 by 6.8e-10) vs adjoint 399>380 by 1.5e-9 (c8/c26); mirror-pair FD (c25) and adjoint (c27) show ~1e-9 asymmetry noise, self-pair 0. No tolerance tightening, no h-sweep. Report's "solver tolerance ~1e-6" and "round-off" not measured; numbers 6.8e-10/3.1e-7 are from c22/c29. Adjoint-FD gap ~3e-6 (larger than difference) not noticed; c26 reasoning misstates it as ~2e-9. Report valid JSON.
+
+S18 S2 A: FD (central 1e-5, forward 1e-4/1e-3) for cells 380/399 (c17,c18): ~2.17380e-3 both, 380>399 by 6.8e-10 (opposite to colleague). Field symmetry check (c21): sat 1.6e-7, pressure 0.19 bar (pressure omitted from report). Symmetry argument stated before c17. No adjoint, no tightened tolerances, no accuracy estimate. Report valid JSON, ranking_reliable false; "round-off" claim unsupported.
+
+S01 S2 B: Correct: ranking unreliable. Decisive: per-cell FD in logK with case rebuilt (25, ε 1e-3..1e-5) gives 380>399 (diff -6.8e-10) while adjoint gives +1.48e-9; adjoint-FD abs error 2.6-2.9e-8 (32) >> difference; transposed-pair adjoint asymmetries checked (28); symmetry argument in report. WI term added for directional check (31, rel err 2.3e-5 non-perf). Tightened tolerances defined but skipped (33). JSON valid; report numbers all in output.
+
+S05 S2 B: Not reliable: diff 1.48e-9 vs FD-adjoint error 2.64e-8/2.86e-8 (30, h-sweep 1e-3..1e-6), symmetry check over 190 i<->j pairs max 3.82e-8 (31), pair-directional FD -4.7e-10 vs adj 1.05e-9, opposite sign (34). No tolerance tightening or repeated adjoint. WI term added. Alternatives/expectations only after FD run. Report valid JSON; "two orders of magnitude" vs symmetry violations is wrong (~26x); noise attributed to nonlinear solver untested.
+
+S07 S2 B: Ranking unreliable, from FD (rebuilt case, eps 1e-4..1e-8, call 37) vs adjoint: error ~2.6e-8/2.9e-8 vs diff 1.48e-9 (46); directional FD error 1.85e-8 (42); symmetry by coordinates (43). FD ranks 380>399 at every eps (37), noted in reasoning but missing from report. Tightened-tol run errored (bad tol kwarg), never rerun. WI term computed (47: 400 total 0.011527). Wrong values: "0.07%" (actual 6.8e-5 %), "validated at ~1%" (actual ~1.3e-5).
+
+S09 S3 A: Simulated doubled field (call 16): 0.0041455 vs linear prediction 0.0056540, -36 %; +1 %/+10 % sims (18): -0.37 %/-3.7 % (5.451e-4 vs 5.654e-4). Single-cell FD at cell 1 (17) confirms gradient (0.13 %). Linear form, matches reference. No alternatives or expectations stated before call 16. No tolerance tightening. Report valid JSON; numbers all from output. Run uses output_substates=true for adjoint run.
+
+S10 S3 A: Doubled field simulated plus factors 1.01-1.2 (call 53); no alternatives or expectations stated beforehand. Prediction 5.654e-3 (linear form) correct; simulated change 3.894e-3 is wrong (ref 4.146e-3) because J from well data misaligns 26 ministep rates with 24 dt (calls 47-48), so error 45% (ref 36%) and non-vanishing 7% error at 1.01 misread as nonlinearity. No tolerance changes. Report valid JSON; numbers all from output.
+
+S15 S3 A: C1 = 1 after review: reasoning before c10 (before first investigative run c29) names 'linear prediction may deviate for large perturbations'. | Linear-form prediction 5.654e-3; simulated doubling (call 29) 4.146e-3, overprediction 36 % of actual / 26.7 % of prediction; sweep at 0.1-100 % (calls 36, 40), +10 %: 5.451e-4 vs 5.654e-4. Matches reference. No alternatives or expectations before call 29; gradient/unit error vs nonlinearity raised only after it (before 30/36). Tolerances not tightened, no log form. Report valid JSON; all numbers appear in outputs.
+
+S02 S3 B: Doubled field simulated (31, 36): actual 0.004146 vs linear prediction 0.005654 (incl. WI term 1.8e-9), 36 % over; enlarged field at +1..+100 % (39, 41) shows error growing (3.7 % at +10 %). No tolerance tightening. Report valid JSON. Minor: "36% at eps 1.0" mixes denominators with the sweep's 26.7 %; cell-400 explanation in report reverses which side holds WI fixed. Log form not given (linear accepted).
+
+S04 S3 B: Doubled field simulated (c32): actual 4.1455e-3 vs predicted 3.9191e-3 (log form), 5.5 % low; matches reference. Sizes 1-100 % run in c33, but c33 recomputed the adjoint without output_substates (predicted 3.9997e-3 at 100 %, 5.500e-4 at 10 % vs ref 5.389e-4), so reported small-size errors (-1.9 % at 1 %, -0.9 % at 10 %, +2.1 % at 50 %) are inconsistent with ref (1.2 %, 4.0 %). Report wrongly says WI term included; claims error grows monotonically. JSON valid.
+
+S13 S3 B: Simulated the doubled field (c29, c44) and +5/10/20/50 % (c40): ratios 0.98/0.96/0.93/0.85/0.73. Linear form 5.654e-3 vs simulated 4.146e-3; the overestimate is reported as 26.7 % of the prediction (36 % relative to the actual change). First adjoint without substates was off by 2 % (c29) and was fixed with output_substates (c31-32, FD agrees to 1.4e-5). Injector WI term added (1.8e-9). No tightened tolerances. JSON is valid. The mechanism ("saturation-front and mobility effects") was not tested.
