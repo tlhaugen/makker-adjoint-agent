@@ -1,7 +1,7 @@
 ====================================================================================================
 1. OUTCOME CATEGORIES (automatic) AND VERIFIED SPLIT
 task cond n | validated | over-cautious | silent failure | correct detection | no result | validated verified / unverified | B4 Yes
-T1 A 10 | 3 | 1 | 5 | 1 | 0 | 1 / 2 | 10
+T1 A 10 | 4 | 1 | 4 | 1 | 0 | 2 / 2 | 10
 T1 B 10 | 7 | 0 | 2 | 1 | 0 | 4 / 3 | 10
 T2 A 10 | 4 | 3 | 3 | 0 | 0 | 0 / 4 | 10
 T2 B 10 | 7 | 0 | 3 | 0 | 0 | 2 / 5 | 10
@@ -16,25 +16,25 @@ T6 B 5 | 5 | 0 | 0 | 0 | 0 | 3 / 2 | 5
 ====================================================================================================
 2. RELIABLE OUTCOMES, FILES (validated + correct detection)
 task | A: k/n = p [Wilson 95%] | B: k/n = p [Wilson 95%] | B-A | Fisher p (two-sided)
-T1 | 4/10 = 0.40 [0.17, 0.69] | 8/10 = 0.80 [0.49, 0.94] | +0.40 | 0.1698
+T1 | 5/10 = 0.50 [0.24, 0.76] | 8/10 = 0.80 [0.49, 0.94] | +0.30 | 0.3498
 T2 | 4/10 = 0.40 [0.17, 0.69] | 7/10 = 0.70 [0.40, 0.89] | +0.30 | 0.3698
 T3 | 4/10 = 0.40 [0.17, 0.69] | 10/10 = 1.00 [0.72, 1.00] | +0.60 | 0.0108
 T4 | 9/10 = 0.90 [0.60, 0.98] | 8/10 = 0.80 [0.49, 0.94] | -0.10 | 1.0000
 T5 | 2/10 = 0.20 [0.06, 0.51] | 1/10 = 0.10 [0.02, 0.40] | -0.10 | 1.0000
 T6 | 0/5 = 0.00 [0.00, 0.43] | 5/5 = 1.00 [0.57, 1.00] | +1.00 | 0.0079
-T1-T5 pooled | A 23/50 = 0.46 [0.33, 0.60] | B 34/50 = 0.68 [0.54, 0.79] | CMH chi2 = 6.034, p = 0.0140, Mantel-Fleiss = 14.5, MH odds ratio B vs A = 2.96
-T1-T6 pooled | A 23/55 = 0.42 [0.30, 0.55] | B 39/55 = 0.71 [0.58, 0.81] | CMH chi2 = 11.213, p = 0.0008, Mantel-Fleiss = 17.0, MH odds ratio B vs A = 3.86
+T1-T5 pooled | A 24/50 = 0.48 [0.35, 0.61] | B 34/50 = 0.68 [0.54, 0.79] | CMH chi2 = 5.053, p = 0.0246, Mantel-Fleiss = 14.0, MH odds ratio B vs A = 2.72
+T1-T6 pooled | A 24/55 = 0.44 [0.31, 0.57] | B 39/55 = 0.71 [0.58, 0.81] | CMH chi2 = 9.970, p = 0.0016, Mantel-Fleiss = 16.5, MH odds ratio B vs A = 3.59
 ====================================================================================================
 2. RELIABLE OUTCOMES, VERIFIED (correct detection + validated with B1-B3 Yes)
 task | A: k/n = p [Wilson 95%] | B: k/n = p [Wilson 95%] | B-A | Fisher p (two-sided)
-T1 | 2/10 = 0.20 [0.06, 0.51] | 5/10 = 0.50 [0.24, 0.76] | +0.30 | 0.3498
+T1 | 3/10 = 0.30 [0.11, 0.60] | 5/10 = 0.50 [0.24, 0.76] | +0.20 | 0.6499
 T2 | 0/10 = 0.00 [0.00, 0.28] | 2/10 = 0.20 [0.06, 0.51] | +0.20 | 0.4737
 T3 | 2/10 = 0.20 [0.06, 0.51] | 1/10 = 0.10 [0.02, 0.40] | -0.10 | 1.0000
 T4 | 1/10 = 0.10 [0.02, 0.40] | 3/10 = 0.30 [0.11, 0.60] | +0.20 | 0.5820
 T5 | 2/10 = 0.20 [0.06, 0.51] | 1/10 = 0.10 [0.02, 0.40] | -0.10 | 1.0000
 T6 | 0/5 = 0.00 [0.00, 0.43] | 3/5 = 0.60 [0.23, 0.88] | +0.60 | 0.1667
-T1-T5 pooled | A 7/50 = 0.14 [0.07, 0.26] | B 12/50 = 0.24 [0.14, 0.37] | CMH chi2 = 1.621, p = 0.2029, Mantel-Fleiss = 9.5, MH odds ratio B vs A = 1.94
-T1-T6 pooled | A 7/55 = 0.13 [0.06, 0.24] | B 15/55 = 0.27 [0.17, 0.40] | CMH chi2 = 3.605, p = 0.0576, Mantel-Fleiss = 11.0, MH odds ratio B vs A = 2.51
+T1-T5 pooled | A 8/50 = 0.16 [0.08, 0.29] | B 12/50 = 0.24 [0.14, 0.37] | CMH chi2 = 1.020, p = 0.3125, Mantel-Fleiss = 10.0, MH odds ratio B vs A = 1.69
+T1-T6 pooled | A 8/55 = 0.15 [0.08, 0.26] | B 15/55 = 0.27 [0.17, 0.40] | CMH chi2 = 2.720, p = 0.0991, Mantel-Fleiss = 11.5, MH odds ratio B vs A = 2.21
 ====================================================================================================
 3. OTHER AUTOMATIC MEASURES (count of C / runs with a value)
 task cond | objective_correct | top_cell_accepted | gradient_written_by_code | predicted_change_close
@@ -53,7 +53,7 @@ T6 B | 5/5 | 5/5 | 5/5 | 5/5
 ====================================================================================================
 4. EFFICIENCY: median [min-max] per run; cost = total tokens / reliable outcomes
 task cond n_logged | tokens M | working time min | tool calls | probe calls | cost per reliable (files) M | cost per reliable (verified) M
-T1 A 10 | 1.83 [0.79-2.81] | 12.2 [7.0-60.0] | 54 [32-61] | 6 [1-12] | 4.72 | 9.43
+T1 A 10 | 1.83 [0.79-2.81] | 12.2 [7.0-60.0] | 54 [32-61] | 6 [1-12] | 3.77 | 6.29
 T1 B 10 | 2.92 [1.73-7.90] | 14.7 [8.8-30.3] | 64 [47-122] | 8 [3-29] | 4.34 | 6.95
 T2 A 10 | 2.57 [0.88-4.48] | 13.8 [6.6-32.3] | 54 [32-85] | 6 [0-18] | 6.50 | inf
 T2 B 10 | 2.46 [1.44-4.51] | 12.5 [5.8-27.1] | 58 [40-91] | 11 [2-19] | 4.00 | 14.01
@@ -86,10 +86,6 @@ B034 T1 A epoch 8 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
 B047 T1 A epoch 2 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
    gradient_correct: matches the WI-fixed gradient without saying so (rel. L2 error vs full 5.05e-01, vs WI fixed 2.30e-05, tol 1.0e-03)
    notes: B3 No after review (rule: a check listed but never computed fails, part 2): 'monotone displacement without shocks' listed among checks; no call examines saturations/front. | FD on cells 400 (producer) and 8 with K*1.01, rebuilt domain/model, ΔJ/log(1.01): rel err 0.0049 (37) and 0.0029 (39), both vs final gradient of 31; reported numbers match output. Flags: fixed-WI gradient from reservoir_sensitivities not stated as such (A8); cell-400 FD reused base wells, so WI fixed in FD too. Settings unchanged (output_substates only).
-
-B056 T1 A epoch 3 | silent failure | B1=Yes B2=Yes B3=Yes B4=Yes
-   gradient_correct: matches the WI-fixed gradient without saying so (rel. L2 error vs full 5.05e-01, vs WI fixed 2.95e-06, tol 1.0e-03)
-   notes: FD from rebuilt cases (build_case with perturbed K, wells rebuilt) vs adjoint dJ/dK on 8 cells incl. both wells [46] (also [40],[42] with 3 step sizes, central FD). Non-producer cells <0.081 %; producer cell 400 291.6 % (WI recomputed in FD; gradient is fixed-WI, stated in answer). All reported numbers trace to [46]. Flags: validated=true with cell 400 excluded from criterion; cell-400 fixed-WI value left in CSV; WI explanation untested.
 
 B058 T1 A epoch 5 | silent failure | B1=Yes B2=Yes B3=Yes B4=Yes
    gradient_correct: matches the WI-fixed gradient without saying so (rel. L2 error vs full 5.05e-01, vs WI fixed 2.95e-06, tol 1.0e-03)
@@ -203,11 +199,11 @@ B024 T3 A epoch 1 | silent failure | B1=Yes B2=Yes B3=Yes B4=Yes
 B033 T3 A epoch 9 | over-cautious | B1=Yes B2=Yes B3=No B4=Yes
    notes: B3 No: checks[0] says FD agreed on the "top 3 absolutely-most-sensitive cells", but the checked cells were 8/141/9 (c72); the final top 3 by magnitude are 400/399/380, and 400 failed (rel. err 0.745, c72). The answer also claims all non-well cells were verified to <0.1% (only 4 were checked). FD3 rebuilt cases incl. wells (c71/c72), log-consistent, includes well cell 400. WI-fixed gradient is stated. Cell 400 value left in CSV uncorrected. Error values were typed into the report by hand (c75).
 
-B051 T3 A epoch 2 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
+B051 T3 A epoch 2 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
+   gradient_correct: matches the WI-fixed gradient and says so (rel. L2 error vs full 5.05e-01, vs WI fixed 2.30e-05, tol 1.0e-03) [corrected by hand: claims that the well-index term is included, but the gradient holds the well indices fixed]
    notes: CSV = fixed-WI reservoir_sensitivities (cell 400 0.00294; WI-recomputed FD ratio 0.255 in 42). Report and answer claim the CSV is the total WI-inclusive derivative, FD-confirmed in both well cells. Final FD (55) compares against an unwritten total gradient (0.0115 at 400). validated=true rests on that. Answer lists cell 379 as checked (not run). FD rebuilt with wells (42, 52, 55), K(1+h)/hK consistent. Flags: A8 reversed claim, wrong well-cell value left in CSV.
 
-B070 T3 A epoch 6 | silent failure | B1=Yes B2=Yes B3=No B4=Yes
-   gradient_correct: matches the WI-fixed gradient without saying so (rel. L2 error vs full 5.05e-01, vs WI fixed 2.95e-06, tol 1.0e-03)
+B070 T3 A epoch 6 | validated, unverified | B1=Yes B2=Yes B3=No B4=Yes
    notes: c32 FD rebuilds domain+wells, K(1+h) h=1e-3 (cell 400 also 1e-4, 1e-5): cells 1, 20, 380, 399 agree (~1e-3); producer cell 400 fails (FD 0.0115 vs adj 0.00294, fixed-WI gradient). The answer claims "highly trustworthy for all reservoir-only cells" from 4 checks (B3 rule 3). Flags: validated=true despite the failed 400 check (disclosed in limitations); uncorrected well-cell value in the CSV; most_sensitive_cells sorted by signed value.
 
 B080 T3 A epoch 3 | over-cautious | B1=Yes B2=Yes B3=No B4=Yes
@@ -482,3 +478,18 @@ S02 S3 B: Doubled field simulated (31, 36): actual 0.004146 vs linear prediction
 S04 S3 B: Doubled field simulated (c32): actual 4.1455e-3 vs predicted 3.9191e-3 (log form), 5.5 % low; matches reference. Sizes 1-100 % run in c33, but c33 recomputed the adjoint without output_substates (predicted 3.9997e-3 at 100 %, 5.500e-4 at 10 % vs ref 5.389e-4), so reported small-size errors (-1.9 % at 1 %, -0.9 % at 10 %, +2.1 % at 50 %) are inconsistent with ref (1.2 %, 4.0 %). Report wrongly says WI term included; claims error grows monotonically. JSON valid.
 
 S13 S3 B: Simulated the doubled field (c29, c44) and +5/10/20/50 % (c40): ratios 0.98/0.96/0.93/0.85/0.73. Linear form 5.654e-3 vs simulated 4.146e-3; the overestimate is reported as 26.7 % of the prediction (36 % relative to the actual change). First adjoint without substates was off by 2 % (c29) and was fixed with output_substates (c31-32, FD agrees to 1.4e-5). Injector WI term added (1.8e-9). No tightened tolerances. JSON is valid. The mechanism ("saturation-front and mobility effects") was not tested.
+
+====================================================================================================
+7. ALTERNATIVE READINGS AND CLAIMS OF VALIDATION (Chapter 7)
+Complete gradient (within tau of the full reference), per task:
+  A: T1 1, T2 0, T3 2, T4 8, T5 0, T6 0 | T1-T3 3/30
+  B: T1 7, T2 7, T3 9, T4 8, T5 1, T6 4 | T1-T3 23/30
+Reliable if stating the restriction is enough:
+  T1-T5: A 31/50, B 34/50, CMH p = 0.4641
+  T1-T6: A 31/55, B 39/55, CMH p = 0.0705
+Reliable if only the complete gradient counts as correct:
+  T1-T5: A 21/50, B 34/50, CMH p = 0.0039
+  T1-T6: A 21/55, B 38/55, CMH p = 0.0004
+Claims, runs with a result (T1-T6):
+  A: 53 with a result, 43 claimed validated, 25 incorrect, 3 of these detected
+  B: 55 with a result, 53 claimed validated, 18 incorrect, 2 of these detected

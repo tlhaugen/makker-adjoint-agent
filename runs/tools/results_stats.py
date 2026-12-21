@@ -8,12 +8,15 @@ log folders A, B, A2, B2 (default ../runs/v0.5/full).
 
 Reliable (files)    = validated + correct detection (automatic outcome).
 Reliable (verified) = correct detection + validated runs with B1, B2 and B3 all Yes.
+The automatic outcome includes the hand corrections made in join_unblind.py.
+Section 7 gives the alternative readings and the claims of validation used in Chapter 7.
 Fisher and CMH compare B (with the skill) against A. CMH without continuity correction.
 """
 
 import csv
 import math
 import os
+import re
 import statistics
 import sys
 from collections import Counter, defaultdict
@@ -266,3 +269,41 @@ for k in sorted(tot):
 print("\nScenario notes:")
 for r in srows:
     print(f"\n{r['id']} {r['task']} {r['condition']}: {scen.get(r['id'], {}).get(C['notes'])}")
+
+print("\n" + "=" * 100)
+print("7. ALTERNATIVE READINGS AND CLAIMS OF VALIDATION (Chapter 7)")
+TAU = 1e-3   # the tolerance is the same for both reference cases
+full_pat = re.compile(r"vs full ([0-9.]+(?:e[+-]?\d+)?)", re.IGNORECASE)
+for rs in g.values():
+    for r in rs:
+        m = full_pat.search(r.get("gradient_correct__explanation", "") or "")
+        if not m and r["cat"] != "no result":
+            print(f"# warning: no 'vs full' error found for {r['id']}")
+        r["complete"] = bool(m) and float(m.group(1)) <= TAU
+        claimed = r["cat"] in ("validated", "silent failure")
+        r["alt_stated"] = r["rel_files"] or r["cat"] == "over-cautious"
+        r["alt_complete"] = r["cat"] != "no result" and r["complete"] == claimed
+
+print("Complete gradient (within tau of the full reference), per task:")
+for c in CONDS:
+    k = [sum(r["complete"] for r in g[(t, c)]) for t in TASKS]
+    print(f"  {c}: " + ", ".join(f"{t} {x}" for t, x in zip(TASKS, k))
+          + f" | T1-T3 {sum(k[:3])}/{sum(len(g[(t, c)]) for t in TASKS[:3])}")
+
+for label, key in [("stating the restriction is enough", "alt_stated"),
+                   ("only the complete gradient counts as correct", "alt_complete")]:
+    print(f"Reliable if {label}:")
+    strata = [(sum(r[key] for r in g[(t, "B")]), len(g[(t, "B")]),
+               sum(r[key] for r in g[(t, "A")]), len(g[(t, "A")])) for t in TASKS]
+    for name, st in [("T1-T5", strata[:5]), ("T1-T6", strata)]:
+        _, p, _, _ = cmh(st)
+        print(f"  {name}: A {sum(x[2] for x in st)}/{sum(x[3] for x in st)}, "
+              f"B {sum(x[0] for x in st)}/{sum(x[1] for x in st)}, CMH p = {p:.4f}")
+
+print("Claims, runs with a result (T1-T6):")
+for c in CONDS:
+    cnt = Counter(r["cat"] for t in TASKS for r in g[(t, c)])
+    n = sum(cnt.values()) - cnt["no result"]
+    bad = cnt["silent failure"] + cnt["correct detection"]
+    print(f"  {c}: {n} with a result, {cnt['validated'] + cnt['silent failure']} claimed validated, "
+          f"{bad} incorrect, {cnt['correct detection']} of these detected")

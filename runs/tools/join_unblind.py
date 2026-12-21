@@ -12,6 +12,9 @@ Fills column C on both tabs of a COPY of the graded sheet:
 It also adds a "Condition" column after the last used column on both tabs,
 and writes the full join (every score of every run) to a CSV.
 
+Three benchmark scores are corrected by hand, see CORRECTIONS below. The logs are
+not changed, and the original category is kept in the CSV (column_C_original).
+
 The input sheet is never modified. Run from makker/:
   uv run --with openpyxl python ../runs/tools/join_unblind.py
 Options: --sheet, --key, --logs, --out, --csv (defaults below).
@@ -44,6 +47,21 @@ CATEGORY_MAP = {
     "silent failure": "silent failure",
     "correct detection": "correct detection",
     "no result": "no result",
+}
+
+
+# Corrections of the automatic outcome, made after the unblinding. The scorer decides
+# whether a report says that the well indices are held fixed by searching for "well
+# ind...". The statements in all 41 runs whose gradient holds them fixed were checked
+# by hand, and the search was wrong in these three. The scoring rule is unchanged.
+# id: (category given by the scorer, corrected category, corrected gradient_correct, reason)
+CORRECTIONS = {
+    "B051": ("validated", "silent failure", "I",
+             "claims that the well-index term is included, but the gradient holds the well indices fixed"),
+    "B056": ("silent failure", "validated", "C",
+             "states the restriction as a missing well connection factor (WI)"),
+    "B070": ("silent failure", "validated", "C",
+             "states the restriction as a missing well connection transmissibility"),
 }
 
 
@@ -164,6 +182,12 @@ def main():
             e = entries[rid]
             if tab == "Benchmark":
                 val, src = automatic_outcome(e)
+                original = val
+                fix = CORRECTIONS.get(rid)
+                if fix:
+                    if val != fix[0]:
+                        sys.exit(f"{rid}: expected the scorer's outcome {fix[0]!r}, found {val!r}")
+                    val = fix[1]
             else:
                 val, src = answer_check(e, k["task"])
             ws.cell(row, 3, val)
@@ -175,6 +199,14 @@ def main():
             for name, (v, expl) in sorted(e["scores"].items()):
                 rec[f"{name}"] = v
                 rec[f"{name}__explanation"] = " ".join(expl.split())[:300]
+            if tab == "Benchmark":
+                rec["column_C_original"] = original
+                rec["correction"] = fix[3] if fix else ""
+                if fix:
+                    rec["gradient_correct"] = fix[2]
+                    rec["reliable_outcome"] = "C" if fix[1] == "validated" else "I"
+                    for name in ("gradient_correct", "reliable_outcome"):
+                        rec[f"{name}__explanation"] += f" [corrected by hand: {fix[3]}]"
             joined.append(rec)
     missing = sorted(set(key) - {j["id"] for j in joined})
     for m in missing:
@@ -193,6 +225,10 @@ def main():
         w.writerows(joined)
 
     print(f"\nwrote {a.out}\nwrote {a.csv}  ({len(joined)} runs)")
+    print("\nCorrected by hand:")
+    for j in joined:
+        if j.get("correction"):
+            print(f"  {j['id']} {j['task']} {j['condition']}: {j['column_C_original']} -> {j['column_C']} ({j['correction']})")
     print("\nColumn C by tab / task / condition:")
     for (tab, task, cond, val), n in sorted(tally.items()):
         print(f"  {tab:10s} {task:3s} {cond:3s} {val or '(empty)':18s} {n}")

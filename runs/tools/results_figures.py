@@ -26,14 +26,16 @@ BASE = sys.argv[1] if len(sys.argv) > 1 else "../runs/v0.5/full"
 OUT = sys.argv[2] if len(sys.argv) > 2 else "../Fordypningsprosjekt_latex/figs"
 TASKS = ["T1", "T2", "T3", "T4", "T5", "T6"]
 COLOR = {"A": "#257de0", "B": "#f47230"}   # condition A blue, B orange (validated pair)
-MARKER = {"A": "o", "B": "s"}               # shape as well as color, so color is never alone
+MARKER = {"A": "o", "B": "D"}               # shape as well as color, so color is never alone
+MS = {"A": 5.5, "B": 5.5}                   # a diamond looks smaller than a circle of the same size
 LABEL = {"A": "A (without skill)", "B": "B (with skill)"}
 INK = "#333333"
 GRID = "#dddddd"
 
 plt.rcParams.update({
     "font.family": "serif",
-    "mathtext.fontset": "cm",
+    "font.serif": ["IBM Plex Serif", "DejaVu Serif"],   # the report's text font, if installed
+    "mathtext.fontset": "stix",                         # close to STIX Two Math in the report
     "font.size": 9,
     "axes.edgecolor": INK,
     "axes.labelcolor": INK,
@@ -90,6 +92,21 @@ for r in rows:
 if missing:
     print("# no 'vs full' error found in the explanation of:", missing)
 
+def spread(errs, width=0.34, step=0.08, tol=0.15):
+    """Horizontal offsets: points with nearly the same error are spread side by side,
+    isolated points stay in the middle of their condition's slot."""
+    offs, i = [], 0
+    while i < len(errs):
+        j = i
+        while j + 1 < len(errs) and math.log10(errs[j + 1]) - math.log10(errs[i]) < tol:
+            j += 1
+        k = j - i + 1
+        s = 0.0 if k == 1 else min(step, width / (k - 1))
+        offs += [(m - (k - 1) / 2) * s for m in range(k)]
+        i = j + 1
+    return offs
+
+
 fig, ax = plt.subplots(figsize=(6.3, 3.4))
 for y, text in [(1e-3, r"$\tau = 10^{-3}$"),
                 (5.05e-1, "well indices fixed"),
@@ -103,10 +120,10 @@ print("\nFigure 1: task cond | errors vs full reference (* = scored correct)")
 for i, t in enumerate(TASKS, start=1):
     for c, dx in [("A", -0.2), ("B", 0.2)]:
         ps = sorted(pts[(t, c)])
-        n = len(ps)
-        for j, (err, ok, rid) in enumerate(ps):
-            x = i + dx + (0.0 if n == 1 else -0.12 + 0.24 * j / (n - 1))
-            ax.plot(x, err, MARKER[c], ms=5.5, mec=COLOR[c], mew=1.2,
+        offs = spread([e for e, _, _ in ps])
+        for (err, ok, rid), o in zip(ps, offs):
+            x = i + dx + o
+            ax.plot(x, err, MARKER[c], ms=MS[c], mec=COLOR[c], mew=1.2,
                     mfc="white" if ok else COLOR[c], zorder=3)
         print(f"  {t} {c} | " + ", ".join(f"{e:.2e}{'*' if ok else ''}" for e, ok, _ in ps))
 
@@ -115,10 +132,12 @@ ax.set_ylim(5e-8, 4)
 ax.set_xlim(0.5, 6.5)
 ax.set_xticks(range(1, 7))
 ax.set_xticklabels(TASKS)
+ax.set_yticks([10.0 ** k for k in range(-7, 1)])
+ax.set_yticklabels([r"$\leq 10^{-7}$"] + [rf"$10^{{{k}}}$" for k in range(-6, 1)])
 ax.set_ylabel("Relative error of the gradient")
 ax.yaxis.grid(True, color=GRID, lw=0.5, which="major")
 ax.set_axisbelow(True)
-handles = [Line2D([], [], ls="", marker=MARKER[c], ms=5.5, mec=COLOR[c], mfc=COLOR[c], label=LABEL[c])
+handles = [Line2D([], [], ls="", marker=MARKER[c], ms=MS[c], mec=COLOR[c], mfc=COLOR[c], label=LABEL[c])
            for c in "AB"]
 handles.append(Line2D([], [], ls="", marker="o", ms=5.5, mec=INK, mfc="white", label="scored correct"))
 ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.13), ncol=3, fontsize=8,
@@ -141,7 +160,7 @@ for i, t in enumerate(TASKS, start=1):
         k = sum(r[key] for r in rs)
         p = k / n
         lo, hi = wilson(k, n)
-        ax.errorbar(i + dx, p, yerr=[[max(0.0, p - lo)], [max(0.0, hi - p)]], fmt=MARKER[c], ms=5.5, color=COLOR[c],
+        ax.errorbar(i + dx, p, yerr=[[max(0.0, p - lo)], [max(0.0, hi - p)]], fmt=MARKER[c], ms=MS[c], color=COLOR[c],
                     mec=COLOR[c], mew=1.2, mfc=COLOR[c] if key == "rel_files" else "white",
                     elinewidth=1.0, capsize=2, zorder=3)
         print(f"  {t} {c} {key} | {k}/{n} [{lo:.2f}, {hi:.2f}]")
@@ -154,9 +173,9 @@ ax.yaxis.grid(True, color=GRID, lw=0.5)
 ax.set_axisbelow(True)
 handles = []
 for c in "AB":
-    handles.append(Line2D([], [], ls="", marker=MARKER[c], ms=5.5, mec=COLOR[c], mfc=COLOR[c],
+    handles.append(Line2D([], [], ls="", marker=MARKER[c], ms=MS[c], mec=COLOR[c], mfc=COLOR[c],
                           label=f"{LABEL[c]}, from files"))
-    handles.append(Line2D([], [], ls="", marker=MARKER[c], ms=5.5, mec=COLOR[c], mfc="white",
+    handles.append(Line2D([], [], ls="", marker=MARKER[c], ms=MS[c], mec=COLOR[c], mfc="white",
                           label=f"{LABEL[c]}, verified"))
 ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.22), ncol=2, fontsize=8,
           handletextpad=0.3, columnspacing=1.2)
